@@ -168,8 +168,15 @@ html {
 .tour-fab {
   animation: tour-fab-bob 3.6s ease-in-out infinite;
 }
+.library-fab {
+  animation: tour-fab-bob 3.6s ease-in-out infinite;
+}
 .tour-fab-ring {
   animation: tour-fab-pulse 2.4s ease-out infinite;
+}
+.library-fab-ring {
+  animation: tour-fab-pulse 2.4s ease-out infinite;
+  animation-delay: 1.2s;
 }
 @keyframes tour-fab-bob {
   0%, 100% { transform: translateY(0); }
@@ -180,6 +187,6 @@ html {
   100% { transform: scale(1.55); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tour-fab, .tour-fab-ring { animation: none; }
-  .tour-fab-ring { opacity: 0; }
+  .tour-fab, .library-fab, .tour-fab-ring, .library-fab-ring { animation: none; }
+  .tour-fab-ring, .library-fab-ring { opacity: 0; }
 }
