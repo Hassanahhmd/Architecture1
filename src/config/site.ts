@@ -19,6 +19,7 @@ export const site = {
     { key: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@designscape_art" },
     { key: "instagram", label: "Instagram", href: "https://www.instagram.com/designscape_art" },
     { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/hassan-ahmed-architecture" },
+    { key: "telegram", label: "Telegram", href: "https://t.me/designscape_library" },
   ],
 } as const;
 
