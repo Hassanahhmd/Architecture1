@@ -8,6 +8,7 @@ import { SectionCard } from "@/components/layout/section-card";
 import { ButtonLink } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/ui/reveal";
+import { LibraryShowcase } from "@/components/library/library-showcase";
 import { buildWhatsAppUrl, site } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
 
@@ -133,6 +134,8 @@ function HomeContent({ locale }: { locale: Locale }) {
           ))}
         </dl>
       </Section>
+
+      <LibraryShowcase />
 
       <Section>
         <SectionHeading tag={t("exp.tag")} title={t("exp.title")} subtitle={t("exp.subtitle")} />
