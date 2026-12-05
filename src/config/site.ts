@@ -17,7 +17,7 @@ export const site = {
   socials: [
     { key: "behance", label: "Behance", href: "https://www.behance.net/Hassan_ahhmd" },
     { key: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@designscape_art" },
-    { key: "instagram", label: "Instagram", href: "https://www.instagram.com/designscape_art" },
+    { key: "instagram", label: "Instagram", href: "https://www.instagram.com/designscape.art" },
     { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/hassan-ahmed-architecture" },
     { key: "telegram", label: "Telegram", href: "https://t.me/designscape_library" },
   ],
