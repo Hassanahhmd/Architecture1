@@ -92,7 +92,7 @@ function HomeContent({ locale }: { locale: Locale }) {
               <ButtonLink href={`/${locale}/tour`} variant="brass">
                 {t("nav.tour")}
               </ButtonLink>
-              <ButtonLink href={`/${locale}/lab/quiz`} variant="outline">
+              <ButtonLink href={`/${locale}/estimator`} variant="outline">
                 {t("hero.quiz")}
               </ButtonLink>
               <ButtonLink href={wa} variant="outline" external>
