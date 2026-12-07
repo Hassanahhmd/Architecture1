@@ -1,5 +1,6 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Check, Send, Star } from "lucide-react";
+import { Box, Check, Send, Star } from "lucide-react";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
@@ -54,6 +55,24 @@ export function LibraryShowcase() {
           />
         </Reveal>
       </div>
+      {/* 0.1.46: the 3ds Max version comes free with the SketchUp subscription */}
+      <Reveal className="mt-12 md:pl-24">
+        <div className="grid items-center gap-6 overflow-hidden rounded-lg border border-hairline bg-alabaster p-5 md:grid-cols-[1.1fr_1fr] md:p-7">
+          <div className="relative aspect-[1200/728] overflow-hidden rounded-lg border border-hairline bg-olive-dark">
+            <Image src="/library/max.jpg" alt={t("max_alt")} fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
+          </div>
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-orange px-3 py-1 text-[0.8rem] font-semibold text-ink">
+              <Box size={14} aria-hidden /> {t("max_tag")}
+            </span>
+            <h3 className="mt-3 text-xl font-semibold text-ink">{t("max_title")}</h3>
+            <p className="mt-2 text-[0.95rem] text-ink-soft">{t("max_text")}</p>
+            <div className="mt-5">
+              <ButtonLink href={LIBRARY_SHOP_URL + "#max"} variant="outline" external>{t("max_cta")}</ButtonLink>
+            </div>
+          </div>
+        </div>
+      </Reveal>
     </Section>
   );
 }
