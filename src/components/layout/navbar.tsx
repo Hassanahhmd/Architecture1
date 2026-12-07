@@ -32,7 +32,6 @@ export function Navbar({ locale }: { locale: Locale }) {
     { href: `/${locale}`, label: t("nav.home"), key: "home" },
     { href: `/${locale}/projects`, label: t("nav.projects"), key: "projects" },
     { href: `/${locale}/tour`, label: t("nav.tour"), key: "tour" },
-    { href: `/${locale}/lab`, label: t("nav.lab"), key: "lab" },
     { href: `/${locale}/estimator`, label: t("nav.estimator"), key: "estimator" },
     { href: `/${locale}/reels`, label: t("nav.reels"), key: "reels" },
     { href: `/${locale}/about`, label: t("nav.about"), key: "about" },
@@ -69,37 +68,7 @@ export function Navbar({ locale }: { locale: Locale }) {
                 {link.label}
               </Link>
             );
-            if (link.key !== "lab") return item;
-            // Lab opens a small menu with its four tools; hover or keyboard focus
-            // reveals it, and the link itself still navigates for touch users.
-            return (
-              <div key={link.key} className="nav-menu-wrap relative">
-                {item}
-                <div className="nav-menu absolute top-full start-0 z-40 pt-2">
-                  <ul className="w-48 rounded-md border border-hairline bg-alabaster p-1.5 text-[0.84rem] shadow-sm">
-                    {[
-                      { href: `/${locale}/lab/quiz`, label: t("lab.tab_quiz") },
-                      { href: `/${locale}/lab/lighting`, label: t("lab.tab_light") },
-                      { href: `/${locale}/lab/panorama`, label: t("lab.tab_360") },
-                      { href: `/${locale}/lab/materials`, label: t("lab.tab_mat") },
-                    ].map((child) => (
-                      <li key={child.href}>
-                        <Link
-                          href={child.href}
-
-                          className={cn(
-                            "block rounded-xs px-2.5 py-1.5 transition-colors hover:bg-sand",
-                            pathname === child.href ? "text-olive" : "text-ink-soft",
-                          )}
-                        >
-                          {child.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            );
+            return item;
           })}
         </nav>
 
