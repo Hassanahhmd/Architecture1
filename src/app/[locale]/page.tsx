@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowUpRight, BadgeCheck, MessageCircle } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Box, Calculator, LayoutGrid, MessageCircle } from "lucide-react";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { SectionCard } from "@/components/layout/section-card";
 import { ButtonLink } from "@/components/ui/button";
@@ -11,6 +11,9 @@ import { Reveal } from "@/components/ui/reveal";
 import { LibraryShowcase } from "@/components/library/library-showcase";
 import { buildWhatsAppUrl, site } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
+
+/** Hero call-to-action buttons share one size so the 2x2 grid reads as a set. */
+const heroCta = "h-12 w-full whitespace-nowrap";
 
 export async function generateMetadata({
   params,
@@ -87,16 +90,21 @@ function HomeContent({ locale }: { locale: Locale }) {
               </li>
             </ul>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={`/${locale}/projects`}>{t("hero.view_work")}</ButtonLink>
-              <ButtonLink href={`/${locale}/tour`} variant="brass">
+            <div className="mt-8 grid max-w-md grid-cols-1 gap-3 sm:grid-cols-2">
+              <ButtonLink href={`/${locale}/estimator`} className={heroCta}>
+                <Calculator size={18} aria-hidden />
+                {t("hero.estimator")}
+              </ButtonLink>
+              <ButtonLink href={`/${locale}/projects`} variant="brass" className={heroCta}>
+                <LayoutGrid size={18} aria-hidden />
+                {t("hero.view_work")}
+              </ButtonLink>
+              <ButtonLink href={`/${locale}/tour`} variant="outline" className={heroCta}>
+                <Box size={18} aria-hidden />
                 {t("nav.tour")}
               </ButtonLink>
-              <ButtonLink href={`/${locale}/estimator`} variant="outline">
-                {t("hero.quiz")}
-              </ButtonLink>
-              <ButtonLink href={wa} variant="outline" external>
-                <MessageCircle size={17} aria-hidden />
+              <ButtonLink href={wa} variant="outline" external className={heroCta}>
+                <MessageCircle size={18} aria-hidden />
                 {t("hero.whatsapp")}
               </ButtonLink>
             </div>
