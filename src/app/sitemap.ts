@@ -5,7 +5,7 @@ import { projects } from "@/features/projects/data";
 export const dynamic = "force-static";
 
 const base = "https://hassanahhmd.github.io/Architecture1";
-const paths = ["", "/about", "/projects", "/tour", "/reels", "/estimator", "/guides/finishing-cost-egypt", "/lab/quiz", "/lab/lighting", "/lab/panorama", "/lab/materials"];
+const paths = ["", "/about", "/projects", "/tour", "/reels", "/estimator", "/book", "/guides/finishing-cost-egypt", "/lab/quiz", "/lab/lighting", "/lab/panorama", "/lab/materials"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const all = [...paths, ...projects.map((p) => `/projects/${p.slug}`)];

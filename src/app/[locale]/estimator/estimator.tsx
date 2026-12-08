@@ -5,7 +5,8 @@ import { flushSync } from "react-dom";
 import { useTranslations } from "next-intl";
 import { computeEstimate, formatEGP, type Selection } from "@/features/estimator/logic";
 import { areaRange, defaultSelection, tiers, units, type TierKey, type UnitKey } from "@/features/estimator/pricing";
-import { buildWhatsAppUrl, site } from "@/config/site";
+import Link from "next/link";
+import { buildWhatsAppUrl } from "@/config/site";
 import { track } from "@/lib/track";
 import { whatsappTierCopy } from "@/features/estimator/whatsapp-copy";
 import { cn } from "@/lib/cn";
@@ -258,17 +259,13 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
           >
             {t("est.cta_print")}
           </button>
-          {site.bookingUrl ? (
-            <a
-              href={site.bookingUrl}
-              target="_blank"
-              rel="noreferrer noopener"
-              onClick={() => track("book_call", { from: "estimator" })}
-              className="rounded-sm border border-orange/60 px-4 py-3 text-center text-[0.9rem] text-orange"
-            >
-              {t("contact.book_call")}
-            </a>
-          ) : null}
+          <Link
+            href={`/${locale}/book`}
+            onClick={() => track("book_call_open", { from: "estimator" })}
+            className="rounded-sm border border-orange/60 px-4 py-3 text-center text-[0.9rem] text-orange"
+          >
+            {t("contact.book_call")}
+          </Link>
         </div>
       </aside>
       <Proposal locale={locale} selection={selection} estimate={estimate} clientName={clientName} issuedAt={issuedAt} addons={addonsText} />

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowUpRight, BadgeCheck, Box, Calculator, LayoutGrid, MessageCircle } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Box, Calculator, CalendarCheck, LayoutGrid, MessageCircle } from "lucide-react";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { SectionCard } from "@/components/layout/section-card";
 import { ButtonLink } from "@/components/ui/button";
@@ -201,6 +201,10 @@ function HomeContent({ locale }: { locale: Locale }) {
         <div className="grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-center">
           <div>
             <SectionHeading tag={t("contact.tag")} title={t("contact.title")} subtitle={t("contact.desc")} invert />
+            <ButtonLink href={`/${locale}/book`} variant="outline" className="mt-2 border-olive-dark bg-paper text-olive-dark">
+              <CalendarCheck size={18} aria-hidden />
+              {t("contact.book_call")}
+            </ButtonLink>
           </div>
           <ul className="space-y-3 text-[0.92rem]">
             <li className="rounded-sm border border-hairline bg-paper px-4 py-3">

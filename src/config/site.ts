@@ -14,8 +14,8 @@ export const site = {
   behance: "https://www.behance.net/Hassan_ahhmd",
   tiktok: "https://www.tiktok.com/@designscape_art",
   whatsappBase: "https://wa.me/201096978258",
-  /** A 15-minute consultation booking page (Calendly or Google Calendar appointment link). Empty hides the button. */
-  bookingUrl: "",
+  /** The /book page: working days (0 = Sunday … 6 = Saturday; Friday off), Cairo-time slots and how many days ahead to offer. */
+  booking: { weekdays: [6, 0, 1, 2, 3, 4], slots: ["12:00", "15:00", "18:00", "20:00"], daysAhead: 8 },
   /** Google Analytics 4 measurement ID (G-XXXXXXX) and Microsoft Clarity project ID. Empty loads nothing. */
   analytics: { gaId: "", clarityId: "" },
   socials: [

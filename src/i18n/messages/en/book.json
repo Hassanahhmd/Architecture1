@@ -1,0 +1,18 @@
+{
+  "tag": "Free consultation",
+  "title": "Book a 15-minute call",
+  "subtitle": "Pick a day and a time that suit you. Your request opens in WhatsApp, ready to send, and Eng. Hassan confirms the slot.",
+  "day": "Day",
+  "time": "Time",
+  "timezone": "Times are Cairo time (Egypt).",
+  "name": "Your name",
+  "topic": "What is the project? (optional)",
+  "topic_placeholder": "e.g. 160 m² apartment in New Cairo",
+  "summary": "Your call",
+  "length": "Length",
+  "length_value": "15 minutes",
+  "send": "Send the request on WhatsApp",
+  "pick": "Choose a day, a time and add your name",
+  "note": "The slot is confirmed once Eng. Hassan replies on WhatsApp.",
+  "loading": "Loading the next available days…"
+}
