@@ -11,6 +11,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { LibraryShowcase } from "@/components/library/library-showcase";
 import { AudiencePaths } from "@/components/layout/audience-paths";
 import { DesignProcess } from "@/components/layout/design-process";
+import { BeforeAfterSection } from "@/components/before-after/before-after-section";
 import { buildWhatsAppUrl, site } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
 
@@ -150,6 +151,8 @@ function HomeContent({ locale }: { locale: Locale }) {
       <LibraryShowcase />
 
       <DesignProcess />
+
+      <BeforeAfterSection />
 
       <Section>
         <SectionHeading tag={t("exp.tag")} title={t("exp.title")} subtitle={t("exp.subtitle")} />
