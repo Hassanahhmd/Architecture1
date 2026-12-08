@@ -15,7 +15,7 @@ export const site = {
   tiktok: "https://www.tiktok.com/@designscape_art",
   whatsappBase: "https://wa.me/201096978258",
   /** The /book page: working days (0 = Sunday … 6 = Saturday; Friday off), Cairo-time slots and how many days ahead to offer. */
-  booking: { weekdays: [6, 0, 1, 2, 3, 4], slots: ["12:00", "15:00", "18:00", "20:00"], daysAhead: 8 },
+  booking: { weekdays: [6, 0, 1, 2, 3, 4], slots: ["12:00", "15:00", "18:00", "20:00"], daysAhead: 8, endpoint: "https://eng-hassan-lasheen.kitchenforge.workers.dev/book" },
   /** Google Analytics 4 measurement ID (G-XXXXXXX) and Microsoft Clarity project ID. Empty loads nothing. */
   analytics: { gaId: "", clarityId: "" },
   socials: [

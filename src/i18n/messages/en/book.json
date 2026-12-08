@@ -1,7 +1,7 @@
 {
   "tag": "Free consultation",
   "title": "Book a 15-minute call",
-  "subtitle": "Pick a day and a time that suit you. Your request opens in WhatsApp, ready to send, and Eng. Hassan confirms the slot.",
+  "subtitle": "Pick a day and a time that suit you and leave your number. The request reaches Eng. Hassan right away and he calls you to confirm.",
   "day": "Day",
   "time": "Time",
   "timezone": "Times are Cairo time (Egypt).",
@@ -11,8 +11,14 @@
   "summary": "Your call",
   "length": "Length",
   "length_value": "15 minutes",
-  "send": "Send the request on WhatsApp",
-  "pick": "Choose a day, a time and add your name",
-  "note": "The slot is confirmed once Eng. Hassan replies on WhatsApp.",
-  "loading": "Loading the next available days…"
+  "send": "Book the call",
+  "pick": "Choose a day and a time, and add your name and number",
+  "note": "The request reaches Eng. Hassan right away, and he confirms the slot with you.",
+  "loading": "Loading the next available days…",
+  "phone": "Your mobile (WhatsApp)",
+  "sending": "Sending…",
+  "sent_title": "Your request is sent",
+  "sent_body": "Eng. Hassan has your request and will call you on this number to confirm the slot.",
+  "error": "The request could not be sent. Send it on WhatsApp instead:",
+  "send_whatsapp": "Send on WhatsApp"
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { CalendarCheck, MessageCircle } from "lucide-react";
+import { CalendarCheck, CheckCircle2, MessageCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { buildWhatsAppUrl, site } from "@/config/site";
 import { track } from "@/lib/track";
@@ -26,7 +26,10 @@ function upcomingDays(todayIso: string) {
   return days;
 }
 
-/** A 15-minute call request: pick a day and a time, then the request opens in WhatsApp, ready to send. */
+type Status = "idle" | "sending" | "sent" | "error";
+
+/** A 15-minute call request: pick a day and a time; the request reaches the owner's Telegram through the Worker.
+ *  If that fails, the same request opens in WhatsApp instead. */
 export function BookingForm({ locale }: { locale: "ar" | "en" }) {
   const t = useTranslations("book");
   const today = useSyncExternalStore(noop, cairoToday, () => null);
@@ -34,6 +37,8 @@ export function BookingForm({ locale }: { locale: "ar" | "en" }) {
   const [slot, setSlot] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [topic, setTopic] = useState("");
+  const [phone, setPhone] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
 
   const dayLabel = (date: Date, style: "short" | "long") =>
     new Intl.DateTimeFormat(locale === "ar" ? "ar-EG-u-nu-latn" : "en-GB", {
@@ -51,14 +56,30 @@ export function BookingForm({ locale }: { locale: "ar" | "en" }) {
 
   const days = today ? upcomingDays(today) : [];
   const chosenDay = days.find((d) => d.toISOString().slice(0, 10) === day) ?? null;
-  const ready = Boolean(chosenDay && slot && name.trim());
+  const ready = Boolean(chosenDay && slot && name.trim().length >= 2 && phone.replace(/\D/g, "").length >= 8);
 
   const message =
     chosenDay && slot
       ? locale === "ar"
-        ? `مرحباً م. حسن،\nأرغب في حجز مكالمة استشارية 15 دقيقة:\n\n• الاسم: ${name.trim()}\n• اليوم: ${dayLabel(chosenDay, "long")}\n• الميعاد: ${slotLabel(slot)} (بتوقيت القاهرة)${topic.trim() ? `\n• الموضوع: ${topic.trim()}` : ""}\n\nبرجاء تأكيد الميعاد. شكراً!`
-        : `Hello Eng. Hassan,\nI would like to book a 15-minute consultation call:\n\n• Name: ${name.trim()}\n• Day: ${dayLabel(chosenDay, "long")}\n• Time: ${slotLabel(slot)} (Cairo time)${topic.trim() ? `\n• Topic: ${topic.trim()}` : ""}\n\nPlease confirm the slot. Thank you!`
+        ? `مرحباً م. حسن،\nأرغب في حجز مكالمة استشارية 15 دقيقة:\n\n• الاسم: ${name.trim()}\n• الموبايل: ${phone.trim()}\n• اليوم: ${dayLabel(chosenDay, "long")}\n• الميعاد: ${slotLabel(slot)} (بتوقيت القاهرة)${topic.trim() ? `\n• الموضوع: ${topic.trim()}` : ""}\n\nبرجاء تأكيد الميعاد. شكراً!`
+        : `Hello Eng. Hassan,\nI would like to book a 15-minute consultation call:\n\n• Name: ${name.trim()}\n• Mobile: ${phone.trim()}\n• Day: ${dayLabel(chosenDay, "long")}\n• Time: ${slotLabel(slot)} (Cairo time)${topic.trim() ? `\n• Topic: ${topic.trim()}` : ""}\n\nPlease confirm the slot. Thank you!`
       : "";
+
+  async function submit() {
+    if (!ready || status === "sending" || !chosenDay || !slot) return;
+    setStatus("sending");
+    track("book_call", { day: day ?? "", slot });
+    try {
+      const res = await fetch(site.booking.endpoint, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ name: name.trim(), phone: phone.trim(), topic: topic.trim(), day, slot, locale }),
+      });
+      setStatus(res.ok ? "sent" : "error");
+    } catch {
+      setStatus("error");
+    }
+  }
 
   const chip = (active: boolean) =>
     cn(
@@ -113,6 +134,21 @@ export function BookingForm({ locale }: { locale: "ar" | "en" }) {
             />
           </label>
           <label className="block text-[0.85rem] text-ink">
+            {t("phone")}
+            <input
+              type="tel"
+              dir="ltr"
+              value={phone}
+              onChange={(event) => setPhone(event.target.value)}
+              maxLength={20}
+              autoComplete="tel"
+              inputMode="tel"
+              required
+              placeholder="01xxxxxxxxx"
+              className="mt-1.5 block w-full rounded-sm border border-hairline bg-paper px-3 py-2.5 text-[0.9rem] focus-visible:outline-2 focus-visible:outline-olive"
+            />
+          </label>
+          <label className="block text-[0.85rem] text-ink sm:col-span-2">
             {t("topic")}
             <input
               type="text"
@@ -134,17 +170,39 @@ export function BookingForm({ locale }: { locale: "ar" | "en" }) {
           <div className="flex justify-between gap-3"><dt className="text-paper/70">{t("time")}</dt><dd dir="ltr">{slot ? slotLabel(slot) : "—"}</dd></div>
           <div className="flex justify-between gap-3"><dt className="text-paper/70">{t("length")}</dt><dd>{t("length_value")}</dd></div>
         </dl>
-        {ready ? (
-          <a
-            href={buildWhatsAppUrl(message)}
-            target="_blank"
-            rel="noreferrer noopener"
-            onClick={() => track("book_call", { day: day ?? "", slot: slot ?? "" })}
-            className="mt-6 flex items-center justify-center gap-2 rounded-sm bg-orange px-4 py-3 text-[0.92rem] font-medium text-olive-dark"
+        {status === "sent" ? (
+          <div role="status" className="mt-6 rounded-sm border border-paper/25 px-4 py-3 text-[0.88rem]">
+            <p className="flex items-center gap-2 font-medium text-orange">
+              <CheckCircle2 size={18} aria-hidden />
+              {t("sent_title")}
+            </p>
+            <p className="mt-1.5 text-paper/80">{t("sent_body")}</p>
+          </div>
+        ) : status === "error" ? (
+          <div role="alert" className="mt-6 space-y-3 text-[0.85rem]">
+            <p className="text-paper/85">{t("error")}</p>
+            <a
+              href={buildWhatsAppUrl(message)}
+              target="_blank"
+              rel="noreferrer noopener"
+              onClick={() => track("book_call_whatsapp", { day: day ?? "", slot: slot ?? "" })}
+              className="flex items-center justify-center gap-2 rounded-sm bg-orange px-4 py-3 text-[0.92rem] font-medium text-olive-dark"
+            >
+              <MessageCircle size={18} aria-hidden />
+              {t("send_whatsapp")}
+            </a>
+          </div>
+        ) : ready ? (
+          <button
+            type="button"
+            onClick={submit}
+            disabled={status === "sending"}
+            aria-busy={status === "sending"}
+            className="mt-6 flex w-full items-center justify-center gap-2 rounded-sm bg-orange px-4 py-3 text-[0.92rem] font-medium text-olive-dark transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper disabled:opacity-70"
           >
-            <MessageCircle size={18} aria-hidden />
-            {t("send")}
-          </a>
+            <CalendarCheck size={18} aria-hidden />
+            {status === "sending" ? t("sending") : t("send")}
+          </button>
         ) : (
           <p className="mt-6 rounded-sm border border-paper/25 px-4 py-3 text-center text-[0.85rem] text-paper/75">{t("pick")}</p>
         )}

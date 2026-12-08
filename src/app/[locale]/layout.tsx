@@ -43,7 +43,7 @@ const csp = [
   `img-src 'self' data: blob: https://mir-s3-cdn-cf.behance.net https://kuula.co ${analyticsHosts.img}`.trim(),
   "font-src 'self' data:",
   "frame-src 'self' https://www.tiktok.com",
-  `connect-src 'self' ${analyticsHosts.connect}`.trim(),
+  `connect-src 'self' ${new URL(site.booking.endpoint).origin} ${analyticsHosts.connect}`.trim(),
   "media-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
