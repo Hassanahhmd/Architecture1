@@ -41,10 +41,10 @@ export default async function ProjectPage({
   return (
     <Section>
       <PageHero title={project.title[l]} subtitle={project.description[l]}>
-        <Link href={`/${locale}/projects`} className="mb-4 block text-[0.85rem] text-orange hover:underline">
+        <Link href={`/${locale}/projects`} className="mt-5 inline-block text-[0.85rem] text-brass-ink hover:underline">
           {t("nav.projects")}
         </Link>
-        <p className="mt-4 text-[0.9rem] text-paper/85">
+        <p className="mt-4 text-[0.9rem] text-ink-soft">
           {project.client} · {project.tools.join(" · ")}
         </p>
       </PageHero>
