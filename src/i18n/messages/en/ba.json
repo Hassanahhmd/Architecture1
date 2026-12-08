@@ -1,8 +1,7 @@
 {
-  "title": "Architectural Transformation: Bare Shell to Turnkey Luxury",
-  "desc": "Drag the split slider to witness the engineering transition from rough masonry to refined execution",
-  "badge": "Hyde Park Project - Mountain View",
-  "raw_label": "Bare Shell & Rough-in",
-  "fin_label": "Turnkey Luxury Handover",
-  "hint": "Drag the slider handle with touch or mouse to reveal transformation"
+  "title": "From bare shell to design",
+  "desc": "Drag the divider to see the space as a bare shell, then as designed. The \"before\" image is an illustrative visualization from the same angle; the \"after\" is my actual design.",
+  "raw_label": "Before: bare shell (illustrative)",
+  "fin_label": "After: design",
+  "hint": "Drag the handle with mouse or touch"
 }
