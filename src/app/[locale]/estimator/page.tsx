@@ -5,6 +5,8 @@ import { Section } from "@/components/ui/section";
 import { Estimator } from "./estimator";
 import { tiers, type TierKey } from "@/features/estimator/pricing";
 import { formatEGP } from "@/features/estimator/logic";
+import { guideSlug } from "@/features/guides/finishing-cost";
+import Link from "next/link";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -20,10 +22,13 @@ export default async function EstimatorPage({ params }: { params: Promise<{ loca
     <Section>
       <PageHero tag={t("est.tag")} title={t("est.title")} subtitle={t("est.subtitle")} />
       <Estimator locale={locale === "ar" ? "ar" : "en"} />
-      <section className="mt-16" aria-labelledby="matrix-title">
+      <section className="mt-16 print-hide" aria-labelledby="matrix-title">
         <p className="text-[0.78rem] tracking-[0.16em] text-brass-ink uppercase">{t("matrix.badge")}</p>
         <h2 id="matrix-title" className="mt-2 font-display text-[1.6rem]">{t("matrix.title")}</h2>
         <p className="mt-2 max-w-2xl text-[0.9rem] text-ink-soft">{t("matrix.desc")}</p>
+        <p className="mt-2 text-[0.9rem]">
+          <Link href={`/${locale}/guides/${guideSlug}`} className="text-olive underline-offset-4 hover:underline">{t("guide.read")}</Link>
+        </p>
         <div className="mt-6 overflow-x-auto">
           <table className="w-full min-w-[40rem] border-collapse text-start text-[0.85rem]">
             <thead>

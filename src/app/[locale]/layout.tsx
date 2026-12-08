@@ -11,6 +11,8 @@ import { Footer } from "@/components/layout/footer";
 import { TourFab } from "@/components/layout/tour-fab";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { JsonLd } from "@/components/seo/json-ld";
+import { Analytics, analyticsHosts } from "@/components/seo/analytics";
+import { ogImage, site } from "@/config/site";
 import { LegacyAnchorRedirect } from "@/components/layout/legacy-anchor-redirect";
 import "../globals.css";
 
@@ -36,27 +38,33 @@ export function generateStaticParams() {
  *  are ignored in a meta tag. Inline scripts and styles are needed by the Next.js export. */
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline' ${analyticsHosts.script}`.trim(),
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://mir-s3-cdn-cf.behance.net https://kuula.co",
+  `img-src 'self' data: blob: https://mir-s3-cdn-cf.behance.net https://kuula.co ${analyticsHosts.img}`.trim(),
   "font-src 'self' data:",
   "frame-src 'self' https://www.tiktok.com",
-  "connect-src 'self'",
+  `connect-src 'self' ${analyticsHosts.connect}`.trim(),
   "media-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
 ].join("; ");
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://hassanahhmd.github.io/Architecture1"),
-  openGraph: {
-    type: "website",
-    siteName: "Hassan Ahmed",
-    images: [{ url: "https://hassanahhmd.github.io/Architecture1/og.png", width: 1200, height: 630, alt: "Hassan Ahmed, Architecture Engineer and 3D Visualization Specialist" }],
-  },
-  twitter: { card: "summary_large_image", images: ["https://hassanahhmd.github.io/Architecture1/og.png"] },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const lang = locale === "ar" ? "ar" : "en";
+  return {
+    metadataBase: new URL("https://hassanahhmd.github.io/Architecture1"),
+    openGraph: {
+      type: "website",
+      siteName: site.name[lang],
+      locale: lang === "ar" ? "ar_EG" : "en_US",
+      alternateLocale: lang === "ar" ? "en_US" : "ar_EG",
+      images: [ogImage],
+    },
+    twitter: { card: "summary_large_image", images: [ogImage.url] },
+  };
+}
 
 export default async function LocaleLayout({
   children,
@@ -95,6 +103,7 @@ export default async function LocaleLayout({
           <main id="main">{children}</main>
           <Footer locale={locale as Locale} />
           <TourFab locale={locale as Locale} />
+          <Analytics />
         </NextIntlClientProvider>
       </body>
     </html>

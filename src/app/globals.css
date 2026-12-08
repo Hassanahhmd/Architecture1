@@ -125,26 +125,37 @@
   opacity: 1;
 }
 
-/* Printing the estimator: only the summary, on white, without the site chrome. */
+/* Smooth in-page jumps (anchors, "back to top"), only for visitors who have not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Printing the estimator: only the proposal (estimator/proposal.tsx), on white, without the site chrome. */
 @media print {
   header,
   footer,
   nav,
+  .scroll-progress,
   .print-hide {
     display: none !important;
   }
-  body {
-    background: #fff;
+  body,
+  main > section {
+    background: #fff !important;
     color: #000;
   }
-  .print-summary {
-    position: static !important;
-    width: 100% !important;
-    max-width: none !important;
+  main > section {
+    padding: 0 !important;
   }
-  .print-summary * {
-    color: #000 !important;
-    background: transparent !important;
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  .proposal {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 }
 

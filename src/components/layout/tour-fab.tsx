@@ -27,7 +27,7 @@ export function TourFab({ locale }: { locale: Locale }) {
         popoverTarget={MENU_ID}
         aria-label={t("quickActions")}
         title={t("quickActions")}
-        className="library-fab fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full bg-olive text-alabaster shadow-lg ring-2 ring-alabaster transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+        className="library-fab print-hide fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full bg-olive text-alabaster shadow-lg ring-2 ring-alabaster transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
       >
         <span aria-hidden="true" className="library-fab-ring absolute inset-0 rounded-full ring-2 ring-orange" />
         <Plus className="size-7" strokeWidth={2} aria-hidden="true" />

@@ -35,13 +35,13 @@ export const projects: Project[] = [
       "Photoshop",
       "Lighting Design"
     ],
-    "cover": "/images/projects/jewelry-store-1.jpg",
+    "cover": "/images/projects/jewelry-store-1.webp",
     "gallery": [
-      "/images/projects/jewelry-store-1.jpg",
-      "/images/projects/jewelry-store-2.jpg",
-      "/images/projects/jewelry-store-3.jpg",
-      "/images/projects/jewelry-store-4.jpg",
-      "/images/projects/jewelry-store-5.jpg",
+      "/images/projects/jewelry-store-1.webp",
+      "/images/projects/jewelry-store-2.webp",
+      "/images/projects/jewelry-store-3.webp",
+      "/images/projects/jewelry-store-4.webp",
+      "/images/projects/jewelry-store-5.webp",
       "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/4a33ac187527269.689d265da1ea5.png",
       "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/d7fb64187527269.689d265da2527.png"
     ]
@@ -64,10 +64,10 @@ export const projects: Project[] = [
       "Lumion",
       "Working Drawings"
     ],
-    "cover": "/images/projects/neoclassical-building-detail.jpg",
+    "cover": "/images/projects/neoclassical-building-detail.webp",
     "gallery": [
-      "/images/projects/neoclassical-building-detail.jpg",
-      "/images/projects/neoclassical-building-wide.jpg",
+      "/images/projects/neoclassical-building-detail.webp",
+      "/images/projects/neoclassical-building-wide.webp",
       "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/9ff924209462291.689d190e5cacf.png",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/6d4112209462291.689d190e5bb93.png",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/1523de209462291.689d190e5c312.png",
@@ -91,10 +91,10 @@ export const projects: Project[] = [
       "D5 Render",
       "Photoshop"
     ],
-    "cover": "/images/projects/master-suite-dressing.jpg",
+    "cover": "/images/projects/master-suite-dressing.webp",
     "gallery": [
-      "/images/projects/master-suite-dressing.jpg",
-      "/images/projects/dressing-vanity.jpg",
+      "/images/projects/master-suite-dressing.webp",
+      "/images/projects/dressing-vanity.webp",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/01bbc2187967907.65946e7247ca8.jpg",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/830c34187967907.65946e7249b08.jpg",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/81e02e187967907.65946e7248e20.jpg"
@@ -117,9 +117,9 @@ export const projects: Project[] = [
       "Lumion",
       "Photoshop"
     ],
-    "cover": "/images/projects/master-bedroom-marble.jpg",
+    "cover": "/images/projects/master-bedroom-marble.webp",
     "gallery": [
-      "/images/projects/master-bedroom-marble.jpg",
+      "/images/projects/master-bedroom-marble.webp",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/2275a6183964601.6549635aa30f1.jpg",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/78191f183964601.6549635aa3c3f.jpg",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/d7ab92183964601.6549635aa4c82.jpg"
@@ -142,9 +142,9 @@ export const projects: Project[] = [
       "D5 Render",
       "Photoshop"
     ],
-    "cover": "/images/projects/double-height-reception.jpg",
+    "cover": "/images/projects/double-height-reception.webp",
     "gallery": [
-      "/images/projects/double-height-reception.jpg",
+      "/images/projects/double-height-reception.webp",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/fe737a231648797.688cd4ec62c63.jpg",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/712d22231648797.688cd4ec626d6.jpg",
       "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/e5ea12231648797.688cd4ec63496.jpg"
@@ -167,9 +167,9 @@ export const projects: Project[] = [
       "Lumion",
       "Photoshop"
     ],
-    "cover": "/images/projects/luxe-villa.jpg",
+    "cover": "/images/projects/luxe-villa.webp",
     "gallery": [
-      "/images/projects/luxe-villa.jpg",
+      "/images/projects/luxe-villa.webp",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/dcacba209324363.66fd8244941c3.jpg",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/a7f6c8209324363.66fd82449b656.jpg",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/84928f209324363.66fd8244984e3.jpg",
@@ -199,9 +199,9 @@ export const projects: Project[] = [
       "3ds Max",
       "D5 Render"
     ],
-    "cover": "/images/projects/villa-entrance.jpg",
+    "cover": "/images/projects/villa-entrance.webp",
     "gallery": [
-      "/images/projects/villa-entrance.jpg",
+      "/images/projects/villa-entrance.webp",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/dcb271194502831.65fcde6154d2c.jpg",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/841e1a194502831.65fcde6154154.jpg"
     ]
@@ -223,9 +223,9 @@ export const projects: Project[] = [
       "3ds Max",
       "D5 Render"
     ],
-    "cover": "/images/projects/boss-desk.jpg",
+    "cover": "/images/projects/boss-desk.webp",
     "gallery": [
-      "/images/projects/boss-desk.jpg",
+      "/images/projects/boss-desk.webp",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/1ba745187385871.6587402ef2021.jpg",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/4e3f36187385871.6587402ef2b90.jpg",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/d9430f187385871.6587402ef1217.jpg",
@@ -248,9 +248,9 @@ export const projects: Project[] = [
       "3ds Max",
       "Lumion"
     ],
-    "cover": "/images/projects/modern-kitchen-360.jpg",
+    "cover": "/images/projects/modern-kitchen-360.webp",
     "gallery": [
-      "/images/projects/modern-kitchen-360.jpg",
+      "/images/projects/modern-kitchen-360.webp",
       "https://kuula.co/shareimg/6512-fc76-981f-4805/en_3716/01-cover.jpg"
     ]
   },
@@ -270,9 +270,9 @@ export const projects: Project[] = [
       "Lumion",
       "AutoCAD"
     ],
-    "cover": "/images/projects/roof-design.jpg",
+    "cover": "/images/projects/roof-design.webp",
     "gallery": [
-      "/images/projects/roof-design.jpg",
+      "/images/projects/roof-design.webp",
       "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/3e7e09243825161.6989ff455c333.jpg",
       "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/3afba3243825161.6989ff455e065.png",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/3147ce243825161.6989ff455d0ec.jpg",
@@ -296,9 +296,9 @@ export const projects: Project[] = [
       "3ds Max",
       "Photoshop"
     ],
-    "cover": "/images/projects/majles-luxury.jpg",
+    "cover": "/images/projects/majles-luxury.webp",
     "gallery": [
-      "/images/projects/majles-luxury.jpg",
+      "/images/projects/majles-luxury.webp",
       "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/fdc30d185126543.655e2db971a72.jpg",
       "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/106121185126543.655e2db972538.jpg",
       "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/ff286a185126543.655e2db972f9d.jpg",
@@ -322,9 +322,9 @@ export const projects: Project[] = [
       "MEP Coordination",
       "Site Execution"
     ],
-    "cover": "/images/projects/neoclassical-apartment.jpg",
+    "cover": "/images/projects/neoclassical-apartment.webp",
     "gallery": [
-      "/images/projects/neoclassical-apartment.jpg",
+      "/images/projects/neoclassical-apartment.webp",
       "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/9cbafe179155205.64f4f765a826a.jpg"
     ]
   },
@@ -344,9 +344,9 @@ export const projects: Project[] = [
       "3ds Max",
       "Lumion"
     ],
-    "cover": "/images/projects/panoramic-bedroom.jpg",
+    "cover": "/images/projects/panoramic-bedroom.webp",
     "gallery": [
-      "/images/projects/panoramic-bedroom.jpg",
+      "/images/projects/panoramic-bedroom.webp",
       "https://kuula.co/shareimg/6534-1bbd-0449-1163/en_6767/01-cover.jpg"
     ]
   },
@@ -367,9 +367,9 @@ export const projects: Project[] = [
       "3ds Max",
       "Lumion"
     ],
-    "cover": "/images/projects/reception-american.jpg",
+    "cover": "/images/projects/reception-american.webp",
     "gallery": [
-      "/images/projects/reception-american.jpg",
+      "/images/projects/reception-american.webp",
       "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/c1c802179852147.6500c484b4270.jpg",
       "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/6c52e6179852147.6500c484b372d.jpg",
       "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/434966179852147.6500c484b2b72.jpg"
@@ -391,9 +391,9 @@ export const projects: Project[] = [
       "3ds Max",
       "D5 Render"
     ],
-    "cover": "/images/projects/luxury-bathroom.jpg",
+    "cover": "/images/projects/luxury-bathroom.webp",
     "gallery": [
-      "/images/projects/luxury-bathroom.jpg",
+      "/images/projects/luxury-bathroom.webp",
       "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/1063a8186382467.65746c2ee9fb5.jpg",
       "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/030e8f186382467.65746c2ee9101.jpg"
     ]
@@ -414,9 +414,9 @@ export const projects: Project[] = [
       "AutoCAD",
       "3ds Max"
     ],
-    "cover": "/images/projects/kitchen-design.jpg",
+    "cover": "/images/projects/kitchen-design.webp",
     "gallery": [
-      "/images/projects/kitchen-design.jpg",
+      "/images/projects/kitchen-design.webp",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/375904243825531.698a121ba5cfe.png",
       "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/08723d243825531.698a121ba7dfa.png",
       "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/73e500243825531.698a121ba63b9.jpg",

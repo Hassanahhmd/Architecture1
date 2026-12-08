@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/ui/reveal";
 import { LibraryShowcase } from "@/components/library/library-showcase";
 import { AudiencePaths } from "@/components/layout/audience-paths";
+import { DesignProcess } from "@/components/layout/design-process";
 import { buildWhatsAppUrl, site } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
 
@@ -55,11 +56,11 @@ function HomeContent({ locale }: { locale: Locale }) {
   ];
 
   const cards = [
-    { href: `/${locale}/projects`, title: t("projects.title"), blurb: t("projects.subtitle"), image: "/images/projects/luxe-villa.jpg" },
-    { href: `/${locale}/tour`, title: t("tour.title"), blurb: t("tour.desc"), image: "/images/tour-poster-card.jpg" },
-    { href: `/${locale}/lab`, title: t("lab.title"), blurb: t("lab.subtitle"), image: "/images/projects/master-bedroom-marble.jpg" },
-    { href: `/${locale}/estimator`, title: t("est.title"), blurb: t("est.subtitle"), image: "/images/projects/neoclassical-apartment.jpg" },
-    { href: `/${locale}/reels`, title: t("tiktok.title"), blurb: t("tiktok.subtitle"), image: "/images/projects/kitchen-design.jpg" },
+    { href: `/${locale}/projects`, title: t("projects.title"), blurb: t("projects.subtitle"), image: "/images/projects/luxe-villa.webp" },
+    { href: `/${locale}/tour`, title: t("tour.title"), blurb: t("tour.desc"), image: "/images/tour-poster-card.webp" },
+    { href: `/${locale}/lab`, title: t("lab.title"), blurb: t("lab.subtitle"), image: "/images/projects/master-bedroom-marble.webp" },
+    { href: `/${locale}/estimator`, title: t("est.title"), blurb: t("est.subtitle"), image: "/images/projects/neoclassical-apartment.webp" },
+    { href: `/${locale}/reels`, title: t("tiktok.title"), blurb: t("tiktok.subtitle"), image: "/images/projects/kitchen-design.webp" },
   ];
 
   return (
@@ -114,7 +115,7 @@ function HomeContent({ locale }: { locale: Locale }) {
           <div className="relative mx-auto w-full max-w-[14rem] sm:max-w-sm">
             <div className="relative aspect-4/5 overflow-hidden rounded-lg border border-hairline bg-olive/10">
               <Image
-                src="/images/profile.jpg"
+                src="/images/profile.webp"
                 alt={t("hero.name")}
                 fill
                 priority
@@ -147,6 +148,8 @@ function HomeContent({ locale }: { locale: Locale }) {
       </Section>
 
       <LibraryShowcase />
+
+      <DesignProcess />
 
       <Section>
         <SectionHeading tag={t("exp.tag")} title={t("exp.title")} subtitle={t("exp.subtitle")} />

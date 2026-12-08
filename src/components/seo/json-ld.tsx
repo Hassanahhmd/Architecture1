@@ -1,4 +1,5 @@
-import { site } from "@/config/site";
+import { ogImage, site } from "@/config/site";
+import { tiers } from "@/features/estimator/pricing";
 import type { Locale } from "@/i18n/routing";
 
 const base = "https://hassanahhmd.github.io/Architecture1";
@@ -6,6 +7,7 @@ const base = "https://hassanahhmd.github.io/Architecture1";
 /** Person and ProfessionalService structured data, built only from config/site.ts. */
 export function JsonLd({ locale }: { locale: Locale }) {
   const sameAs = site.socials.map((s) => s.href);
+  const rates = Object.values(tiers).map((tier) => tier.rate);
   const data = [
     {
       "@context": "https://schema.org",
@@ -23,6 +25,9 @@ export function JsonLd({ locale }: { locale: Locale }) {
       "@type": "ProfessionalService",
       name: site.name[locale],
       description: site.role[locale],
+      image: ogImage.url,
+      priceRange: `EGP ${Math.min(...rates)}–${Math.max(...rates)} / m²`,
+      knowsAbout: ["Architecture", "Interior design", "Finishing", "3D visualization"],
       url: `${base}/${locale}/`,
       telephone: site.phone,
       email: site.email,

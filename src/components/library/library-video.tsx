@@ -52,7 +52,7 @@ export function LibraryVideo({ label, badge, playCta, duration, platforms }: Lib
               aria-label={`${playCta}: ${label}`}
               className="group absolute inset-0 flex flex-col justify-end text-start focus-visible:outline-none"
             >
-              <Image src="/library/update.jpg" alt="" fill sizes="18.5rem" className="object-cover" />
+              <Image src="/library/update.webp" alt="" fill sizes="18.5rem" className="object-cover" />
               <span aria-hidden className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/10 to-transparent" />
 
               <span className="absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-orange px-2.5 py-1 text-[0.75rem] font-semibold text-ink shadow-md">

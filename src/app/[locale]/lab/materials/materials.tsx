@@ -6,7 +6,7 @@ import { useState } from "react";
 type L = { en: string; ar: string };
 const presets: { img: string; name: L; title: L; desc: L; specs: L[]; swatches: [string, string][] }[] = [
   {
-    img: "/images/projects/double-height-reception.jpg",
+    img: "/images/projects/double-height-reception.webp",
     name: { ar: "نيوكلاسيك فخم (Calacatta Gold)", en: "Neoclassical Luxury (Calacatta)" },
     title: { ar: "نيوكلاسيك ملكي (Calacatta & Brass)", en: "Royal Neoclassical (Calacatta & Brass)" },
     desc: { ar: "رخام كلكتا إيطالي متصل العروق مع إكسسوارات برونزية ذهبية وإضاءة وورم.", en: "Italian bookmatched Calacatta marble with golden brass accents and warm lighting." },
@@ -18,7 +18,7 @@ const presets: { img: string; name: L; title: L; desc: L; specs: L[]; swatches: 
     swatches: [["#e8e4de", "Calacatta Marble"], ["#c5a880", "Brushed Brass"], ["#252830", "Shadow Gray"]],
   },
   {
-    img: "/images/projects/majles-luxury.jpg",
+    img: "/images/projects/majles-luxury.webp",
     name: { ar: "مودرن دافئ (Walnut & Stone)", en: "Warm Modern (Walnut & Stone)" },
     title: { ar: "مودرن دافئ (American Walnut)", en: "Warm Modern (American Walnut)" },
     desc: { ar: "أخشاب جوز أمريكي طبيعية مدمجة مع حجر ترافنتينو بيج ومخمل فاخر.", en: "Natural American walnut combined with beige travertine stone and luxurious velvet." },
@@ -30,7 +30,7 @@ const presets: { img: string; name: L; title: L; desc: L; specs: L[]; swatches: 
     swatches: [["#5d4037", "American Walnut"], ["#d7ccc8", "Beige Travertine"], ["#bcaaa4", "Warm Linen"]],
   },
   {
-    img: "/images/projects/boss-desk.jpg",
+    img: "/images/projects/boss-desk.webp",
     name: { ar: "تنفيذي صناعي (Executive Matte)", en: "Executive Industrial (Matte Black)" },
     title: { ar: "تنفيذي عصري (Smoked Oak & Charcoal)", en: "Modern Executive (Smoked Oak & Charcoal)" },
     desc: { ar: "ألواح أكوستيك فحمية داكنة، أخشاب بلوط مدخن، وخطوط إضاءة ماجنتيك حادة.", en: "Dark charcoal acoustic panels, smoked oak wood and sharp magnetic lighting lines." },

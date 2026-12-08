@@ -35,7 +35,7 @@ export function Lighting({ locale, labels, hud }: { locale: "en" | "ar"; labels:
       </p>
       <div className="relative aspect-16/10 overflow-hidden rounded-md border border-hairline bg-ink/90">
         <Image
-          src="/images/projects/facade.jpg"
+          src="/images/projects/facade.webp"
           alt=""
           fill
           sizes="(min-width: 1024px) 70vw, 100vw"

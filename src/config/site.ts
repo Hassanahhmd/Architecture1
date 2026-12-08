@@ -14,6 +14,10 @@ export const site = {
   behance: "https://www.behance.net/Hassan_ahhmd",
   tiktok: "https://www.tiktok.com/@designscape_art",
   whatsappBase: "https://wa.me/201096978258",
+  /** A 15-minute consultation booking page (Calendly or Google Calendar appointment link). Empty hides the button. */
+  bookingUrl: "",
+  /** Google Analytics 4 measurement ID (G-XXXXXXX) and Microsoft Clarity project ID. Empty loads nothing. */
+  analytics: { gaId: "", clarityId: "" },
   socials: [
     { key: "behance", label: "Behance", href: "https://www.behance.net/Hassan_ahhmd" },
     { key: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@designscape_art" },
@@ -22,6 +26,14 @@ export const site = {
     { key: "telegram", label: "Telegram", href: "https://t.me/designscape_library" },
   ],
 } as const;
+
+/** The share image for WhatsApp, LinkedIn and Facebook link previews (1200x630). */
+export const ogImage = {
+  url: "https://hassanahhmd.github.io/Architecture1/og.png",
+  width: 1200,
+  height: 630,
+  alt: "Hassan Ahmed, Architecture Engineer and 3D Visualization Specialist",
+};
 
 /** Every WhatsApp link on the site goes through this builder. */
 export function buildWhatsAppUrl(message: string) {

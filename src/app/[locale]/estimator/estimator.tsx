@@ -1,12 +1,15 @@
 "use client";
 
-import { useReducer } from "react";
+import { useEffect, useReducer, useState } from "react";
+import { flushSync } from "react-dom";
 import { useTranslations } from "next-intl";
 import { computeEstimate, formatEGP, type Selection } from "@/features/estimator/logic";
 import { areaRange, defaultSelection, tiers, units, type TierKey, type UnitKey } from "@/features/estimator/pricing";
-import { buildWhatsAppUrl } from "@/config/site";
+import { buildWhatsAppUrl, site } from "@/config/site";
+import { track } from "@/lib/track";
 import { whatsappTierCopy } from "@/features/estimator/whatsapp-copy";
 import { cn } from "@/lib/cn";
+import { Proposal } from "./proposal";
 
 type Action =
   | { type: "unit"; value: UnitKey }
@@ -30,6 +33,21 @@ function reducer(state: Selection, action: Action): Selection {
 export function Estimator({ locale }: { locale: "ar" | "en" }) {
   const t = useTranslations();
   const [selection, dispatch] = useReducer(reducer, defaultSelection);
+  const [clientName, setClientName] = useState("");
+  const [issuedAt, setIssuedAt] = useState<Date | null>(null);
+
+  // Stamp the proposal's date and number on every print, from the button or from Ctrl+P / the browser menu.
+  // beforeprint is an external browser event, so subscribing to it is the one job this effect does.
+  useEffect(() => {
+    const stamp = () => flushSync(() => setIssuedAt(new Date()));
+    window.addEventListener("beforeprint", stamp);
+    return () => window.removeEventListener("beforeprint", stamp);
+  }, []);
+
+  const printProposal = () => {
+    track("estimator_proposal", { tier: selection.tier, unit: selection.unit, area: selection.area, total: estimate.total });
+    window.print();
+  };
   const estimate = computeEstimate(selection);
   const unitKeys = Object.keys(units) as UnitKey[];
   const tierKeys = Object.keys(tiers) as TierKey[];
@@ -112,7 +130,10 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
                   name="tier"
                   value={tier}
                   checked={selection.tier === tier}
-                  onChange={() => dispatch({ type: "tier", value: tier })}
+                  onChange={() => {
+                    dispatch({ type: "tier", value: tier });
+                    track("estimator_tier", { tier });
+                  }}
                   className="sr-only"
                 />
                 <span className="flex items-baseline justify-between gap-3">
@@ -161,7 +182,7 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
         </fieldset>
       </div>
 
-      <aside className="print-summary h-fit rounded-md border-t-4 border-t-orange bg-olive-dark p-6 text-paper print:bg-transparent print:text-ink lg:sticky lg:top-24 print:border-0 print:p-0">
+      <aside className="print-hide h-fit rounded-md border-t-4 border-t-orange bg-olive-dark p-6 text-paper print:bg-transparent print:text-ink lg:sticky lg:top-24 print:border-0 print:p-0">
         <p className="text-[0.78rem] tracking-[0.16em] text-orange print:text-brass-ink uppercase">{t("est.summary_tag")}</p>
         <p className="mt-2 text-[0.85rem] text-paper/80 print:text-ink-soft">{t("est.summary_title")}</p>
         <p className="mt-3 inline-flex items-center gap-2 rounded-xs bg-paper/10 px-2.5 py-1 text-[0.82rem] text-paper print:bg-transparent print:px-0 print:text-ink">
@@ -207,24 +228,50 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
 
         <p className="mt-4 text-[0.75rem] text-paper/80 print:text-ink-soft">{t("est.disclaimer")}</p>
 
-        <div className="mt-5 flex flex-col gap-2 print-hide">
+        <label className="mt-5 block text-[0.8rem] text-paper/80">
+          {t("est.client_label")}
+          <input
+            type="text"
+            value={clientName}
+            onChange={(event) => setClientName(event.target.value)}
+            placeholder={t("est.client_placeholder")}
+            maxLength={60}
+            autoComplete="name"
+            className="mt-1.5 block w-full rounded-sm border border-paper/30 bg-paper/10 px-3 py-2 text-[0.9rem] text-paper placeholder:text-paper/50 focus-visible:outline-2 focus-visible:outline-orange"
+          />
+        </label>
+
+        <div className="mt-3 flex flex-col gap-2">
           <a
             href={buildWhatsAppUrl(message)}
             target="_blank"
             rel="noreferrer noopener"
+            onClick={() => track("estimator_whatsapp", { tier: selection.tier, total: estimate.total })}
             className="rounded-sm bg-orange px-4 py-3 text-center text-[0.9rem] font-medium text-olive-dark"
           >
             {t("est.cta_whatsapp")}
           </a>
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={printProposal}
             className="rounded-sm border border-paper/40 px-4 py-3 text-[0.9rem] text-paper"
           >
             {t("est.cta_print")}
           </button>
+          {site.bookingUrl ? (
+            <a
+              href={site.bookingUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              onClick={() => track("book_call", { from: "estimator" })}
+              className="rounded-sm border border-orange/60 px-4 py-3 text-center text-[0.9rem] text-orange"
+            >
+              {t("contact.book_call")}
+            </a>
+          ) : null}
         </div>
       </aside>
+      <Proposal locale={locale} selection={selection} estimate={estimate} clientName={clientName} issuedAt={issuedAt} addons={addonsText} />
     </div>
   );
 }

@@ -15,7 +15,8 @@
     "i18n:check": "node scripts/i18n-check.mjs",
     "analyze": "node scripts/bundle-report.mjs",
     "images:fetch": "node scripts/fetch-remote-images.mjs",
-    "e2e": "BASE_PATH= next build && node scripts/trim-font-preloads.mjs && playwright test"
+    "e2e": "BASE_PATH= next build && node scripts/trim-font-preloads.mjs && playwright test",
+    "qr": "node scripts/qr-code.mjs"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.4.1",
@@ -42,6 +43,7 @@
     "axe-core": "^4.14.1",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "qrcode": "^1.5.4",
     "react-scan": "^0.5.7",
     "tailwindcss": "4.3.3",
     "typescript": "^5",

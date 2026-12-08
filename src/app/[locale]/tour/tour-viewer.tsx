@@ -115,7 +115,7 @@ export function TourViewer({ locale }: { locale: string }) {
           ) : (
             <div className="absolute inset-0">
               <Image
-                src="/images/tour-poster.jpg"
+                src="/images/tour-poster.webp"
                 alt=""
                 fill
                 sizes="90vw"

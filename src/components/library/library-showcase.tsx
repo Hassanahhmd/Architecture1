@@ -55,7 +55,7 @@ export function LibraryShowcase() {
       <Reveal className="mt-12">
         <div className="grid items-center gap-6 overflow-hidden rounded-lg border border-hairline bg-alabaster p-5 md:grid-cols-[1.1fr_1fr] md:p-7">
           <div className="relative aspect-[1200/728] overflow-hidden rounded-lg border border-hairline bg-olive-dark">
-            <Image src="/library/max-new.jpg" alt={t("max_alt")} fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
+            <Image src="/library/max-new.webp" alt={t("max_alt")} fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
           </div>
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-orange px-3 py-1 text-[0.8rem] font-semibold text-ink">

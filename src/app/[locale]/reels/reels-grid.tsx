@@ -44,7 +44,7 @@ export function ReelsGrid() {
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-105"
                   />
                   <span aria-hidden className="absolute inset-0 bg-ink/25 transition-opacity group-hover:opacity-0" />
                   <span className="relative inline-flex h-14 w-14 items-center justify-center rounded-full bg-ink/55 ring-2 ring-alabaster/70 backdrop-blur-sm">

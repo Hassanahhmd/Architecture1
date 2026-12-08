@@ -19,8 +19,8 @@ export default async function PanoramaPage({ params }: { params: Promise<{ local
       <div className="mt-6">
         <Panorama
           rooms={[
-            { src: "/images/projects/modern-kitchen-360.jpg", label: t("tour.r1") },
-            { src: "/images/projects/double-height-reception.jpg", label: t("tour.r2") },
+            { src: "/images/projects/modern-kitchen-360.webp", label: t("tour.r1") },
+            { src: "/images/projects/double-height-reception.webp", label: t("tour.r2") },
           ]}
         />
       </div>
