@@ -5,11 +5,10 @@ import { Section, SectionHeading } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { site } from "@/config/site";
+import { LibraryVideo } from "./library-video";
 
 /** Design Scape Library: the SketchUp kitchen library on sale at the licence server's /get page. */
 export const LIBRARY_SHOP_URL = "https://eng-hassan-lasheen.kitchenforge.workers.dev/get";
-// Static export on GitHub Pages: plain <video> URLs need the base path that next/image adds on its own.
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const FEATURE_KEYS = ["f1", "f2", "f3", "f4"] as const;
 
 export function LibraryShowcase() {
@@ -43,15 +42,13 @@ export function LibraryShowcase() {
             ) : null}
           </div>
         </div>
-        <Reveal className="mx-auto w-full max-w-[17rem]">
-          <video
-            className="aspect-9/16 w-full rounded-lg border border-hairline bg-olive-dark shadow-lg"
-            src={`${BASE}/library/update.mp4`}
-            poster={`${BASE}/library/update.jpg`}
-            preload="none"
-            controls
-            playsInline
-            aria-label={t("video_label")}
+        <Reveal className="mx-auto w-full max-w-[20rem] md:w-[20rem]">
+          <LibraryVideo
+            label={t("video_label")}
+            badge={t("video_badge")}
+            playCta={t("video_play")}
+            duration="1:01"
+            platforms="SketchUp + 3ds Max"
           />
         </Reveal>
       </div>
