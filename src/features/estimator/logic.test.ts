@@ -3,14 +3,19 @@ import { computeEstimate, computeTimeline, clampArea } from "./logic";
 import { defaultSelection } from "./pricing";
 
 describe("estimator", () => {
-  it("reproduces the original default exactly", () => {
-    const estimate = computeEstimate(defaultSelection);
+  it("reproduces the original elite estimate exactly", () => {
+    const estimate = computeEstimate({ ...defaultSelection, tier: "elite" });
     expect(estimate.total).toBe(3_310_000);
     expect(estimate.ratePerM2).toBe(20_688);
   });
 
+  it("opens on the mid-range package so the first total is not the top of the range", () => {
+    expect(defaultSelection.tier).toBe("med");
+    expect(computeEstimate(defaultSelection).total).toBe((7_000 + 550) * 160 + 22_000);
+  });
+
   it("applies the unit multiplier before per-m2 add-ons", () => {
-    const estimate = computeEstimate({ ...defaultSelection, unit: "villa", gypsum: false, door: false });
+    const estimate = computeEstimate({ ...defaultSelection, tier: "elite", unit: "villa", gypsum: false, door: false });
     expect(estimate.effectiveRate).toBe(23_000);
     expect(estimate.total).toBe(23_000 * 160);
   });

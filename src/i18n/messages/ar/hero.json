@@ -15,5 +15,20 @@
   "whatsapp": "محادثة واتساب",
   "avatar_label": "HASSAN AHMED ARCHITECTURE",
   "floating_projects": "مشروع منفذ",
-  "floating_satisfaction": "جودة وتسليم للمفتاح"
+  "floating_satisfaction": "جودة وتسليم للمفتاح",
+  "paths": {
+    "tag": "ابدأ من هنا",
+    "client": {
+      "eyebrow": "لأصحاب البيوت",
+      "title": "بتخطط لتصميم وتشطيب بيتك؟",
+      "body": "من الفكرة لحد التسليم. اعرف ميزانيتك التقديرية فوراً، وكلم م. حسن على واتساب.",
+      "cta": "احسب التكلفة"
+    },
+    "designer": {
+      "eyebrow": "للمصممين",
+      "title": "محتاج عناصر ثري دي جاهزة؟",
+      "body": "مكتبة Design Scape: عناصر مطابخ لسكتش أب و3ds Max توفر عليك ساعات من الرسم.",
+      "cta": "تصفح المكتبة"
+    }
+  }
 }

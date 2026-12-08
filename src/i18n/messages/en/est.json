@@ -37,5 +37,6 @@
   "currency": "EGP",
   "weeks": "weeks",
   "disclaimer": "Indicative pricing; final cost depends on site and delivery.",
-  "m2_label": "Post MEP rough-in"
+  "m2_label": "Post MEP rough-in",
+  "selected_tier": "Package:"
 }

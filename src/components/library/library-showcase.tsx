@@ -16,8 +16,7 @@ export function LibraryShowcase() {
   const telegram = site.socials.find((s) => s.key === "telegram")?.href;
   return (
     <Section id="library" tone="sand">
-      {/* md:pl-24 keeps the video clear of the fixed shortcut stack at bottom-left (see tour-fab.tsx), as in the footer */}
-      <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-center md:pl-24">
+      <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-center">
         <div>
           <SectionHeading tag={t("tag")} title={t("title")} subtitle={t("subtitle")} />
           <ul className="space-y-2.5">
@@ -53,7 +52,7 @@ export function LibraryShowcase() {
         </Reveal>
       </div>
       {/* 0.1.46: the 3ds Max version comes free with the SketchUp subscription */}
-      <Reveal className="mt-12 md:pl-24">
+      <Reveal className="mt-12">
         <div className="grid items-center gap-6 overflow-hidden rounded-lg border border-hairline bg-alabaster p-5 md:grid-cols-[1.1fr_1fr] md:p-7">
           <div className="relative aspect-[1200/728] overflow-hidden rounded-lg border border-hairline bg-olive-dark">
             <Image src="/library/max-new.jpg" alt={t("max_alt")} fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />

@@ -35,7 +35,7 @@ export const areaRange = { min: 50, max: 600, step: 5, default: 160 } as const;
 
 export const defaultSelection = {
   unit: "apartment" as UnitKey,
-  tier: "elite" as TierKey,
+  tier: "med" as TierKey,
   area: 160,
   gypsum: true,
   door: true,

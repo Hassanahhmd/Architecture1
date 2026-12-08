@@ -17,6 +17,9 @@ const ProjectModal = dynamic(() => import("@/components/projects/project-modal")
 
 type Filter = ProjectCategory | "all";
 
+/** A filter with no projects yet reads as an unfinished site, so it stays hidden until one is added. */
+const shownCategories = categories.filter((category) => projects.some((p) => p.category === category));
+
 const labels: Record<Filter, string> = {
   all: "projects.filter_all",
   architectural: "projects.filter_arch",
@@ -74,7 +77,7 @@ export function ProjectsGrid({
 
   useEffect(() => {
     const param = new URLSearchParams(window.location.search).get("category");
-    if (!param || !(categories as string[]).includes(param)) return;
+    if (!param || !(shownCategories as string[]).includes(param)) return;
     const id = requestAnimationFrame(() => setFilter(param as Filter));
     return () => cancelAnimationFrame(id);
   }, []);
@@ -97,7 +100,7 @@ export function ProjectsGrid({
   return (
     <>
       <div className="mb-8 flex flex-wrap gap-2">
-        {(["all", ...categories] as Filter[]).map((key) => (
+        {(["all", ...shownCategories] as Filter[]).map((key) => (
           <button
             key={key}
             type="button"

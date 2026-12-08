@@ -15,5 +15,20 @@
   "whatsapp": "WhatsApp Chat",
   "avatar_label": "HASSAN AHMED ARCHITECTURE",
   "floating_projects": "Delivered Projects",
-  "floating_satisfaction": "Turnkey Quality"
+  "floating_satisfaction": "Turnkey Quality",
+  "paths": {
+    "tag": "Where to start",
+    "client": {
+      "eyebrow": "For homeowners",
+      "title": "Planning to design and finish your home?",
+      "body": "From concept to handover. Get an instant budget estimate, then talk to Eng. Hassan on WhatsApp.",
+      "cta": "Estimate my cost"
+    },
+    "designer": {
+      "eyebrow": "For designers",
+      "title": "Looking for ready 3D assets?",
+      "body": "Design Scape Library: SketchUp and 3ds Max kitchen components that save hours of modelling.",
+      "cta": "Explore the library"
+    }
+  }
 }

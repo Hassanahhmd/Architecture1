@@ -1,53 +1,64 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Box, Library } from "lucide-react";
+import { Box, Library, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/routing";
 
-/** Floating trial and tour shortcuts, fixed to the physical left edge in both locales. */
+const MENU_ID = "quick-actions";
+
+const pill =
+  "flex items-center gap-3 rounded-full bg-paper py-2 ps-2 pe-4 text-[0.88rem] text-ink shadow-lg ring-1 ring-hairline transition-colors hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass";
+
+/**
+ * One compact launcher at the bottom-right that opens the library and tour shortcuts.
+ * It replaced two large always-visible buttons that covered page content. The menu uses the
+ * native Popover API, so Escape and outside clicks close it without any client state.
+ */
 export function TourFab({ locale }: { locale: Locale }) {
   const t = useTranslations("nav");
   const pathname = usePathname() || "";
   const showTour = !/\/tour\/?$/.test(pathname);
   return (
-    <div className="fixed bottom-5 left-4 z-40 flex flex-col items-center gap-3">
-      <a
-        href="https://eng-hassan-lasheen.kitchenforge.workers.dev/get"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={t("libraryFab")}
-        title={t("libraryFab")}
-        className="library-fab relative grid size-[4.8rem] shrink-0 place-items-center rounded-full bg-brass text-ink shadow-lg ring-2 ring-alabaster transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+    <>
+      <button
+        type="button"
+        popoverTarget={MENU_ID}
+        aria-label={t("quickActions")}
+        title={t("quickActions")}
+        className="library-fab fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full bg-olive text-alabaster shadow-lg ring-2 ring-alabaster transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
       >
-        <span aria-hidden="true" className="library-fab-ring absolute inset-0 rounded-full ring-2 ring-olive" />
-        <Library className="size-8" strokeWidth={1.8} aria-hidden="true" />
-      </a>
-      {showTour && (
-        <Link
-          href={`/${locale}/tour`}
-          aria-label={t("tourFab")}
-          title={t("tourFab")}
-          className="tour-fab relative grid size-[4.8rem] shrink-0 place-items-center rounded-full bg-olive shadow-lg ring-2 ring-alabaster transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+        <span aria-hidden="true" className="library-fab-ring absolute inset-0 rounded-full ring-2 ring-orange" />
+        <Plus className="size-7" strokeWidth={2} aria-hidden="true" />
+      </button>
+
+      <div
+        id={MENU_ID}
+        popover="auto"
+        className="fixed inset-auto right-4 bottom-22 m-0 flex-col items-end gap-2 bg-transparent p-0 open:flex"
+      >
+        <a
+          href="https://eng-hassan-lasheen.kitchenforge.workers.dev/get"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t("libraryFab")}
+          className={pill}
         >
-          <span aria-hidden="true" className="tour-fab-ring absolute inset-0 rounded-full ring-2 ring-orange" />
-          <Image
-            src="/images/tour-fab.jpg"
-            alt=""
-            width={120}
-            height={120}
-            className="size-full rounded-full object-cover"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute -bottom-0.5 -right-0.5 grid size-8 place-items-center rounded-full bg-olive text-alabaster ring-2 ring-alabaster"
-          >
-            <Box className="size-5" strokeWidth={2} />
+          <span className="grid size-9 place-items-center rounded-full bg-brass text-ink">
+            <Library className="size-5" strokeWidth={1.8} aria-hidden="true" />
           </span>
-        </Link>
-      )}
-    </div>
+          {t("libraryShort")}
+        </a>
+        {showTour && (
+          <Link href={`/${locale}/tour`} aria-label={t("tourFab")} className={pill}>
+            <span className="grid size-9 place-items-center rounded-full bg-olive text-alabaster">
+              <Box className="size-5" strokeWidth={2} aria-hidden="true" />
+            </span>
+            {t("tourShort")}
+          </Link>
+        )}
+      </div>
+    </>
   );
 }

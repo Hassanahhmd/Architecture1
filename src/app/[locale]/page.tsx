@@ -9,6 +9,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/ui/reveal";
 import { LibraryShowcase } from "@/components/library/library-showcase";
+import { AudiencePaths } from "@/components/layout/audience-paths";
 import { buildWhatsAppUrl, site } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
 
@@ -130,6 +131,8 @@ function HomeContent({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
+
+      <AudiencePaths locale={locale} />
 
       <Section tone="olive" className="!py-10 md:!py-24">
         <dl className="grid grid-cols-2 gap-x-5 gap-y-6 lg:grid-cols-4 lg:gap-8">
