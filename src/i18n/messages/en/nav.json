@@ -16,7 +16,9 @@
   "tourFab": "Open the 3D villa tour",
   "libraryFab": "Open Design Scape Library trial and plans in a new tab",
   "skip": "Skip to content",
-  "quickActions": "Quick links: library and 3D tour",
+  "quickActions": "Quick links: portfolio, library and 3D tour",
   "libraryShort": "Design Scape Library",
-  "tourShort": "3D villa tour"
+  "tourShort": "3D villa tour",
+  "portfolioShort": "Portfolio",
+  "portfolioFab": "Open the portfolio in a new tab"
 }

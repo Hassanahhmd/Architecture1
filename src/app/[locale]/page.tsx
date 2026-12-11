@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowUpRight, BadgeCheck, Box, Calculator, CalendarCheck, LayoutGrid, MessageCircle } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Box, CalendarCheck, LayoutGrid, MessageCircle } from "lucide-react";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { SectionCard } from "@/components/layout/section-card";
 import { ButtonLink } from "@/components/ui/button";
@@ -94,9 +94,9 @@ function HomeContent({ locale }: { locale: Locale }) {
             </ul>
 
             <div className="mt-8 grid max-w-md grid-cols-1 gap-3 sm:grid-cols-2">
-              <ButtonLink href={`/${locale}/estimator`} className={heroCta}>
-                <Calculator size={18} aria-hidden />
-                {t("hero.estimator")}
+              <ButtonLink href={site.portfolio} external className={heroCta}>
+                <ArrowUpRight size={18} className="rtl:-scale-x-100" aria-hidden />
+                {t("hero.portfolio")}
               </ButtonLink>
               <ButtonLink href={`/${locale}/projects`} variant="brass" className={heroCta}>
                 <LayoutGrid size={18} aria-hidden />

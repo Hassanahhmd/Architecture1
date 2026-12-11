@@ -12,6 +12,8 @@ export const site = {
     en: "Cairo, Egypt — working remotely and on site",
   },
   behance: "https://www.behance.net/Hassan_ahhmd",
+  /** The new single-page portfolio; the work link sent to companies. */
+  portfolio: "https://hassanahhmd.github.io/portfolio/",
   tiktok: "https://www.tiktok.com/@designscape_art",
   whatsappBase: "https://wa.me/201096978258",
   /** The /book page: working days (0 = Sunday … 6 = Saturday; Friday off), Cairo-time slots and how many days ahead to offer. */
