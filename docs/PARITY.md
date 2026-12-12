@@ -17,7 +17,7 @@ This checklist is the acceptance record for the rebuild. Boxes remain unchecked 
 - [ ] About has all three experience roles, seven skills/tools, three training items, six domains, education and full contact cards.
 
 ## Projects and case studies
-- [x] 16 projects and all five filters: all, architectural, interior, retail and industrial. (e2e: 16 articles, filter round trip)
+- [x] 17 projects and all five filters: all, architectural, interior, retail and industrial. (e2e: 17 articles, filter round trip)
 - [x] Industrial filter stays available and shows a localized empty state. (e2e)
 - [ ] Cards preserve category, client, tools, gallery count and Behance CTA.
 - [ ] Case-study route preserves localized title/description, full gallery and metadata.
@@ -64,7 +64,7 @@ This checklist is the acceptance record for the rebuild. Boxes remain unchecked 
 ## Phase 1 status notes
 - [x] English default (owner decision), Arabic with RTL, locale switch and cookie persistence
 - [x] Shared navbar, mobile drawer, footer, back-to-top, skip link
-- [x] 16 projects with five filters (industrial shows a localized empty state)
+- [x] 17 projects with five filters (industrial shows a localized empty state)
 - [x] Case-study route per project
 - [ ] Intercepting `@modal` lightbox route: impossible under static export. Batch 2 ships a lazy client quick view with `?project=slug` URL state, deep link and the prerendered page as fallback (e2e covered).
 - [x] Reels with click-to-load facades, one player at a time

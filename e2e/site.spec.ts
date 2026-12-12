@@ -34,13 +34,13 @@ test("estimator default is 3,310,000 EGP", async ({ page }) => {
   await expect(page.locator("aside")).toContainText("20,688");
 });
 
-test("industrial filter shows an empty state, all shows 16 projects", async ({ page }) => {
+test("industrial filter shows an empty state, all shows 17 projects", async ({ page }) => {
   await page.goto("/en/projects/");
-  await expect(page.locator("article")).toHaveCount(16);
+  await expect(page.locator("article")).toHaveCount(17);
   await page.getByRole("button", { name: "Industrial" }).click();
   await expect(page.locator("article")).toHaveCount(0);
   await page.getByRole("button", { name: "All", exact: true }).click();
-  await expect(page.locator("article")).toHaveCount(16);
+  await expect(page.locator("article")).toHaveCount(17);
 });
 
 test("quiz gives a result and retake restarts", async ({ page }) => {

@@ -18,6 +18,35 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    "slug": "retail-mivida",
+    "category": "retail",
+    "title": {
+      "ar": "R.E.T.A.I.L — متجر تجاري، ميفيدا",
+      "en": "R.E.T.A.I.L — Retail Store, Mivida"
+    },
+    "description": {
+      "ar": "تصميم ومتابعة تنفيذ فرع علامة إيطالية في ميفيدا على الهيكل: تقسيم الفراغ، أقواس داخلية وتجليدات خشب وحجر بروح فينتاج، جدارية مطبوعة خلف منطقة الجلوس، وتنسيق كامل للكهرباء والتكييف والصرف مع الورش لحد التسليم.",
+      "en": "Design and site follow-through for an Italian brand's Mivida branch, taken from the shell: the layout, interior arches with wood and stone cladding in a vintage key, a printed mural behind the lounge, and full electrical, HVAC and drainage coordination with the trades through handover."
+    },
+    "client": "Italian Brand",
+    "tools": [
+      "AutoCAD",
+      "Working Drawings",
+      "MEP Coordination",
+      "Site Supervision"
+    ],
+    "cover": "/images/projects/mivida-entrance.webp",
+    "gallery": [
+      "/images/projects/mivida-entrance.webp",
+      "/images/projects/mivida-main-space.webp",
+      "/images/projects/mivida-lounge.webp",
+      "/images/projects/mivida-partition.webp",
+      "/images/projects/mivida-layout-board.webp",
+      "/images/projects/mivida-ceiling-plan.webp",
+      "/images/projects/mivida-counter-detail.webp"
+    ]
+  },
+  {
     "slug": "store",
     "category": "retail",
     "title": {
