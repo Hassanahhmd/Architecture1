@@ -21,6 +21,10 @@ export function TourFab({ locale }: { locale: Locale }) {
   const t = useTranslations("nav");
   const pathname = usePathname() || "";
   const showTour = !/\/tour\/?$/.test(pathname);
+  /* On a phone the launcher floats over the home hero's button grid and hides the end of the
+     last button. The hero already carries the portfolio and the tour as buttons, so on the home
+     page the launcher stays out of the way until there is room for it. */
+  const hideOnPhone = pathname === `/${locale}` || pathname === `/${locale}/`;
   return (
     <>
       <button
@@ -28,7 +32,7 @@ export function TourFab({ locale }: { locale: Locale }) {
         popoverTarget={MENU_ID}
         aria-label={t("quickActions")}
         title={t("quickActions")}
-        className="library-fab print-hide fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full bg-olive text-alabaster shadow-lg ring-2 ring-alabaster transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+        className={`library-fab print-hide fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full bg-olive text-alabaster shadow-lg ring-2 ring-alabaster transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass${hideOnPhone ? " max-sm:hidden" : ""}`}
       >
         <span aria-hidden="true" className="library-fab-ring absolute inset-0 rounded-full ring-2 ring-orange" />
         <Plus className="size-7" strokeWidth={2} aria-hidden="true" />
