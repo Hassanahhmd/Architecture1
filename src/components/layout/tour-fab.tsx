@@ -21,10 +21,6 @@ export function TourFab({ locale }: { locale: Locale }) {
   const t = useTranslations("nav");
   const pathname = usePathname() || "";
   const showTour = !/\/tour\/?$/.test(pathname);
-  /* On a phone the launcher floats over the home hero's button grid and hides the end of the
-     last button. The hero already carries the portfolio and the tour as buttons, so on the home
-     page the launcher stays out of the way until there is room for it. */
-  const hideOnPhone = pathname === `/${locale}` || pathname === `/${locale}/`;
   return (
     <>
       <button
@@ -32,16 +28,16 @@ export function TourFab({ locale }: { locale: Locale }) {
         popoverTarget={MENU_ID}
         aria-label={t("quickActions")}
         title={t("quickActions")}
-        className={`library-fab print-hide fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full bg-olive text-alabaster shadow-lg ring-2 ring-alabaster transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass${hideOnPhone ? " max-sm:hidden" : ""}`}
+        className="library-fab print-hide fixed right-3 bottom-3 z-40 grid size-11 place-items-center rounded-full bg-olive text-alabaster shadow-lg ring-2 ring-alabaster transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:right-4 sm:bottom-4 sm:size-14"
       >
         <span aria-hidden="true" className="library-fab-ring absolute inset-0 rounded-full ring-2 ring-orange" />
-        <Plus className="size-7" strokeWidth={2} aria-hidden="true" />
+        <Plus className="size-6 sm:size-7" strokeWidth={2} aria-hidden="true" />
       </button>
 
       <div
         id={MENU_ID}
         popover="auto"
-        className="fixed inset-auto right-4 bottom-22 m-0 flex-col items-end gap-2 bg-transparent p-0 open:flex"
+        className="fixed inset-auto right-3 bottom-16 m-0 sm:right-4 sm:bottom-22 flex-col items-end gap-2 bg-transparent p-0 open:flex"
       >
         <a
           href={site.portfolio}
