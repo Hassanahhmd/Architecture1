@@ -87,7 +87,7 @@ function HomeContent({ locale }: { locale: Locale }) {
               </li>
             </ul>
 
-            <div className="mt-8 grid max-w-md grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="mt-8 grid max-w-md grid-cols-1 gap-3 max-sm:px-11 sm:grid-cols-2">
               <ButtonLink href={site.portfolio} variant="brass" external className={heroCta}>
                 <ArrowUpRight size={18} className="rtl:-scale-x-100" aria-hidden />
                 {t("hero.portfolio")}
