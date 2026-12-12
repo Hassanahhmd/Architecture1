@@ -6,7 +6,7 @@ export const site = {
   role: { ar: "مهندس معماري ومصمم داخلي", en: "Architect & Interior Designer" },
   phone: "+201096978258",
   phoneDisplay: "+20 109 697 8258",
-  email: "Hassan.A.Lasheen@gmail.com",
+  email: "contact@hassanlasheen.net",
   location: {
     ar: "القاهرة، مصر — أعمل عن بعد وخارجيًا",
     en: "Cairo, Egypt — working remotely and on site",
