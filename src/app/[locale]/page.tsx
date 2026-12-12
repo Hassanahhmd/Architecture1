@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowUpRight, BadgeCheck, Box, CalendarCheck, LayoutGrid, MessageCircle } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Box, Calculator, CalendarCheck, LayoutGrid } from "lucide-react";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { SectionCard } from "@/components/layout/section-card";
 import { ButtonLink } from "@/components/ui/button";
@@ -12,7 +12,7 @@ import { LibraryShowcase } from "@/components/library/library-showcase";
 import { AudiencePaths } from "@/components/layout/audience-paths";
 import { DesignProcess } from "@/components/layout/design-process";
 import { BeforeAfterSection } from "@/components/before-after/before-after-section";
-import { buildWhatsAppUrl, site } from "@/config/site";
+import { site } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
 
 /** Hero call-to-action buttons share one size so the 2x2 grid reads as a set. */
@@ -43,12 +43,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
 function HomeContent({ locale }: { locale: Locale }) {
   const t = useTranslations();
-  const wa = buildWhatsAppUrl(
-    locale === "ar"
-      ? "مرحبًا م. حسن، شفت موقعك وعايز نتكلم في مشروع."
-      : "Hi Hassan, I saw your site and I'd like to talk about a project.",
-  );
-
   const stats = [
     { value: "50+", title: t("stats.p1_title"), desc: t("stats.p1_desc") },
     { value: "0", title: t("stats.p2_title"), desc: t("stats.p2_desc") },
@@ -93,8 +87,8 @@ function HomeContent({ locale }: { locale: Locale }) {
               </li>
             </ul>
 
-            <div className="mt-8 grid max-w-md grid-cols-1 gap-3 sm:grid-cols-2">
-              <ButtonLink href={site.portfolio} external className={heroCta}>
+            <div className="mt-8 grid max-w-md grid-cols-1 gap-3 max-sm:px-11 sm:grid-cols-2">
+              <ButtonLink href={site.portfolio} variant="brass" external className={heroCta}>
                 <ArrowUpRight size={18} className="rtl:-scale-x-100" aria-hidden />
                 {t("hero.portfolio")}
               </ButtonLink>
@@ -106,9 +100,9 @@ function HomeContent({ locale }: { locale: Locale }) {
                 <Box size={18} aria-hidden />
                 {t("nav.tour")}
               </ButtonLink>
-              <ButtonLink href={wa} variant="outline" external className={heroCta}>
-                <MessageCircle size={18} aria-hidden />
-                {t("hero.whatsapp")}
+              <ButtonLink href={`/${locale}/estimator`} className={heroCta}>
+                <Calculator size={18} aria-hidden />
+                {t("hero.estimator")}
               </ButtonLink>
             </div>
           </div>
