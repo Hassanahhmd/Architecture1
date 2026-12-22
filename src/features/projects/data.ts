@@ -35,8 +35,8 @@ export const projects: Project[] = [
       "en": "Retail Store, Mivida"
     },
     "description": {
-      "ar": "تصميم ومتابعة تنفيذ فرع علامة إيطالية في ميفيدا على الهيكل: تقسيم الفراغ، أقواس داخلية وتجليدات خشب وحجر بروح فينتاج، جدارية مطبوعة خلف منطقة الجلوس، وتنسيق كامل للكهرباء والتكييف والصرف مع الورش لحد التسليم. أول صورة رندر التصميم، والصور اللي بعدها من المحل بعد التنفيذ.",
-      "en": "Design and site follow-through for an Italian brand's Mivida branch, taken from the shell: the layout, interior arches with wood and stone cladding in a vintage key, a printed mural behind the lounge, and full electrical, HVAC and drainage coordination with the trades through handover. The first image is the design render; the photos after it show the finished store."
+      "ar": "تصميم ومتابعة تنفيذ فرع علامة إيطالية في ميفيدا على الهيكل: تقسيم الفراغ، أقواس داخلية وتجليدات خشب وحجر بروح فينتاج، جدارية مطبوعة خلف منطقة الجلوس، وتنسيق كامل للكهرباء والتكييف والصرف مع الورش لحد التسليم. الصور الأولى رندر التصميم، وبعدها صور المحل بعد التنفيذ.",
+      "en": "Design and site follow-through for an Italian brand's Mivida branch, taken from the shell: the layout, interior arches with wood and stone cladding in a vintage key, a printed mural behind the lounge, and full electrical, HVAC and drainage coordination with the trades through handover. The first images are the design renders; the photos after them show the finished store."
     },
     "client": "Italian Brand",
     "tools": [
@@ -48,6 +48,9 @@ export const projects: Project[] = [
     "cover": "/images/projects/mivida-lounge.webp",
     "gallery": [
       "/images/projects/mivida-lounge.webp",
+      "/images/projects/mivida-main-space.webp",
+      "/images/projects/mivida-entrance.webp",
+      "/images/projects/mivida-partition.webp",
       "/images/projects/mivida-built-01-arches.webp",
       "/images/projects/mivida-built-02-dining-arch.webp",
       "/images/projects/mivida-built-03-red-glass.webp",
@@ -60,9 +63,6 @@ export const projects: Project[] = [
       "/images/projects/mivida-built-10-axis.webp",
       "/images/projects/mivida-built-11-brick-lounge.webp",
       "/images/projects/mivida-built-12-meeting.webp",
-      "/images/projects/mivida-main-space.webp",
-      "/images/projects/mivida-entrance.webp",
-      "/images/projects/mivida-partition.webp",
       "/images/projects/mivida-layout-board.webp",
       "/images/projects/mivida-ceiling-plan.webp",
       "/images/projects/mivida-counter-detail.webp"
@@ -414,6 +414,9 @@ export const projects: Project[] = [
     "cover": "/images/projects/mountain-view-roof-pergola-night.webp",
     "gallery": [
       "/images/projects/mountain-view-roof-pergola-night.webp",
+      "/images/projects/mountain-view-roof-bench.webp",
+      "/images/projects/mountain-view-roof-terrace-day.webp",
+      "/images/projects/mountain-view-roof-dining-night.webp",
       "/images/projects/mountain-view-kitchen.webp",
       "/images/projects/mountain-view-reception-wall.webp",
       "/images/projects/mountain-view-bathroom.webp",
@@ -421,10 +424,7 @@ export const projects: Project[] = [
       "/images/projects/mountain-view-kitchen-table.webp",
       "/images/projects/mountain-view-reception-window.webp",
       "/images/projects/mountain-view-entrance.webp",
-      "/images/projects/mountain-view-bathroom-night.webp",
-      "/images/projects/mountain-view-roof-bench.webp",
-      "/images/projects/mountain-view-roof-terrace-day.webp",
-      "/images/projects/mountain-view-roof-dining-night.webp"
+      "/images/projects/mountain-view-bathroom-night.webp"
     ],
     "pairs": [
       { "before": "/images/projects/mountain-view-before-kitchen.webp", "after": "/images/projects/mountain-view-kitchen.webp", "width": 1200, "height": 1800, "place": { "ar": "المطبخ", "en": "Kitchen" } },
