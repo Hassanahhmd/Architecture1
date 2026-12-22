@@ -1,6 +1,9 @@
 /** Single source of truth for contact details and outbound links.
  *  The original repeated the phone number eight times across HTML and JS. */
 
+/** Where this site is published. The old hassanahhmd.github.io/Architecture1 address redirects here. */
+export const siteUrl = "https://studio.hassanlasheen.net";
+
 export const site = {
   name: { ar: "م. حسن لاشين", en: "Eng. Hassan Lasheen" },
   /** The name used before December 2026; kept in structured data so searches for it still resolve. */
@@ -33,7 +36,7 @@ export const site = {
 
 /** The share image for WhatsApp, LinkedIn and Facebook link previews (1200x630). */
 export const ogImage = {
-  url: "https://hassanahhmd.github.io/Architecture1/og.png",
+  url: `${siteUrl}/og.png`,
   width: 1200,
   height: 630,
   alt: "Hassan Lasheen, architect and interior designer",

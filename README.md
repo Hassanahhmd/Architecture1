@@ -27,7 +27,7 @@ workflow) and keep `.nojekyll` in it so `_next/` is served. Nothing is published
 
 ## Deployment (GitHub Pages)
 
-The live site is served from `https://hassanahhmd.github.io/Architecture1/`, so the build needs a base path.
+The live site is served from `https://studio.hassanlasheen.net/` (custom domain set in **Settings > Pages**; DNS sends `studio` to GitHub Pages). The old `https://hassanahhmd.github.io/Architecture1/` address redirects there. The address lives in `siteUrl` in `src/config/site.ts`.
 
 - `.github/workflows/deploy.yml` builds the static export (`BASE_PATH` comes from `actions/configure-pages`) and publishes `./out` with `upload-pages-artifact` and `deploy-pages` on every push to `main`.
 - One-time setting, done by the owner: **Settings > Pages > Build and deployment > Source = "GitHub Actions"**.

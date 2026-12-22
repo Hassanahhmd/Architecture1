@@ -12,7 +12,7 @@ import { TourFab } from "@/components/layout/tour-fab";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Analytics, analyticsHosts } from "@/components/seo/analytics";
-import { ogImage, site } from "@/config/site";
+import { ogImage, site, siteUrl } from "@/config/site";
 import { LegacyAnchorRedirect } from "@/components/layout/legacy-anchor-redirect";
 import "../globals.css";
 
@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const lang = locale === "ar" ? "ar" : "en";
   return {
-    metadataBase: new URL("https://hassanahhmd.github.io/Architecture1"),
+    metadataBase: new URL(siteUrl),
     openGraph: {
       type: "website",
       siteName: site.name[lang],
