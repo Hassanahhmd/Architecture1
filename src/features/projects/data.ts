@@ -8,6 +8,9 @@ export type ProjectStatus = "built" | "proposed" | "design_supervision";
 
 export type Localized = { ar: string; en: string };
 
+/** Two pictures of one spot from the same viewpoint, both with the same proportions. */
+export type BeforeAfterPair = { before: string; after: string; width: number; height: number; place: Localized };
+
 export type Project = {
   slug: string;
   category: ProjectCategory;
@@ -18,6 +21,8 @@ export type Project = {
   tools: string[];
   cover: string;
   gallery: string[];
+  /** Same spot before and after the fit-out, for projects that were photographed at both stages. */
+  pairs?: BeforeAfterPair[];
 };
 
 export const projects: Project[] = [
@@ -30,8 +35,8 @@ export const projects: Project[] = [
       "en": "Retail Store, Mivida"
     },
     "description": {
-      "ar": "تصميم ومتابعة تنفيذ فرع علامة إيطالية في ميفيدا على الهيكل: تقسيم الفراغ، أقواس داخلية وتجليدات خشب وحجر بروح فينتاج، جدارية مطبوعة خلف منطقة الجلوس، وتنسيق كامل للكهرباء والتكييف والصرف مع الورش لحد التسليم.",
-      "en": "Design and site follow-through for an Italian brand's Mivida branch, taken from the shell: the layout, interior arches with wood and stone cladding in a vintage key, a printed mural behind the lounge, and full electrical, HVAC and drainage coordination with the trades through handover."
+      "ar": "تصميم ومتابعة تنفيذ فرع علامة إيطالية في ميفيدا على الهيكل: تقسيم الفراغ، أقواس داخلية وتجليدات خشب وحجر بروح فينتاج، جدارية مطبوعة خلف منطقة الجلوس، وتنسيق كامل للكهرباء والتكييف والصرف مع الورش لحد التسليم. أول صورة رندر التصميم، والصور اللي بعدها من المحل بعد التنفيذ.",
+      "en": "Design and site follow-through for an Italian brand's Mivida branch, taken from the shell: the layout, interior arches with wood and stone cladding in a vintage key, a printed mural behind the lounge, and full electrical, HVAC and drainage coordination with the trades through handover. The first image is the design render; the photos after it show the finished store."
     },
     "client": "Italian Brand",
     "tools": [
@@ -40,11 +45,23 @@ export const projects: Project[] = [
       "MEP Coordination",
       "Site Supervision"
     ],
-    "cover": "/images/projects/mivida-entrance.webp",
+    "cover": "/images/projects/mivida-lounge.webp",
     "gallery": [
-      "/images/projects/mivida-entrance.webp",
-      "/images/projects/mivida-main-space.webp",
       "/images/projects/mivida-lounge.webp",
+      "/images/projects/mivida-built-01-arches.webp",
+      "/images/projects/mivida-built-02-dining-arch.webp",
+      "/images/projects/mivida-built-03-red-glass.webp",
+      "/images/projects/mivida-built-04-corner.webp",
+      "/images/projects/mivida-built-05-mural.webp",
+      "/images/projects/mivida-built-06-brick.webp",
+      "/images/projects/mivida-built-07-marble.webp",
+      "/images/projects/mivida-built-08-terrazzo.webp",
+      "/images/projects/mivida-built-09-arch-room.webp",
+      "/images/projects/mivida-built-10-axis.webp",
+      "/images/projects/mivida-built-11-brick-lounge.webp",
+      "/images/projects/mivida-built-12-meeting.webp",
+      "/images/projects/mivida-main-space.webp",
+      "/images/projects/mivida-entrance.webp",
       "/images/projects/mivida-partition.webp",
       "/images/projects/mivida-layout-board.webp",
       "/images/projects/mivida-ceiling-plan.webp",
@@ -381,12 +398,12 @@ export const projects: Project[] = [
     "category": "interior",
     "status": "built",
     "title": {
-      "ar": "شقة نيوكلاسيك تسليم مفتاح، ماونتن فيو هايد بارك",
-      "en": "Turnkey Neoclassical Apartment, Mountain View Hyde Park"
+      "ar": "شقة تسليم مفتاح، ماونتن فيو هايد بارك",
+      "en": "Turnkey Apartment, Mountain View Hyde Park"
     },
     "description": {
-      "ar": "تشطيب كامل من الطوب الأحمر وحتى المفتاح، إشراف موقعي دقيق وتنسيق كافة البنود المعمارية والكهربائية.",
-      "en": "Turnkey fit-out from bare shell to final handover with on-site engineering supervision and refined neoclassical detailing."
+      "ar": "تشطيب كامل من الطوب الأحمر حتى المفتاح: المطبخ والحمام والأسقف والإضاءة والأرضيات والسلم، مع إشراف هندسي على البنود المعمارية والكهربائية وأعمال MEP حتى التسليم. ومعاها تصميم الروف، معروض هنا بالرندر.",
+      "en": "Turnkey fit-out from bare shell to handover: kitchen, bathroom, ceilings, lighting, floors and stair, with engineering supervision of the architectural, electrical and MEP works. The roof terrace was designed too, and is shown here as renders."
     },
     "client": "Mountain View (Hyde Park)",
     "tools": [
@@ -394,10 +411,27 @@ export const projects: Project[] = [
       "MEP Coordination",
       "Site Execution"
     ],
-    "cover": "/images/projects/neoclassical-apartment.webp",
+    "cover": "/images/projects/mountain-view-roof-pergola-night.webp",
     "gallery": [
-      "/images/projects/neoclassical-apartment.webp",
-      "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/9cbafe179155205.64f4f765a826a.jpg"
+      "/images/projects/mountain-view-roof-pergola-night.webp",
+      "/images/projects/mountain-view-kitchen.webp",
+      "/images/projects/mountain-view-reception-wall.webp",
+      "/images/projects/mountain-view-bathroom.webp",
+      "/images/projects/mountain-view-kitchen-run.webp",
+      "/images/projects/mountain-view-kitchen-table.webp",
+      "/images/projects/mountain-view-reception-window.webp",
+      "/images/projects/mountain-view-entrance.webp",
+      "/images/projects/mountain-view-bathroom-night.webp",
+      "/images/projects/mountain-view-roof-bench.webp",
+      "/images/projects/mountain-view-roof-terrace-day.webp",
+      "/images/projects/mountain-view-roof-dining-night.webp"
+    ],
+    "pairs": [
+      { "before": "/images/projects/mountain-view-before-kitchen.webp", "after": "/images/projects/mountain-view-kitchen.webp", "width": 1200, "height": 1800, "place": { "ar": "المطبخ", "en": "Kitchen" } },
+      { "before": "/images/projects/mountain-view-before-reception-wall.webp", "after": "/images/projects/mountain-view-reception-wall.webp", "width": 1200, "height": 1152, "place": { "ar": "الريسبشن", "en": "Reception" } },
+      { "before": "/images/projects/mountain-view-before-reception-window.webp", "after": "/images/projects/mountain-view-reception-window.webp", "width": 1200, "height": 1500, "place": { "ar": "باب البلكونة", "en": "Balcony door" } },
+      { "before": "/images/projects/mountain-view-before-entrance.webp", "after": "/images/projects/mountain-view-entrance.webp", "width": 1200, "height": 1700, "place": { "ar": "المدخل", "en": "Entrance" } },
+      { "before": "/images/projects/mountain-view-before-bathroom.webp", "after": "/images/projects/mountain-view-bathroom.webp", "width": 900, "height": 1580, "place": { "ar": "الحمام", "en": "Bathroom" } }
     ]
   },
   {

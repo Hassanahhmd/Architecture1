@@ -32,6 +32,7 @@ export function ProjectGallery({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (event.target instanceof HTMLInputElement) return; // the before/after sliders use the arrow keys too
       const rtl = document.documentElement.dir === "rtl";
       if (event.key === "ArrowRight") step(rtl ? -1 : 1);
       if (event.key === "ArrowLeft") step(rtl ? 1 : -1);

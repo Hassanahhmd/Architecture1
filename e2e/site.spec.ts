@@ -145,6 +145,24 @@ test("gallery full screen opens, steps, closes with Escape and returns focus", a
   await expect(expand).toBeFocused();
 });
 
+test("the Mountain View flat opens on a render, and its before/after line moves by mouse and keyboard", async ({ page }) => {
+  await page.goto("/en/projects/neoclassical-apartment/");
+  await expect(page.locator("main img").first()).toHaveAttribute("src", /mountain-view-roof-pergola-night/);
+  await expect(page.getByRole("heading", { name: "Before and after, same spot" })).toBeVisible();
+  const sliders = page.locator('input[type="range"]');
+  await expect(sliders).toHaveCount(5);
+  const first = sliders.first();
+  const picture = first.locator("..");
+  const box = (await picture.boundingBox())!;
+  await picture.click({ position: { x: box.width * 0.2, y: box.height / 2 } });
+  expect(Number(await first.inputValue())).toBeLessThan(35);
+  const before = Number(await first.inputValue());
+  await first.press("ArrowRight");
+  expect(Number(await first.inputValue())).toBe(before + 1);
+  // the arrow keys belong to the slider while it is focused, so the gallery stays on its first picture
+  await expect(page.locator('a[aria-current="true"]')).toHaveAttribute("href", /mountain-view-roof-pergola-night/);
+});
+
 test("estimator has 4 unit types, a 50-600 step 5 slider at 160, 3 tiers and 4 add-ons", async ({ page }) => {
   await page.goto("/en/estimator/");
   const range = page.locator('input[type="range"]');
