@@ -17,8 +17,8 @@ This checklist is the acceptance record for the rebuild. Boxes remain unchecked 
 - [ ] About has all three experience roles, seven skills/tools, three training items, six domains, education and full contact cards.
 
 ## Projects and case studies
-- [x] 17 projects and all five filters: all, architectural, interior, retail and industrial. (e2e: 17 articles, filter round trip)
-- [x] Industrial filter stays available and shows a localized empty state. (e2e)
+- [x] 18 projects and all five filters: all, architectural, interior, retail and industrial. (e2e: 18 articles, filter round trip)
+- [x] Industrial filter shows the Kabbani facades. (e2e)
 - [ ] Cards preserve category, client, tools, gallery count and Behance CTA.
 - [ ] Case-study route preserves localized title/description, full gallery and metadata.
 - [x] Every project is a prerendered, directly addressable page (`/ar/projects/store/`). The intercepting modal route the brief asks for cannot exist under `output: 'export'` — recorded as OPEN-QUESTIONS 11, awaiting the owner.
@@ -64,7 +64,7 @@ This checklist is the acceptance record for the rebuild. Boxes remain unchecked 
 ## Phase 1 status notes
 - [x] English default (owner decision), Arabic with RTL, locale switch and cookie persistence
 - [x] Shared navbar, mobile drawer, footer, back-to-top, skip link
-- [x] 17 projects with five filters (industrial shows a localized empty state)
+- [x] 18 projects with five filters
 - [x] Case-study route per project
 - [ ] Intercepting `@modal` lightbox route: impossible under static export. Batch 2 ships a lazy client quick view with `?project=slug` URL state, deep link and the prerendered page as fallback (e2e covered).
 - [x] Reels with click-to-load facades, one player at a time

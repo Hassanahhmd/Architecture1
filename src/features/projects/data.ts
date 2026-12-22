@@ -47,6 +47,31 @@ export const projects: Project[] = [
     ]
   },
   {
+    "slug": "kabbani-facades",
+    "category": "industrial",
+    "title": {
+      "ar": "K.A.B.B.A.N.I — واجهات مصنع قباني للأثاث، السادس من أكتوبر",
+      "en": "K.A.B.B.A.N.I — Kabbani Furniture Factory Facades, 6th of October"
+    },
+    "description": {
+      "ar": "تصميم وإظهار واجهات مصنع قباني للأثاث في السادس من أكتوبر: إطارات بتجليد حجري دافئ حوالين واجهات زجاجية بارتفاع المبنى تكشف المعارض من الشارع، مداخل بارزة متكررة، وإضاءة ليلية تبرز الأعمدة والاسم، مع ممشى أمامي وسور زجاجي وزراعة.",
+      "en": "Facade design and visualization for the Kabbani furniture factory in 6th of October City: warm stone-clad frames around full-height glazing that opens the showrooms to the street, a rhythm of projecting entrances, night lighting that picks out the piers and the name, and a planted promenade behind a glass boundary wall."
+    },
+    "client": "Kabbani Furniture",
+    "tools": [
+      "Facade Design",
+      "Lighting Design",
+      "3D Visualization"
+    ],
+    "cover": "/images/projects/kabbani-street.webp",
+    "gallery": [
+      "/images/projects/kabbani-street.webp",
+      "/images/projects/kabbani-front.webp",
+      "/images/projects/kabbani-entrance.webp",
+      "/images/projects/kabbani-promenade.webp"
+    ]
+  },
+  {
     "slug": "store",
     "category": "retail",
     "title": {
@@ -463,3 +488,17 @@ export function getProject(slug: string) { return projects.find((p) => p.slug ==
 export function countByCategory(category: ProjectCategory | "all") {
   return category === "all" ? projects.length : projects.filter((p) => p.category === category).length;
 }
+
+/** The home page's opening selection, in display order. The first one gets the largest tile. */
+export const featuredWork: { slug: string; image: string }[] = [
+  { slug: "retail-mivida", image: "/images/projects/mivida-lounge.webp" },
+  { slug: "kabbani-facades", image: "/images/projects/kabbani-street.webp" },
+  { slug: "store", image: "/images/projects/jewelry-store-3.webp" },
+  { slug: "facade", image: "/images/projects/neoclassical-building-wide.webp" },
+  { slug: "double-height-reception", image: "/images/projects/double-height-reception.webp" },
+  { slug: "master-bedroom-proposal", image: "/images/projects/master-bedroom-marble.webp" },
+  { slug: "dressing", image: "/images/projects/master-suite-dressing.webp" },
+];
+
+/** Titles read "C.O.D.E — name"; tiles show only the name. */
+export function plainTitle(title: string) { return title.split(" — ").slice(1).join(" — ") || title; }
