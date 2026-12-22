@@ -4,9 +4,10 @@ import { useTranslations } from "next-intl";
 import { ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
 
-const shots = ["mivida-built-01-arches", "mivida-built-05-mural", "mivida-built-03-red-glass"];
+/* Design renders lead everywhere on the site; the photos of the finished store follow on the project page. */
+const shots = ["mivida-lounge", "mivida-partition", "mivida-main-space"];
 
-/** The strongest built proof, kept to one slim card inside the introduction so it never covers the facade. */
+/** The strongest built project, kept to one slim card inside the introduction so it never covers the facade. */
 export function MividaProof({ locale }: { locale: Locale }) {
   const t = useTranslations("hero.proof");
   return (
@@ -36,7 +37,7 @@ export function MividaProof({ locale }: { locale: Locale }) {
         <span className="block text-[0.86rem] font-medium">{t("title")}</span>
         <span className="block text-[0.74rem] leading-snug text-paper/75">
           <span className="max-sm:hidden">{t("detail")} · </span>
-          {t("photos")}
+          {t("renders")}
         </span>
       </span>
       <ArrowUpRight size={18} aria-hidden className="shrink-0 text-orange transition-transform group-hover:-translate-y-0.5 rtl:-scale-x-100" />

@@ -341,6 +341,7 @@ test("the Mivida proof opens its project, and the library is reached from the fo
   await expect(page.locator('footer a[href="/en/library/"]')).toBeVisible();
   const proof = page.locator("#top").getByRole("link", { name: /280 m².*45 days/ });
   await expect(proof).toBeInViewport();
+  for (const picture of await proof.locator("img").all()) await expect(picture).toHaveAttribute("src", /mivida-(lounge|partition|main-space)/);
   await proof.click();
   await expect(page).toHaveURL(/retail-mivida/);
   await expect(page.getByText("Built", { exact: true })).toBeVisible();

@@ -27,6 +27,14 @@ describe("project pictures", () => {
     expect(getProject("neoclassical-apartment")?.cover).toMatch(/mountain-view-roof/);
   });
 
+  it("every render comes before the first site photo", () => {
+    const lastRender = (gallery: string[], render: RegExp) => gallery.findLastIndex((src) => render.test(src));
+    const mivida = getProject("retail-mivida")?.gallery ?? [];
+    expect(lastRender(mivida, /mivida-(lounge|main-space|entrance|partition)/)).toBeLessThan(mivida.findIndex((src) => src.includes("mivida-built")));
+    const flat = getProject("neoclassical-apartment")?.gallery ?? [];
+    expect(lastRender(flat, /mountain-view-roof/)).toBeLessThan(flat.findIndex((src) => src.includes("mountain-view-kitchen")));
+  });
+
   it("the Mountain View flat has before and after pairs named in both languages", () => {
     const pairs = getProject("neoclassical-apartment")?.pairs ?? [];
     expect(pairs).toHaveLength(5);

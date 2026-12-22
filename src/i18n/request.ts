@@ -9,5 +9,12 @@ export default getRequestConfig(async ({ requestLocale }) => {
   const entries = await Promise.all(
     namespaces.map(async (ns) => [ns, (await import(`./messages/${locale}/${ns}.json`)).default] as const),
   );
-  return { locale, messages: Object.fromEntries(entries) };
+  return {
+    locale,
+    messages: Object.fromEntries(entries),
+    // A message missing from a server component stops the build. By default next-intl only logs it and prints the key on the page.
+    onError: (error) => {
+      throw error;
+    },
+  };
 });
