@@ -33,13 +33,13 @@ export function FeaturedWork({ locale }: { locale: Locale }) {
             <li key={slug} className={cn(spans[index])}>
               <Link
                 href={`/${locale}/projects/${slug}`}
-                className="group relative block size-full overflow-hidden rounded-md bg-olive-dark outline-offset-4"
+                className="skeleton skeleton-dark group relative block size-full overflow-hidden rounded-md bg-olive-dark outline-offset-4"
               >
                 <Image
                   src={image}
                   alt=""
                   fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  sizes={index === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 40vw, 60vw"}
                   className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04] motion-reduce:transition-none"
                 />
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night via-night/80 to-transparent px-3 pt-10 pb-3 text-[0.82rem] leading-snug font-medium text-paper md:px-4 md:text-[0.95rem]">

@@ -21,7 +21,7 @@ export function HomeHero({ locale }: { locale: Locale }) {
     <section id="top" className="night-stars relative overflow-hidden bg-night text-paper">
       <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-x-12 gap-y-6 px-5 pt-8 md:px-10 md:pt-8 lg:grid-cols-2 lg:items-center">
         {/* above the stage, which slides up under this row on wide screens */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 lg:col-span-2">
+        <div className="relative z-10 flex items-center justify-between gap-3 lg:col-span-2">
           <Badge tone="onDark">{t("hero.badge")}</Badge>
           <SoundButton labels={{ on: t("hero.sound_on"), off: t("hero.sound_off"), error: t("hero.sound_error") }} />
         </div>

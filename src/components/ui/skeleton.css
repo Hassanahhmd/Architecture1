@@ -1,0 +1,38 @@
+/* Slow connections: the place of a picture, a card or a page glows softly until the real thing arrives.
+   The glow waits a third of a second, so a fast connection never sees it, changes opacity only, so a weak
+   phone can afford it, and ends by itself after a minute if nobody stops it. It stays in place on purpose:
+   browsers count a moving sweep as the layout jumping. */
+.skeleton {
+  --skeleton-glow: rgb(255 255 255 / 0.65);
+  isolation: isolate;
+}
+.skeleton-dark {
+  --skeleton-glow: rgb(255 253 248 / 0.13);
+}
+.skeleton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent 5%, var(--skeleton-glow) 50%, transparent 95%);
+  opacity: 0;
+  animation: skeleton-glow 1.8s ease-in-out 0.35s 34;
+}
+.skeleton:has(img[data-loaded])::before {
+  content: none;
+}
+@keyframes skeleton-glow {
+  50% {
+    opacity: 1;
+  }
+}
+
+/* the waiting page itself, shown only when a click takes longer than a moment */
+.page-skeleton {
+  animation: skeleton-in 0.25s ease both;
+}
+@keyframes skeleton-in {
+  from {
+    opacity: 0;
+  }
+}

@@ -12,7 +12,7 @@ type Labels = { pause: string; play: string };
 export function SceneControls({ sceneId, labels }: { sceneId: string; labels: Labels }) {
   const [paused, setPaused] = useState(false);
   const pausedRef = useRef(false);
-  const visible = useRef(true);
+  const visible = useRef(false);
   const wind = useRef<Wind | null>(null);
 
   useEffect(() => {
@@ -24,10 +24,10 @@ export function SceneControls({ sceneId, labels }: { sceneId: string; labels: La
     // the whole street rests while nobody can see it
     const observer = new IntersectionObserver(([entry]) => {
       visible.current = entry.isIntersecting;
+      if (visible.current) settle();
       scene.toggleAttribute("data-idle", !visible.current);
       wind.current?.setRunning(visible.current && !pausedRef.current);
     });
-    observer.observe(scene);
     const start = async () => {
       const map = new Image();
       map.src = `${basePath}/images/hero/scene/wind.webp`;
@@ -41,12 +41,13 @@ export function SceneControls({ sceneId, labels }: { sceneId: string; labels: La
         // the still picture and the moving cars are already there, so the page loses only the breeze
       }
     };
+    // the breeze is an extra: it downloads once the page has loaded and the street has come into view
     let timer = 0;
     const settle = () => {
-      timer = window.setTimeout(start, 900);
+      if (!timer && visible.current && document.readyState === "complete") timer = window.setTimeout(start, 900);
     };
-    if (document.readyState === "complete") settle();
-    else window.addEventListener("load", settle, { once: true });
+    window.addEventListener("load", settle, { once: true });
+    observer.observe(scene);
     return () => {
       cancelled = true;
       window.clearTimeout(timer);

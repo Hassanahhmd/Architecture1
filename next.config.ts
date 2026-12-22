@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   basePath,
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
-  images: { loader: "custom", loaderFile: "./src/lib/image-loader.ts" },
+  images: { loader: "custom", loaderFile: "./src/lib/image-loader.ts", imageSizes: [256], deviceSizes: [640, 1080, 1600] },
   turbopack: {
     rules: {
       "*.css": {

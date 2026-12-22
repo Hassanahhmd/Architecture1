@@ -50,7 +50,7 @@ function Slider({ pair, locale }: { pair: BeforeAfterPair; locale: Locale }) {
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerCancel={() => { press.current = null; }}
-          className="relative cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-md bg-sand has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-3 has-[input:focus-visible]:outline-olive"
+          className="skeleton relative cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-md bg-sand has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-3 has-[input:focus-visible]:outline-olive"
         >
           <PairImage pair={pair} src={pair.after} alt={`${t("after")}: ${place}`} />
           <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>

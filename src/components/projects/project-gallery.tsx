@@ -22,6 +22,7 @@ export function ProjectGallery({
 }) {
   const [index, setIndex] = useState(0);
   const [expanded, setExpanded] = useState(false);
+  const [upright, setUpright] = useState(false); // the picture on show is taller than wide
   const opener = useRef<HTMLButtonElement>(null);
   const list = images.length ? images : [""];
 
@@ -43,14 +44,24 @@ export function ProjectGallery({
 
   return (
     <div>
-      <div className="relative aspect-16/10 w-full overflow-hidden rounded-md bg-sand">
+      {/* on a phone an upright picture gets an upright frame, or it would be a thin strip in the middle */}
+      <div
+        className={cn(
+          "skeleton relative aspect-16/10 w-full overflow-hidden rounded-md bg-sand transition-[aspect-ratio] duration-300 motion-reduce:transition-none",
+          upright && "max-md:aspect-4/5",
+        )}
+      >
+        {/* the key drops the old picture at once, so a slow connection shows the next one loading */}
         <Image
+          key={list[index]}
           src={list[index]}
           alt={`${alt} ${index + 1}`}
           fill
           sizes="(min-width: 1024px) 60vw, 92vw"
           className="object-contain"
-          priority={index === 0}
+          onLoad={({ currentTarget: { naturalWidth, naturalHeight } }) => setUpright(naturalHeight > naturalWidth)}
+          loading="eager"
+          fetchPriority="high"
         />
         <button
           ref={opener}
@@ -79,7 +90,7 @@ export function ProjectGallery({
                 aria-current={i === index}
                 aria-label={`${alt} ${i + 1}`}
                 className={cn(
-                  "relative block h-14 w-20 overflow-hidden rounded-xs border",
+                  "skeleton relative block h-14 w-20 overflow-hidden rounded-xs border bg-sand",
                   i === index ? "border-olive" : "border-hairline",
                 )}
               >

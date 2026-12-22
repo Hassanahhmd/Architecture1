@@ -26,7 +26,7 @@ export function SectionCard({
         className,
       )}
     >
-      <div className="relative aspect-4/3 w-full shrink-0 overflow-hidden bg-olive/10">
+      <div className="skeleton relative aspect-4/3 w-full shrink-0 overflow-hidden bg-olive/10">
         <Image
           src={image}
           alt=""

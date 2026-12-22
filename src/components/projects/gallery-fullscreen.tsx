@@ -42,8 +42,8 @@ export default function GalleryFullscreen({
                 <X size={18} aria-hidden />
               </Dialog.Close>
             </div>
-            <div className="relative mt-4 flex-1">
-              <Image src={list[index]} alt={`${alt} ${index + 1}`} fill sizes="100vw" className="object-contain" />
+            <div className="skeleton skeleton-dark relative mt-4 flex-1 overflow-hidden rounded-md">
+              <Image key={list[index]} src={list[index]} alt={`${alt} ${index + 1}`} fill sizes="100vw" className="object-contain" />
             </div>
             <div className="mt-4 flex items-center justify-center gap-4">
               <button type="button" onClick={() => step(-1)} aria-label={labels.previous} className="rounded-sm border border-alabaster/40 p-2 text-alabaster">
