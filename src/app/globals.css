@@ -15,6 +15,8 @@
   /* darker brass for small text on alabaster: 5.1:1 contrast */
   --color-brass-ink: #9a4a0c;
   --color-hairline: #ddd7c6;
+  /* the night sky of the Kabbani render, so the hero text and image join without a seam */
+  --color-night: #050a17;
 
   --radius-xs: 4px;
   --radius-sm: 8px;

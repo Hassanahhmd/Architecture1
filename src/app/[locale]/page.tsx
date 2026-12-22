@@ -1,22 +1,18 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowUpRight, BadgeCheck, Box, Calculator, CalendarCheck, LayoutGrid } from "lucide-react";
+import { ArrowUpRight, CalendarCheck } from "lucide-react";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { SectionCard } from "@/components/layout/section-card";
 import { ButtonLink } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/ui/reveal";
 import { LibraryShowcase } from "@/components/library/library-showcase";
 import { AudiencePaths } from "@/components/layout/audience-paths";
 import { DesignProcess } from "@/components/layout/design-process";
-import { BeforeAfterSection } from "@/components/before-after/before-after-section";
+import { HomeHero } from "@/components/layout/home-hero";
+import { FeaturedWork } from "@/components/projects/featured-work";
 import { site } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
-
-/** Hero call-to-action buttons share one size so the 2x2 grid reads as a set. */
-const heroCta = "h-12 w-full whitespace-nowrap";
 
 export async function generateMetadata({
   params,
@@ -58,73 +54,9 @@ function HomeContent({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <section id="top" className="relative px-3 pt-4 pb-10 md:px-10 md:pt-8 md:pb-16">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-12 overflow-hidden rounded-lg border border-hairline bg-gradient-to-br from-sand via-alabaster to-olive/10 px-5 py-9 text-ink panel-light md:px-12 md:py-16 lg:grid-cols-[1.15fr_0.85fr]">
-          <div>
-            <Badge tone="sand">{t("hero.badge")}</Badge>
-            <h1 className="mt-5 text-[length:var(--text-step-4)] font-semibold text-ink">{t("hero.name")}</h1>
-            <p className="mt-2 text-[length:var(--text-step-1)] text-brass-ink">{t("hero.subtitle")}</p>
-            <p className="mt-5 max-w-xl text-[length:var(--text-step-0)] text-ink-soft">{t("hero.desc")}</p>
+      <HomeHero locale={locale} />
 
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {[t("hero.specialty.architecture"), t("hero.specialty.interiors"), t("hero.specialty.visualization")].map(
-                (item) => (
-                  <li key={item} className="rounded-xs border border-olive/30 px-3 py-1.5 text-[0.82rem] text-ink-soft">
-                    {item}
-                  </li>
-                ),
-              )}
-            </ul>
-
-            <ul className="mt-5 flex flex-wrap items-center gap-4 text-[0.82rem] text-ink-soft">
-              <li className="inline-flex items-center gap-1.5">
-                <BadgeCheck size={16} className="text-olive" aria-hidden /> {t("edu.validation")}
-              </li>
-              <li className="inline-flex items-center gap-1.5">
-                <BadgeCheck size={16} className="text-olive" aria-hidden /> {t("hero.written_quote")}
-              </li>
-            </ul>
-
-            <div className="mt-8 grid max-w-md grid-cols-1 gap-3 max-sm:px-11 sm:grid-cols-2">
-              <ButtonLink href={site.portfolio} variant="brass" external className={heroCta}>
-                <ArrowUpRight size={18} className="rtl:-scale-x-100" aria-hidden />
-                {t("hero.portfolio")}
-              </ButtonLink>
-              <ButtonLink href={`/${locale}/projects`} variant="brass" className={heroCta}>
-                <LayoutGrid size={18} aria-hidden />
-                {t("hero.view_work")}
-              </ButtonLink>
-              <ButtonLink href={`/${locale}/tour`} variant="outline" className={heroCta}>
-                <Box size={18} aria-hidden />
-                {t("nav.tour")}
-              </ButtonLink>
-              <ButtonLink href={`/${locale}/estimator`} className={heroCta}>
-                <Calculator size={18} aria-hidden />
-                {t("hero.estimator")}
-              </ButtonLink>
-            </div>
-          </div>
-
-          <div className="relative mx-auto w-full max-w-[14rem] sm:max-w-sm">
-            <div className="relative aspect-4/5 overflow-hidden rounded-lg border border-hairline bg-olive/10">
-              <Image
-                src="/images/profile.webp"
-                alt={t("hero.name")}
-                fill
-                priority
-                sizes="(min-width: 1024px) 380px, 90vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-4 start-4 rounded-sm bg-paper px-3.5 py-2 text-[0.78rem] text-ink shadow-sm ring-1 ring-hairline">
-              <span className="font-semibold text-olive">50+</span> {t("hero.floating_projects")}
-            </div>
-            <div className="absolute top-4 end-4 rounded-sm bg-paper px-3.5 py-2 text-[0.78rem] text-ink shadow-sm ring-1 ring-hairline">
-              {t("hero.floating_satisfaction")}
-            </div>
-          </div>
-        </div>
-      </section>
+      <FeaturedWork locale={locale} />
 
       <AudiencePaths locale={locale} />
 
@@ -141,8 +73,6 @@ function HomeContent({ locale }: { locale: Locale }) {
       </Section>
 
       <DesignProcess />
-
-      <BeforeAfterSection />
 
       <Section>
         <SectionHeading tag={t("exp.tag")} title={t("exp.title")} subtitle={t("exp.subtitle")} />

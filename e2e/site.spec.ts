@@ -34,14 +34,16 @@ test("estimator opens on the Essential range", async ({ page }) => {
   await expect(page.locator("aside")).toContainText("6,188 – 7,688");
 });
 
-test("categories with no projects have no filter, and a filter narrows the 17 projects", async ({ page }) => {
+test("filters narrow the 18 projects, and Industrial shows the Kabbani facades", async ({ page }) => {
   await page.goto("/en/projects/");
-  await expect(page.locator("article")).toHaveCount(17);
-  await expect(page.getByRole("button", { name: "Industrial" })).toHaveCount(0);
+  await expect(page.locator("article")).toHaveCount(18);
+  await page.getByRole("button", { name: "Industrial" }).click();
+  await expect(page.locator("article")).toHaveCount(1);
+  await expect(page.locator("article")).toContainText("Kabbani");
   await page.getByRole("button", { name: "Interior" }).click();
-  await expect(page.locator("article")).not.toHaveCount(17);
+  await expect(page.locator("article")).not.toHaveCount(18);
   await page.getByRole("button", { name: "All", exact: true }).click();
-  await expect(page.locator("article")).toHaveCount(17);
+  await expect(page.locator("article")).toHaveCount(18);
 });
 
 test("quiz gives a result and retake restarts", async ({ page }) => {
@@ -240,4 +242,16 @@ test("canonical, sitemap and robots use the studio domain", async ({ page, reque
     expect(body).toContain("https://studio.hassanlasheen.net/");
     expect(body).not.toContain("github.io");
   }
+});
+
+test("home opens on the Kabbani facade and the featured projects, without the before/after pairs", async ({ page, request }) => {
+  await page.goto("/ar/");
+  await expect(page.locator('#top a[href="/ar/projects/kabbani-facades/"] img')).toBeVisible();
+  const tiles = page.locator("#top + section li a");
+  await expect(tiles).toHaveCount(7);
+  await expect(tiles.first()).toHaveAttribute("href", "/ar/projects/retail-mivida/");
+  for (const href of await tiles.evaluateAll((links) => links.map((a) => a.getAttribute("href") ?? ""))) {
+    expect((await request.get(href)).status(), href).toBe(200);
+  }
+  await expect(page.locator('img[src*="before-after"]')).toHaveCount(0);
 });

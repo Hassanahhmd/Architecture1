@@ -13,7 +13,7 @@ export function Section({
 }) {
   const tones = { alabaster: "bg-alabaster", paper: "bg-paper", sand: "bg-sand", olive: "bg-olive-dark text-paper", orange: "bg-orange text-olive-dark" } as const;
   return (
-    <section id={id} className={cn("scroll-mt-24 px-5 py-16 md:px-10 md:py-24", tones[tone], className)}>
+    <section id={id} className={cn("scroll-mt-24 overflow-x-clip px-5 py-16 md:px-10 md:py-24", tones[tone], className)}>
       <div className="mx-auto w-full max-w-6xl">{children}</div>
     </section>
   );
