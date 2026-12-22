@@ -12,23 +12,39 @@ export const analyticsHosts = {
   img: [gaId && "https://*.google-analytics.com https://www.googletagmanager.com", clarityId && "https://*.clarity.ms https://c.bing.com"].filter(Boolean).join(" "),
 };
 
+/** Without any interaction, load the tools this long after the page has loaded. */
+const FALLBACK_DELAY_MS = 8000;
+
+const gaStub = `window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','${gaId}');`;
+const clarityStub = `window.clarity=window.clarity||function(){(clarity.q=clarity.q||[]).push(arguments);};`;
+
+const toolUrls = [
+  gaId && `https://www.googletagmanager.com/gtag/js?id=${gaId}`,
+  clarityId && `https://www.clarity.ms/tag/${clarityId}`,
+].filter(Boolean);
+
+/** The stubs queue events straight away. The tools themselves are heavy, so they download on the
+ *  first interaction (or after the fallback delay) and then send whatever was queued. */
+const loader = `(function(){
+${gaId ? gaStub : ""}
+${clarityId ? clarityStub : ""}
+var events=['pointerdown','touchstart','keydown','scroll'],timer=0,done=false;
+function load(){
+if(done)return;done=true;clearTimeout(timer);
+events.forEach(function(e){removeEventListener(e,load);});
+${JSON.stringify(toolUrls)}.forEach(function(src){var s=document.createElement('script');s.async=true;s.src=src;document.head.appendChild(s);});
+}
+function wait(){if(!done)timer=setTimeout(load,${FALLBACK_DELAY_MS});}
+events.forEach(function(e){addEventListener(e,load,{passive:true});});
+if(document.readyState==='complete')wait();else addEventListener('load',wait,{once:true});
+})();`;
+
 /** Google Analytics 4 and Microsoft Clarity. Each loads only when its ID is set in config/site.ts. */
 export function Analytics() {
+  if (toolUrls.length === 0) return null;
   return (
-    <>
-      {gaId ? (
-        <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
-          <Script id="ga-init" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${gaId}');`}
-          </Script>
-        </>
-      ) : null}
-      {clarityId ? (
-        <Script id="clarity-init" strategy="lazyOnload">
-          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${clarityId}");`}
-        </Script>
-      ) : null}
-    </>
+    <Script id="analytics-loader" strategy="afterInteractive">
+      {loader}
+    </Script>
   );
 }
