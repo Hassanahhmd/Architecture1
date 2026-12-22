@@ -245,16 +245,15 @@
   },
   {
     "id": "neoclassical-apartment",
-    "title_ar": "Neoclassical Apartment. — شقة نيوكلاسيك هايد بارك ماونتن فيو",
-    "title_en": "Neoclassical Apartment. — Turnkey Handover Mountain View",
+    "title_ar": "شقة تسليم مفتاح، ماونتن فيو هايد بارك",
+    "title_en": "Turnkey Apartment, Mountain View Hyde Park",
     "category": "interior",
     "image": "assets/projects/neoclassical-apartment.jpg",
     "gallery": [
-      "assets/projects/neoclassical-apartment.jpg",
-      "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/9cbafe179155205.64f4f765a826a.jpg"
+      "assets/projects/neoclassical-apartment.jpg"
     ],
-    "desc_ar": "تشطيب كامل من الطوب الأحمر وحتى المفتاح، إشراف موقعي دقيق وتنسيق كافة البنود المعمارية والكهربائية بصفر مخالفات.",
-    "desc_en": "Turnkey fit-out from bare shell to final handover with on-site engineering supervision and refined neoclassical detailing.",
+    "desc_ar": "تشطيب كامل من الطوب الأحمر حتى المفتاح: المطبخ والحمام والأسقف والإضاءة والأرضيات والسلم، مع إشراف هندسي على البنود المعمارية والكهربائية وأعمال MEP حتى التسليم.",
+    "desc_en": "Turnkey fit-out from bare shell to handover: kitchen, bathroom, ceilings, lighting, floors and stair, with engineering supervision of the architectural, electrical and MEP works.",
     "client": "Mountain View (Hyde Park)",
     "tools": [
       "AutoCAD",

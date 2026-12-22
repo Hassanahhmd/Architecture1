@@ -40,8 +40,20 @@ export const projects: Project[] = [
       "MEP Coordination",
       "Site Supervision"
     ],
-    "cover": "/images/projects/mivida-entrance.webp",
+    "cover": "/images/projects/mivida-built-01-arches.webp",
     "gallery": [
+      "/images/projects/mivida-built-01-arches.webp",
+      "/images/projects/mivida-built-02-dining-arch.webp",
+      "/images/projects/mivida-built-03-red-glass.webp",
+      "/images/projects/mivida-built-04-corner.webp",
+      "/images/projects/mivida-built-05-mural.webp",
+      "/images/projects/mivida-built-06-brick.webp",
+      "/images/projects/mivida-built-07-marble.webp",
+      "/images/projects/mivida-built-08-terrazzo.webp",
+      "/images/projects/mivida-built-09-arch-room.webp",
+      "/images/projects/mivida-built-10-axis.webp",
+      "/images/projects/mivida-built-11-brick-lounge.webp",
+      "/images/projects/mivida-built-12-meeting.webp",
       "/images/projects/mivida-entrance.webp",
       "/images/projects/mivida-main-space.webp",
       "/images/projects/mivida-lounge.webp",
@@ -381,12 +393,12 @@ export const projects: Project[] = [
     "category": "interior",
     "status": "built",
     "title": {
-      "ar": "شقة نيوكلاسيك تسليم مفتاح، ماونتن فيو هايد بارك",
-      "en": "Turnkey Neoclassical Apartment, Mountain View Hyde Park"
+      "ar": "شقة تسليم مفتاح، ماونتن فيو هايد بارك",
+      "en": "Turnkey Apartment, Mountain View Hyde Park"
     },
     "description": {
-      "ar": "تشطيب كامل من الطوب الأحمر وحتى المفتاح، إشراف موقعي دقيق وتنسيق كافة البنود المعمارية والكهربائية.",
-      "en": "Turnkey fit-out from bare shell to final handover with on-site engineering supervision and refined neoclassical detailing."
+      "ar": "تشطيب كامل من الطوب الأحمر حتى المفتاح: المطبخ والحمام والأسقف والإضاءة والأرضيات والسلم، مع إشراف هندسي على البنود المعمارية والكهربائية وأعمال MEP حتى التسليم.",
+      "en": "Turnkey fit-out from bare shell to handover: kitchen, bathroom, ceilings, lighting, floors and stair, with engineering supervision of the architectural, electrical and MEP works."
     },
     "client": "Mountain View (Hyde Park)",
     "tools": [
@@ -394,10 +406,21 @@ export const projects: Project[] = [
       "MEP Coordination",
       "Site Execution"
     ],
-    "cover": "/images/projects/neoclassical-apartment.webp",
+    "cover": "/images/projects/mountain-view-01-kitchen.webp",
     "gallery": [
-      "/images/projects/neoclassical-apartment.webp",
-      "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/9cbafe179155205.64f4f765a826a.jpg"
+      "/images/projects/mountain-view-01-kitchen.webp",
+      "/images/projects/mountain-view-02-corridor.webp",
+      "/images/projects/mountain-view-03-lit-mirror.webp",
+      "/images/projects/mountain-view-04-kitchen-corner.webp",
+      "/images/projects/mountain-view-05-kitchen-light.webp",
+      "/images/projects/mountain-view-06-entrance.webp",
+      "/images/projects/mountain-view-07-stair.webp",
+      "/images/projects/mountain-view-08-door.webp",
+      "/images/projects/mountain-view-09-bathroom.webp",
+      "/images/projects/mountain-view-10-basin.webp",
+      "/images/projects/mountain-view-11-shower.webp",
+      "/images/projects/mountain-view-12-tiles.webp",
+      "/images/projects/mountain-view-13-bathroom-night.webp"
     ]
   },
   {
