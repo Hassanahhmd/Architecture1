@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ArrowUpRight, BadgeCheck, Box, Calculator, LayoutGrid } from "lucide-react";
 import { NightScene } from "@/components/home-scene/night-scene";
 import { SoundButton } from "@/components/home-scene/sound-button";
+import { HeroIdentity } from "@/components/layout/hero-identity";
 import { MividaProof } from "@/components/layout/mivida-proof";
 import { ButtonLink } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -24,28 +24,8 @@ export function HomeHero({ locale }: { locale: Locale }) {
           <SoundButton labels={{ on: t("hero.sound_on"), off: t("hero.sound_off"), error: t("hero.sound_error") }} />
         </div>
         <div>
-          <div className="flex items-center gap-4">
-            <Image
-              src="/images/profile-face.webp"
-              alt=""
-              width={80}
-              height={80}
-              loading="eager"
-              className="size-16 shrink-0 rounded-full border border-paper/30 object-cover md:size-20"
-            />
-            <div>
-              <h1 className="text-[length:var(--text-step-4)] leading-tight font-semibold">{t("hero.name")}</h1>
-              <p className="text-[length:var(--text-step-1)] text-orange">{t("hero.subtitle")}</p>
-            </div>
-          </div>
-          <p className="mt-5 max-w-xl text-[length:var(--text-step-0)] text-paper/85">{t("hero.desc")}</p>
-          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[0.82rem] text-paper/80">
-            {[t("edu.validation"), t("hero.written_quote")].map((item) => (
-              <li key={item} className="inline-flex items-center gap-1.5">
-                <BadgeCheck size={16} className="shrink-0 text-orange" aria-hidden /> {item}
-              </li>
-            ))}
-          </ul>
+          <HeroIdentity />
+          <p className="mx-auto mt-3 max-w-xl text-center text-[length:var(--text-step-0)] text-paper/85">{t("hero.desc")}</p>
         </div>
 
         <div className="space-y-3">
@@ -68,6 +48,13 @@ export function HomeHero({ locale }: { locale: Locale }) {
               {t("hero.portfolio")}
             </ButtonLink>
           </div>
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[0.82rem] text-paper/80">
+            {[t("edu.validation"), t("hero.written_quote")].map((item) => (
+              <li key={item} className="inline-flex items-center gap-1.5">
+                <BadgeCheck size={16} className="shrink-0 text-orange" aria-hidden /> {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 

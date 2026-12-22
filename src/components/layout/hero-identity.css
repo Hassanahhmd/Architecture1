@@ -1,0 +1,113 @@
+/* Plain CSS with prefixed names: CSS Modules do not work with this repo's Turbopack rule. */
+.hero-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+}
+
+/* A lit niche: the warm light rises from the sign at its foot. The figure is clipped by the arch. */
+.hero-arch {
+  position: relative;
+  overflow: hidden;
+  width: min(74vw, 290px);
+  aspect-ratio: 330 / 390;
+  border: 1px solid var(--color-orange);
+  border-radius: 999px 999px 6px 6px;
+  background: radial-gradient(
+    120% 72% at 50% 100%,
+    color-mix(in srgb, var(--color-orange) 78%, transparent),
+    color-mix(in srgb, var(--color-orange) 22%, var(--color-night)) 62%,
+    var(--color-night)
+  );
+  box-shadow: 0 0 70px color-mix(in srgb, var(--color-orange) 26%, transparent);
+  animation: hero-rise 700ms var(--ease-out-soft) both;
+}
+.hero-arch::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid color-mix(in srgb, var(--color-paper) 30%, transparent);
+  border-radius: inherit;
+}
+.hero-portrait {
+  position: absolute;
+  inset-block-end: 0;
+  left: 50%;
+  width: 118%;
+  max-width: none;
+  height: auto;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.hero-name {
+  position: relative;
+  z-index: 1;
+  margin-top: -0.72em;
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 14vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  animation: hero-rise 900ms 120ms var(--ease-out-soft) both;
+}
+[dir="rtl"] .hero-name {
+  font-family: var(--font-arabic);
+  font-size: clamp(3rem, 16vw, 3.9rem);
+  letter-spacing: 0;
+}
+.hero-name-front {
+  position: relative;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--color-paper);
+  text-shadow: 0 0 26px color-mix(in srgb, var(--color-orange) 75%, transparent);
+}
+/* From lit orange next to the face to the night at the back. */
+.hero-name-side {
+  position: absolute;
+  inset: 0;
+  color: color-mix(in srgb, var(--color-night) var(--shade), var(--color-orange-dark));
+  transform: translateY(calc(var(--depth) * 0.75px));
+  user-select: none;
+}
+/* the ledge the sign stands on */
+.hero-name::after {
+  content: "";
+  position: absolute;
+  inset: auto -4% -14px;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--color-orange), transparent);
+}
+
+@media (min-width: 1024px) {
+  .hero-arch {
+    width: 330px;
+  }
+  .hero-name,
+  [dir="rtl"] .hero-name {
+    font-size: clamp(4.2rem, 5.6vw, 5.2rem);
+  }
+}
+
+/* System colours would paint every copy alike and smear the name. */
+@media (forced-colors: active) {
+  .hero-name-side {
+    display: none;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-arch,
+  .hero-name {
+    animation: none;
+  }
+}
