@@ -38,7 +38,7 @@ test("estimator opens on the Essential range", async ({ page }) => {
   await expect(page.locator("aside")).toContainText("6,188 – 9,688");
 });
 
-test("projects open on nine picks, expand to 18, and Industrial shows the Kabbani facades", async ({ page }) => {
+test("projects open on nine picks, expand to 18, and Retail shows the Kabbani showroom", async ({ page }) => {
   await page.goto("/en/projects/");
   await expect(page.locator("article")).toHaveCount(9);
   await expect(page.locator("article").first()).toContainText("Built");
@@ -46,9 +46,9 @@ test("projects open on nine picks, expand to 18, and Industrial shows the Kabban
   await page.getByRole("button", { name: "Show all 18 projects" }).click();
   await expect(page.locator("article").nth(9).locator("a").first()).toBeFocused();
   await expect(page.locator("article")).toHaveCount(18);
-  await page.getByRole("button", { name: "Industrial" }).click();
-  await expect(page.locator("article")).toHaveCount(1);
-  await expect(page.locator("article")).toContainText("Kabbani");
+  await page.getByRole("button", { name: "Retail & Commercial" }).click();
+  await expect(page.locator("article")).toHaveCount(4);
+  await expect(page.locator("article", { hasText: "Kabbani" })).toHaveCount(1);
   await page.getByRole("button", { name: "Interior" }).click();
   await expect(page.locator("article")).not.toHaveCount(18);
   await page.getByRole("button", { name: "All", exact: true }).click();
@@ -272,6 +272,7 @@ test("the night scene drives, breathes, pauses and plays sound only on request",
     if (request.url().endsWith(".mp3")) audio.push(request.url());
   });
   await page.goto("/en/");
+  await page.locator("#night-scene").scrollIntoViewIfNeeded(); // it rests while out of sight
   const car = page.locator(".night-car").first();
   const left = () => car.evaluate((el) => el.getBoundingClientRect().left);
   const before = await left();

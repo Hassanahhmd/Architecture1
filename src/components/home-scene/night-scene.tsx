@@ -46,6 +46,7 @@ export function NightScene({ locale }: { locale: Locale }) {
           <i className="night-drift" />
         </div>
         <div className="night-sky" />
+        <div className="night-dark" />
       </div>
       {/* Under the picture on phones, so the cars stay visible. On wider screens it sits on the physical left:
           the quick-actions button floats over the bottom-right corner in both languages. */}

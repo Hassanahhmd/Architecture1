@@ -53,15 +53,15 @@ export const projects: Project[] = [
   },
   {
     "slug": "kabbani-facades",
-    "category": "industrial",
+    "category": "retail",
     "status": "proposed",
     "title": {
-      "ar": "واجهات مصنع قباني للأثاث، السادس من أكتوبر",
-      "en": "Kabbani Furniture Factory Facades, 6th of October"
+      "ar": "واجهات معرض قباني للأثاث، السادس من أكتوبر",
+      "en": "Kabbani Furniture Showroom Facades, 6th of October"
     },
     "description": {
-      "ar": "تصميم وإظهار واجهات مصنع قباني للأثاث في السادس من أكتوبر: إطارات بتجليد حجري دافئ حوالين واجهات زجاجية بارتفاع المبنى تكشف المعارض من الشارع، مداخل بارزة متكررة، وإضاءة ليلية تبرز الأعمدة والاسم، مع ممشى أمامي وسور زجاجي وزراعة.",
-      "en": "Facade design and visualization for the Kabbani furniture factory in 6th of October City: warm stone-clad frames around full-height glazing that opens the showrooms to the street, a rhythm of projecting entrances, night lighting that picks out the piers and the name, and a planted promenade behind a glass boundary wall."
+      "ar": "تصميم وإظهار واجهات معرض قباني للأثاث في السادس من أكتوبر: إطارات بتجليد حجري دافئ حوالين واجهات زجاجية بارتفاع المبنى تكشف المعروضات من الشارع، مداخل بارزة متكررة، وإضاءة ليلية تبرز الأعمدة والاسم، مع ممشى أمامي وسور زجاجي وزراعة.",
+      "en": "Facade design and visualization for the Kabbani furniture showroom in 6th of October City: warm stone-clad frames around full-height glazing that opens the displays to the street, a rhythm of projecting entrances, night lighting that picks out the piers and the name, and a planted promenade behind a glass boundary wall."
     },
     "client": "Kabbani Furniture",
     "tools": [

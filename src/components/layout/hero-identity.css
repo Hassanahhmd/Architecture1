@@ -16,20 +16,27 @@
   width: var(--arch-width);
   height: var(--arch-height);
   margin-left: calc(var(--arch-width) / -2);
-  animation: hero-rise 700ms var(--ease-out-soft) both;
 }
-/* Only drawn lines and a breath of light. */
-.hero-arch,
-.hero-arch::before {
+/* Only drawn lines and a breath of light. The frame and its content slide in opposite directions at the same
+   pace, so the lines stand still while they are uncovered from the ground up. */
+.hero-arch {
+  z-index: 0;
+  overflow: hidden;
+  animation: hero-uncover 1100ms 250ms var(--ease-out-soft) backwards;
+}
+.hero-arch-lines {
+  position: relative;
+  height: 100%;
+  background: radial-gradient(70% 55% at 50% 52%, color-mix(in srgb, var(--color-orange) 26%, transparent), transparent);
+  animation: hero-uncover-content 1100ms 250ms var(--ease-out-soft) backwards;
+}
+.hero-arch-lines,
+.hero-arch-lines::before {
   border: 1px solid color-mix(in srgb, var(--color-paper) 42%, transparent);
   border-block-end: 0;
   border-radius: 999px 999px 0 0;
 }
-.hero-arch {
-  z-index: 0;
-  background: radial-gradient(70% 55% at 50% 52%, color-mix(in srgb, var(--color-orange) 26%, transparent), transparent);
-}
-.hero-arch::before {
+.hero-arch-lines::before {
   content: "";
   position: absolute;
   inset: 9px 9px 0;
@@ -37,6 +44,7 @@
 }
 .hero-figure {
   z-index: 2;
+  animation: hero-rise 800ms var(--ease-out-soft) both;
   pointer-events: none;
 }
 /* Shifted so that the head, not the shoulders, sits on the axis of the arch. */
@@ -47,7 +55,8 @@
   width: 124%;
   max-width: none;
   height: auto;
-  translate: -43% 0;
+  translate: calc(-43% + var(--lean-x, 0) * 12px) calc(var(--lean-y, 0) * 5px);
+  transition: translate 500ms var(--ease-out-soft);
   /* lifts him off the letters behind */
   filter: drop-shadow(0 0 22px color-mix(in srgb, var(--color-night) 75%, transparent));
 }
@@ -59,13 +68,51 @@
   width: 100%;
   height: auto;
   margin-top: calc(var(--arch-height) * 0.12);
+  translate: calc(var(--lean-x, 0) * -18px) calc(var(--lean-y, 0) * -7px);
+  transition: translate 700ms var(--ease-out-soft);
   animation: hero-pass 1500ms 150ms var(--ease-out-soft) both;
+}
+
+/* Setting out: the axis and the ground line are struck first, then rubbed out. */
+.hero-stage::before,
+.hero-stage::after {
+  content: "";
+  position: absolute;
+  background: var(--color-orange);
+  opacity: 0;
+  pointer-events: none;
+  animation: 1300ms var(--ease-out-soft) backwards;
+}
+.hero-stage::before {
+  top: -1rem;
+  left: 50%;
+  width: 1px;
+  height: calc(var(--arch-height) + 1rem);
+  transform-origin: bottom;
+  animation-name: hero-axis;
+}
+.hero-stage::after {
+  top: var(--arch-height);
+  inset-inline: 0;
+  height: 1px;
+  animation-name: hero-ground;
 }
 
 .hero-text,
 .hero-actions {
   position: relative;
   z-index: 3;
+}
+.hero-text > *,
+.hero-actions {
+  animation: hero-settle 650ms 350ms var(--ease-out-soft) backwards;
+}
+.hero-text > :nth-child(2) {
+  animation-delay: 430ms;
+}
+.hero-text > :nth-child(3),
+.hero-actions {
+  animation-delay: 510ms;
 }
 .hero-name {
   font-family: var(--font-body, var(--font-arabic)), system-ui, sans-serif;
@@ -121,6 +168,42 @@
   }
 }
 
+@keyframes hero-uncover {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes hero-uncover-content {
+  from {
+    transform: translateY(-100%);
+  }
+}
+@keyframes hero-axis {
+  from {
+    opacity: 0.9;
+    transform: scaleY(0);
+  }
+  55% {
+    opacity: 0.9;
+    transform: none;
+  }
+}
+@keyframes hero-ground {
+  from {
+    opacity: 0.9;
+    transform: scaleX(0);
+  }
+  55% {
+    opacity: 0.9;
+    transform: none;
+  }
+}
+@keyframes hero-settle {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
 /* Move only, no fade: a portrait that starts transparent counts as late to load. */
 @keyframes hero-rise {
   from {
@@ -141,7 +224,12 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hero-stage::before,
+  .hero-stage::after,
   .hero-stage .hero-frame,
+  .hero-stage .hero-arch-lines,
+  .hero-stage .hero-text > *,
+  .hero-stage .hero-actions,
   .hero-stage .hero-word {
     animation: none;
   }

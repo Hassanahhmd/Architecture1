@@ -148,6 +148,34 @@
   background: linear-gradient(to bottom, var(--color-night), transparent);
 }
 
+/* The street starts dark and its lights catch, once. It rests with the scene, so it plays when first seen. */
+.night-dark {
+  position: absolute;
+  inset: 0;
+  background: var(--color-night);
+  opacity: 0;
+  pointer-events: none;
+  animation: night-lights 1400ms 500ms linear backwards;
+}
+@keyframes night-lights {
+  0%,
+  18% {
+    opacity: 0.82;
+  }
+  24% {
+    opacity: 0.35;
+  }
+  32% {
+    opacity: 0.7;
+  }
+  44% {
+    opacity: 0.25;
+  }
+  52% {
+    opacity: 0.45;
+  }
+}
+
 /* Cars drive well past the frame, so there are quiet gaps between them. */
 @keyframes night-drive-right {
   from { transform: translateX(-100%); }
@@ -209,6 +237,9 @@
 
 /* Still picture: the cars are parked where the scene would have started, the people stand still. */
 @media (prefers-reduced-motion: reduce) {
+  .night-dark {
+    animation: none;
+  }
   .night-world * {
     animation: none !important;
   }

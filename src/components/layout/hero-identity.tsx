@@ -2,7 +2,10 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import type { Locale } from "@/i18n/routing";
+import { HeroDepth } from "./hero-depth";
 import "./hero-identity.css";
+
+const stageId = "hero-stage";
 
 /** Height of each drafted word in its 1000-unit wide drawing. */
 const wordHeight: Record<Locale, number> = { en: 252, ar: 287 };
@@ -12,8 +15,11 @@ const wordHeight: Record<Locale, number> = { en: 252, ar: 287 };
 export function HeroIdentity({ locale, children }: { locale: Locale; children: ReactNode }) {
   const t = useTranslations("hero");
   return (
-    <div className="hero-stage">
-      <div aria-hidden className="hero-frame hero-arch" />
+    <div id={stageId} className="hero-stage">
+      <HeroDepth stageId={stageId} />
+      <div aria-hidden className="hero-frame hero-arch">
+        <div className="hero-arch-lines" />
+      </div>
       {/* decorative: the same title follows as text; the drawing is already vector, so it skips the optimiser */}
       <Image
         src={`/images/hero/word-${locale}.svg`}
