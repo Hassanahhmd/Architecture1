@@ -278,6 +278,7 @@ test("home opens on the Kabbani facade and the featured projects, without the be
   const tiles = page.locator("#top + section li a");
   await expect(tiles).toHaveCount(7);
   await expect(tiles.first()).toHaveAttribute("href", "/ar/projects/retail-mivida/");
+  await expect(tiles.nth(1)).toHaveAttribute("href", "/ar/projects/neoclassical-apartment/"); // the two built projects lead
   for (const href of await tiles.evaluateAll((links) => links.map((a) => a.getAttribute("href") ?? ""))) {
     expect((await request.get(href)).status(), href).toBe(200);
   }
