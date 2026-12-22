@@ -48,7 +48,6 @@ function HomeContent({ locale }: { locale: Locale }) {
     { href: `/${locale}/about`, title: t("studio.who_title"), blurb: t("studio.subtitle"), image: "/images/projects/mivida-main-space.webp" },
     { href: `/${locale}/tour`, title: t("tour.title"), blurb: t("tour.desc"), image: "/images/tour-poster-card.webp" },
     { href: `/${locale}/estimator`, title: t("est.title"), blurb: t("est.subtitle"), image: "/images/projects/neoclassical-apartment.webp" },
-    { href: `/${locale}/reels`, title: t("tiktok.title"), blurb: t("tiktok.subtitle"), image: "/images/projects/kitchen-design.webp" },
   ];
 
   return (
@@ -77,7 +76,7 @@ function HomeContent({ locale }: { locale: Locale }) {
         <SectionHeading tag={t("projects.tag")} title={t("projects.title")} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((card, index) => (
-            <Reveal key={card.href} delay={index * 60} className={index === 0 || index === cards.length - 1 ? "sm:col-span-2" : ""}>
+            <Reveal key={card.href} delay={index * 60} className={index === 0 ? "sm:col-span-2 lg:col-span-1" : ""}>
               <SectionCard {...card} />
             </Reveal>
           ))}

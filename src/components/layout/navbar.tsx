@@ -38,7 +38,6 @@ export function Navbar({ locale }: { locale: Locale }) {
     { href: `/${locale}/projects`, label: t("nav.projects"), key: "projects" },
     { href: `/${locale}/tour`, label: t("nav.tour"), key: "tour" },
     { href: `/${locale}/estimator`, label: t("nav.estimator"), key: "estimator" },
-    { href: `/${locale}/reels`, label: t("nav.reels"), key: "reels" },
     { href: `/${locale}/about`, label: t("nav.about"), key: "about" },
   ];
 
