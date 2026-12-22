@@ -27,6 +27,7 @@ export function HomeHero({ locale }: { locale: Locale }) {
               alt=""
               width={80}
               height={80}
+              loading="eager"
               className="size-16 shrink-0 rounded-full border border-paper/30 object-cover md:size-20"
             />
             <div>
