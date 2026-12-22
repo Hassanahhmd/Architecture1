@@ -274,8 +274,12 @@ test("the night scene drives, breathes, pauses and plays sound only on request",
   await expect.poll(left).not.toBe(before);
   expect(await page.locator("#night-scene").evaluate((el) => el.clientWidth / el.clientHeight)).toBeCloseTo(2.5, 1);
 
+  const wheel = page.locator(".night-wheel").first();
+  await expect(wheel).toHaveCSS("animation-name", "night-turn");
+
   await page.getByRole("button", { name: "Pause the scene" }).click();
   await expect(car).toHaveCSS("animation-play-state", "paused");
+  await expect(wheel).toHaveCSS("animation-play-state", "paused");
   await page.getByRole("button", { name: "Play the scene" }).click();
   await expect(car).toHaveCSS("animation-play-state", "running");
 
@@ -286,6 +290,18 @@ test("the night scene drives, breathes, pauses and plays sound only on request",
   await page.getByRole("button", { name: "Mute" }).click();
   await expect(page.getByRole("button", { name: "Play the night sound" })).toBeVisible();
 });
+
+for (const locale of ["en", "ar"]) {
+  test(`people in the street show one step at a time (${locale})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`/${locale}/`);
+    const offsets = await page.locator(".night-walker").evaluateAll((walkers) =>
+      walkers.map((walker) => walker.querySelector("img")!.getBoundingClientRect().left - walker.getBoundingClientRect().left),
+    );
+    expect(offsets.length).toBeGreaterThan(4);
+    for (const offset of offsets) expect(Math.abs(offset)).toBeLessThan(1);
+  });
+}
 
 test("the night scene is a still picture for visitors who prefer reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });

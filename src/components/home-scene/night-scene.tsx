@@ -2,22 +2,19 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
-import { carStyle, farCars, frame, nearCars } from "./cars";
+import { farCars, frame, nearCars } from "./cars";
+import { visitors, walkers } from "./people";
 import { SceneControls } from "./scene-controls";
+import { DrivingCar, Sprite, Stroller } from "./street-life";
 import "./night-scene.css";
 
 const folder = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/hero/scene`;
 const sceneId = "night-scene";
 
-/* Plain <img>: these are small cut-outs that CSS animates, and the backdrop needs <picture> for the phone crop. */
-function Layer({ file, className, style, width, height }: { file: string; className: string; style: React.CSSProperties; width: number; height: number }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={`${folder}/${file}.webp`} alt="" width={width} height={height} decoding="async" className={className} style={style} />;
-}
-
 const top = (y: number) => ({ top: `${(y / frame.height) * 100}%` });
 
-/** The Kabbani facade as a living street: cars pass on both roads, behind and in front of the planting. */
+/** The Kabbani facade as a living street: people stroll in the forecourt and
+ *  behind the glass, and cars pass on both roads, behind and in front of the planting. */
 export function NightScene({ locale }: { locale: Locale }) {
   const t = useTranslations();
   return (
@@ -29,14 +26,24 @@ export function NightScene({ locale }: { locale: Locale }) {
         </picture>
         <canvas className="night-wind" aria-hidden />
         <div className="night-world">
+          {visitors.map((walker) => (
+            <Stroller key={walker.who} walker={walker} inside />
+          ))}
+          {walkers.map((walker) => (
+            <Stroller key={walker.who} walker={walker} />
+          ))}
+          <Sprite file="facade-front" width={2000} height={264} className="night-layer" style={top(262)} />
           {farCars.map((car) => (
-            <Layer key={car.file} file={car.file} width={car.w} height={car.h} className={"night-car night-car-far"} style={carStyle(car, "left")} />
+            <DrivingCar key={car.model} car={car} direction="left" />
           ))}
-          <Layer file="median" width={2000} height={88} className="night-layer" style={top(512)} />
+          <Sprite file="median" width={2000} height={88} className="night-layer" style={top(512)} />
           {nearCars.map((car) => (
-            <Layer key={car.file} file={car.file} width={car.w} height={car.h} className="night-car" style={carStyle(car, "right")} />
+            <DrivingCar key={car.model} car={car} direction="right" />
           ))}
-          <Layer file="hedge" width={2000} height={26} className="night-layer" style={top(704)} />
+          <Sprite file="hedge" width={2000} height={26} className="night-layer" style={top(704)} />
+          <i className="night-drift" />
+          <i className="night-drift" />
+          <i className="night-drift" />
         </div>
         <div className="night-sky" />
       </div>
@@ -46,9 +53,6 @@ export function NightScene({ locale }: { locale: Locale }) {
         <SceneControls
           sceneId={sceneId}
           labels={{
-            soundOn: t("hero.sound_on"),
-            soundOff: t("hero.sound_off"),
-            soundError: t("hero.sound_error"),
             pause: t("hero.motion_pause"),
             play: t("hero.motion_play"),
           }}

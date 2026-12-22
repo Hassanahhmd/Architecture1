@@ -2,6 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ArrowUpRight, BadgeCheck, Box, Calculator, LayoutGrid } from "lucide-react";
 import { NightScene } from "@/components/home-scene/night-scene";
+import { SoundButton } from "@/components/home-scene/sound-button";
 import { MividaProof } from "@/components/layout/mivida-proof";
 import { ButtonLink } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -18,9 +19,12 @@ export function HomeHero({ locale }: { locale: Locale }) {
   return (
     <section id="top" className="night-stars relative overflow-hidden bg-night text-paper">
       <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-x-12 gap-y-6 px-5 pt-8 md:px-10 md:pt-8 lg:grid-cols-2 lg:items-end">
-        <div>
+        <div className="flex flex-wrap items-center justify-between gap-3 lg:col-span-2">
           <Badge tone="onDark">{t("hero.badge")}</Badge>
-          <div className="mt-5 flex items-center gap-4">
+          <SoundButton labels={{ on: t("hero.sound_on"), off: t("hero.sound_off"), error: t("hero.sound_error") }} />
+        </div>
+        <div>
+          <div className="flex items-center gap-4">
             <Image
               src="/images/profile-face.webp"
               alt=""
