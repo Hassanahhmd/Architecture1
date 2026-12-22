@@ -121,15 +121,14 @@
   }
 }
 
+/* Move only, no fade: a portrait that starts transparent counts as late to load. */
 @keyframes hero-rise {
   from {
-    opacity: 0;
     transform: translateY(14px);
   }
 }
 @keyframes hero-pass {
   from {
-    opacity: 0;
     transform: translateX(-12%);
   }
 }
@@ -138,7 +137,6 @@
 }
 @keyframes hero-pass-rtl {
   from {
-    opacity: 0;
     transform: translateX(12%);
   }
 }

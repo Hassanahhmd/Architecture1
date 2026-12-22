@@ -1,0 +1,43 @@
+/* Plain CSS with prefixed names: CSS Modules do not work with this repo's Turbopack rule. */
+
+/* An orange line is drawn under a link on hover and stays under the current page. */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0.35rem;
+  height: 2px;
+  background: var(--color-orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms var(--ease-out-soft);
+}
+[dir="rtl"] .nav-link::after {
+  transform-origin: right;
+}
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.nav-panel {
+  animation: nav-panel 220ms var(--ease-out-soft);
+}
+@keyframes nav-panel {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link::after {
+    transition: none;
+  }
+  .nav-panel {
+    animation: none;
+  }
+}

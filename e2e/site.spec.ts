@@ -339,3 +339,18 @@ for (const l of ["en", "ar"]) {
     expect(covered).toEqual([]);
   });
 }
+
+test("the header offers only the other language, and Escape closes the phone menu", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/en/projects/");
+  const header = page.locator("header").first();
+  await expect(header.getByRole("link", { name: "English" })).toHaveCount(0);
+  await header.getByRole("button", { name: "Menu" }).click();
+  await expect(page.locator("#mobile-nav")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#mobile-nav")).toBeHidden();
+  await expect(header.getByRole("button", { name: "Menu" })).toBeFocused();
+  await header.getByRole("link", { name: "العربية" }).click();
+  await expect(page).toHaveURL(/\/ar\/projects/);
+  await expect(page.locator("header").first().getByRole("link", { name: "العربية" })).toHaveCount(0);
+});
