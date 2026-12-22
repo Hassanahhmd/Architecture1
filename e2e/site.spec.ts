@@ -246,7 +246,8 @@ test("canonical, sitemap and robots use the studio domain", async ({ page, reque
 
 test("home opens on the Kabbani facade and the featured projects, without the before/after pairs", async ({ page, request }) => {
   await page.goto("/ar/");
-  await expect(page.locator('#top a[href="/ar/projects/kabbani-facades/"] img')).toBeVisible();
+  await expect(page.locator("#night-scene picture img")).toBeVisible();
+  await expect(page.locator('#top a[href="/ar/projects/kabbani-facades/"]')).toBeVisible();
   const tiles = page.locator("#top + section li a");
   await expect(tiles).toHaveCount(7);
   await expect(tiles.first()).toHaveAttribute("href", "/ar/projects/retail-mivida/");
@@ -254,4 +255,37 @@ test("home opens on the Kabbani facade and the featured projects, without the be
     expect((await request.get(href)).status(), href).toBe(200);
   }
   await expect(page.locator('img[src*="before-after"]')).toHaveCount(0);
+});
+
+test("the night scene drives, breathes, pauses and plays sound only on request", async ({ page }) => {
+  const audio: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().endsWith(".mp3")) audio.push(request.url());
+  });
+  await page.goto("/en/");
+  const car = page.locator(".night-car").first();
+  const left = () => car.evaluate((el) => el.getBoundingClientRect().left);
+  const before = await left();
+  await expect.poll(left).not.toBe(before);
+  expect(await page.locator("#night-scene").evaluate((el) => el.clientWidth / el.clientHeight)).toBeCloseTo(2.5, 1);
+
+  await page.getByRole("button", { name: "Pause the scene" }).click();
+  await expect(car).toHaveCSS("animation-play-state", "paused");
+  await page.getByRole("button", { name: "Play the scene" }).click();
+  await expect(car).toHaveCSS("animation-play-state", "running");
+
+  expect(audio).toHaveLength(0);
+  await page.getByRole("button", { name: "Play the night sound" }).click();
+  await expect(page.getByRole("button", { name: "Mute" })).toBeVisible();
+  await expect.poll(() => audio.length).toBe(1);
+  await page.getByRole("button", { name: "Mute" }).click();
+  await expect(page.getByRole("button", { name: "Play the night sound" })).toBeVisible();
+});
+
+test("the night scene is a still picture for visitors who prefer reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en/");
+  await expect(page.locator(".night-car").first()).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".night-car").nth(4)).toBeInViewport();
+  await expect(page.getByRole("button", { name: "Pause the scene" })).toBeHidden();
 });
