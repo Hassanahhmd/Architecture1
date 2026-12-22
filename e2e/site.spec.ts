@@ -20,6 +20,10 @@ for (const { l, dir } of locales) {
       await expect(page.locator("html")).toHaveAttribute("dir", dir);
       await expect(page.locator("h1").first()).toBeVisible();
       await page.waitForTimeout(800); // let the 500 ms scroll reveal finish so axe does not read mid-fade colours
+      // on a busy machine the reveals start late: also wait until every fade has ended
+      await page.waitForFunction(() =>
+        document.getAnimations().every((a) => !(a instanceof CSSTransition) || a.playState !== "running"),
+      );
       const { violations } = await new AxeBuilder({ page }).analyze();
       const bad = violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id);
       expect(bad).toEqual([]);
@@ -322,3 +326,16 @@ test("the Mivida proof opens its project, and the library is reached from the fo
   await expect(page).toHaveURL(/retail-mivida/);
   await expect(page.getByText("Built", { exact: true })).toBeVisible();
 });
+
+for (const l of ["en", "ar"]) {
+  test(`${l}: the whole sound button takes clicks, the hero stage does not cover it`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`/${l}/`);
+    const button = page.getByRole("button", { name: l === "en" ? "Play the night sound" : "شغّل صوت الليل" });
+    const covered = await button.evaluate((el) => {
+      const { left, width, top, bottom } = el.getBoundingClientRect();
+      return [top + 4, bottom - 4].filter((y) => !el.contains(document.elementFromPoint(left + width / 2, y)));
+    });
+    expect(covered).toEqual([]);
+  });
+}

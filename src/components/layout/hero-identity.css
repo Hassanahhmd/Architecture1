@@ -1,101 +1,123 @@
 /* Plain CSS with prefixed names: CSS Modules do not work with this repo's Turbopack rule. */
 .hero-stage {
+  --arch-width: clamp(150px, 48vw, 330px);
+  --arch-height: calc(var(--arch-width) * 390 / 330);
   position: relative;
   isolation: isolate;
   display: grid;
-  justify-items: center;
+  text-align: center;
 }
 
-/* A lit niche: the warm light rises from the sign at its foot. The figure is clipped by the arch. */
-.hero-arch {
-  position: relative;
-  overflow: hidden;
-  width: min(74vw, 290px);
-  aspect-ratio: 330 / 390;
-  border: 1px solid var(--color-orange);
-  border-radius: 999px 999px 6px 6px;
-  background: radial-gradient(
-    120% 72% at 50% 100%,
-    color-mix(in srgb, var(--color-orange) 78%, transparent),
-    color-mix(in srgb, var(--color-orange) 22%, var(--color-night)) 62%,
-    var(--color-night)
-  );
-  box-shadow: 0 0 70px color-mix(in srgb, var(--color-orange) 26%, transparent);
+/* The arch and the figure share one box, so the word can pass between them. */
+.hero-frame {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--arch-width);
+  height: var(--arch-height);
+  margin-left: calc(var(--arch-width) / -2);
   animation: hero-rise 700ms var(--ease-out-soft) both;
+}
+/* Only drawn lines and a breath of light. */
+.hero-arch,
+.hero-arch::before {
+  border: 1px solid color-mix(in srgb, var(--color-paper) 42%, transparent);
+  border-block-end: 0;
+  border-radius: 999px 999px 0 0;
+}
+.hero-arch {
+  z-index: 0;
+  background: radial-gradient(70% 55% at 50% 52%, color-mix(in srgb, var(--color-orange) 26%, transparent), transparent);
 }
 .hero-arch::before {
   content: "";
   position: absolute;
-  inset: 8px;
-  border: 1px solid color-mix(in srgb, var(--color-paper) 30%, transparent);
-  border-radius: inherit;
+  inset: 9px 9px 0;
+  border-color: color-mix(in srgb, var(--color-orange) 70%, transparent);
 }
-.hero-portrait {
-  position: absolute;
-  inset-block-end: 0;
-  left: 50%;
-  width: 118%;
-  max-width: none;
-  height: auto;
-  translate: -50% 0;
+.hero-figure {
+  z-index: 2;
   pointer-events: none;
 }
+/* Shifted so that the head, not the shoulders, sits on the axis of the arch. */
+.hero-portrait {
+  position: absolute;
+  inset-block-end: -5%;
+  left: 50%;
+  width: 124%;
+  max-width: none;
+  height: auto;
+  translate: -43% 0;
+  /* lifts him off the letters behind */
+  filter: drop-shadow(0 0 22px color-mix(in srgb, var(--color-night) 75%, transparent));
+}
 
-.hero-name {
+/* The word glides in behind him and settles around his head. */
+.hero-word {
   position: relative;
   z-index: 1;
-  margin-top: -0.72em;
-  font-family: var(--font-display);
-  font-size: clamp(2.7rem, 14vw, 3.4rem);
+  width: 100%;
+  height: auto;
+  margin-top: calc(var(--arch-height) * 0.12);
+  animation: hero-pass 1500ms 150ms var(--ease-out-soft) both;
+}
+
+.hero-text,
+.hero-actions {
+  position: relative;
+  z-index: 3;
+}
+.hero-name {
+  font-family: var(--font-body, var(--font-arabic)), system-ui, sans-serif;
+  font-size: 1.75rem;
   font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  animation: hero-rise 900ms 120ms var(--ease-out-soft) both;
+  line-height: 1.25;
 }
 [dir="rtl"] .hero-name {
-  font-family: var(--font-arabic);
-  font-size: clamp(3rem, 16vw, 3.9rem);
-  letter-spacing: 0;
+  font-family: var(--font-arabic), system-ui, sans-serif;
 }
-.hero-name-front {
-  position: relative;
-  font: inherit;
-  letter-spacing: inherit;
-  color: var(--color-paper);
-  text-shadow: 0 0 26px color-mix(in srgb, var(--color-orange) 75%, transparent);
+.hero-role {
+  font-size: var(--text-step-1);
+  color: var(--color-orange);
 }
-/* From lit orange next to the face to the night at the back. */
-.hero-name-side {
-  position: absolute;
-  inset: 0;
-  color: color-mix(in srgb, var(--color-night) var(--shade), var(--color-orange-dark));
-  transform: translateY(calc(var(--depth) * 0.75px));
-  user-select: none;
+.hero-desc {
+  max-width: 34rem;
+  margin: 0.6rem auto 0;
+  color: color-mix(in srgb, var(--color-paper) 85%, transparent);
 }
-/* the ledge the sign stands on */
-.hero-name::after {
-  content: "";
-  position: absolute;
-  inset: auto -4% -14px;
-  height: 2px;
-  background: linear-gradient(to right, transparent, var(--color-orange), transparent);
+.hero-actions {
+  margin-top: 1.25rem;
 }
 
+@media (max-width: 1023px) {
+  .hero-stage {
+    grid-template-rows: calc(var(--arch-height) + 1.75rem) auto auto;
+  }
+}
 @media (min-width: 1024px) {
-  .hero-arch {
-    width: 330px;
+  .hero-stage {
+    --arch-width: clamp(290px, 27vw, 370px);
+    grid-template-columns: minmax(0, 1fr) calc(var(--arch-width) * 1.36) minmax(0, 1fr);
+    align-items: start;
+    min-height: calc(var(--arch-height) + 1.5rem);
+    margin-top: -2.75rem;
+    text-align: start;
   }
-  .hero-name,
-  [dir="rtl"] .hero-name {
-    font-size: clamp(4.2rem, 5.6vw, 5.2rem);
+  .hero-word {
+    grid-column: 1 / -1;
+    margin-top: 34px;
   }
-}
-
-/* System colours would paint every copy alike and smear the name. */
-@media (forced-colors: active) {
-  .hero-name-side {
-    display: none;
+  .hero-text {
+    grid-column: 1;
+    margin-top: 0.9rem;
+  }
+  .hero-desc {
+    margin-inline: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .hero-actions {
+    grid-column: 3;
   }
 }
 
@@ -105,9 +127,24 @@
     transform: translateY(14px);
   }
 }
+@keyframes hero-pass {
+  from {
+    opacity: 0;
+    transform: translateX(-12%);
+  }
+}
+[dir="rtl"] .hero-word {
+  animation-name: hero-pass-rtl;
+}
+@keyframes hero-pass-rtl {
+  from {
+    opacity: 0;
+    transform: translateX(12%);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .hero-arch,
-  .hero-name {
+  .hero-stage .hero-frame,
+  .hero-stage .hero-word {
     animation: none;
   }
 }

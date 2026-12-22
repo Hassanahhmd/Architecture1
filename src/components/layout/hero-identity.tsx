@@ -1,36 +1,38 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
+import type { Locale } from "@/i18n/routing";
 import "./hero-identity.css";
 
-/** Copies of the name stacked under the front face; together they read as the thickness of a sign. */
-const DEPTH_LAYERS = 11;
+/** Height of each drafted word in its 1000-unit wide drawing. */
+const wordHeight: Record<Locale, number> = { en: 252, ar: 287 };
 
-/** The architect framed by a lit arch, with his name standing in front like the illuminated sign of a building. */
-export function HeroIdentity() {
+/** The architect in front of a light arch, with his title in tall lettering between two drafting lines, running behind his head.
+ *  The word leaves its middle free for him: the "I" in English, a long kashida in Arabic. */
+export function HeroIdentity({ locale, children }: { locale: Locale; children: ReactNode }) {
   const t = useTranslations("hero");
-  const name = t("name");
   return (
-    <>
-      <div className="hero-stage">
-        <div className="hero-arch">
-          {/* the h1 right below already says who this is */}
-          <Image src="/images/hero/hassan-bust.webp" alt="" width={502} height={436} loading="eager" fetchPriority="high" sizes="420px" className="hero-portrait" />
-        </div>
-        <div className="hero-name">
-          {Array.from({ length: DEPTH_LAYERS }, (_, index) => DEPTH_LAYERS - index).map((depth) => (
-            <span
-              key={depth}
-              aria-hidden
-              className="hero-name-side"
-              style={{ "--depth": depth, "--shade": `${Math.round(30 + (depth / DEPTH_LAYERS) * 60)}%` } as React.CSSProperties}
-            >
-              {name}
-            </span>
-          ))}
-          <h1 className="hero-name-front">{name}</h1>
-        </div>
+    <div className="hero-stage">
+      <div aria-hidden className="hero-frame hero-arch" />
+      {/* decorative: the same title follows as text; the drawing is already vector, so it skips the optimiser */}
+      <Image
+        src={`/images/hero/word-${locale}.svg`}
+        alt=""
+        width={1000}
+        height={wordHeight[locale]}
+        loading="eager"
+        unoptimized
+        className="hero-word"
+      />
+      <div className="hero-frame hero-figure">
+        <Image src="/images/hero/hassan-bust.webp" alt="" width={502} height={436} loading="eager" fetchPriority="high" sizes="440px" className="hero-portrait" />
       </div>
-      <p className="mt-7 text-center text-[length:var(--text-step-1)] text-orange">{t("subtitle")}</p>
-    </>
+      <div className="hero-text">
+        <h1 className="hero-name">{t("name")}</h1>
+        <p className="hero-role">{t("subtitle")}</p>
+        <p className="hero-desc">{t("desc")}</p>
+      </div>
+      <div className="hero-actions">{children}</div>
+    </div>
   );
 }
