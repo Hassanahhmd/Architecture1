@@ -43,7 +43,7 @@ export function Reveal({
       ref={ref as never}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
       className={cn(
-        "transition-[opacity,transform] duration-500 ease-[var(--ease-out-soft)] motion-reduce:transition-none",
+        "transition-[opacity,transform] duration-500 ease-[var(--ease-out-soft)] motion-reduce:transition-none print:translate-y-0 print:opacity-100 print:transition-none",
         hidden ? "translate-y-3 opacity-0" : "translate-y-0 opacity-100",
         className,
       )}

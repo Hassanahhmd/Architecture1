@@ -225,6 +225,9 @@ test("content below the fold is revealed on scroll", async ({ page }) => {
   await page.goto("/en/");
   const card = page.locator("main div.transition-\\[opacity\\,transform\\]").last();
   await expect(card).toHaveCSS("opacity", "0");
+  await page.emulateMedia({ media: "print" });
+  await expect(card).toHaveCSS("opacity", "1");
+  await page.emulateMedia({ media: "screen" });
   await card.scrollIntoViewIfNeeded();
   await expect(card).toHaveCSS("opacity", "1");
 });
