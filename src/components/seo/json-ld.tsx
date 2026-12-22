@@ -1,8 +1,6 @@
-import { ogImage, site } from "@/config/site";
+import { ogImage, site, siteUrl } from "@/config/site";
 import { tiers } from "@/features/estimator/pricing";
 import type { Locale } from "@/i18n/routing";
-
-const base = "https://hassanahhmd.github.io/Architecture1";
 
 /** Person and ProfessionalService structured data, built only from config/site.ts. */
 export function JsonLd({ locale }: { locale: Locale }) {
@@ -17,7 +15,7 @@ export function JsonLd({ locale }: { locale: Locale }) {
       jobTitle: site.role[locale],
       email: `mailto:${site.email}`,
       telephone: site.phone,
-      url: `${base}/${locale}/`,
+      url: `${siteUrl}/${locale}/`,
       address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" },
       sameAs,
     },
@@ -29,7 +27,7 @@ export function JsonLd({ locale }: { locale: Locale }) {
       image: ogImage.url,
       priceRange: `EGP ${Math.min(...rates)}–${Math.max(...rates)} / m²`,
       knowsAbout: ["Architecture", "Interior design", "Finishing", "3D visualization"],
-      url: `${base}/${locale}/`,
+      url: `${siteUrl}/${locale}/`,
       telephone: site.phone,
       email: site.email,
       areaServed: "EG",

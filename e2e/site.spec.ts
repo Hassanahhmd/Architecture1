@@ -231,3 +231,13 @@ test("content below the fold is revealed on scroll", async ({ page }) => {
   await card.scrollIntoViewIfNeeded();
   await expect(card).toHaveCSS("opacity", "1");
 });
+
+test("canonical, sitemap and robots use the studio domain", async ({ page, request }) => {
+  await page.goto("/ar/estimator/");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /^https:\/\/studio\.hassanlasheen\.net\/ar\/estimator\/?$/);
+  for (const file of ["/sitemap.xml", "/robots.txt"]) {
+    const body = await (await request.get(file)).text();
+    expect(body).toContain("https://studio.hassanlasheen.net/");
+    expect(body).not.toContain("github.io");
+  }
+});

@@ -3,7 +3,8 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
-// Empty for local work and tests. The Pages workflow sets BASE_PATH (e.g. /Architecture1).
+// Empty for local work and tests. The Pages workflow sets BASE_PATH, which is empty
+// on the custom domain and /Architecture1 on the plain github.io address.
 const basePath = process.env.BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {

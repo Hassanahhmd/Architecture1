@@ -8,9 +8,7 @@ import { addOnsPerM2, defaultSelection, flatAddOns, milestones, tiers, units, ty
 import { computeEstimate, formatEGP, formatRange } from "@/features/estimator/logic";
 import { finishingCostGuide, guidePublished, guideSlug, guideUpdated, type GuideSection } from "@/features/guides/finishing-cost";
 import type { Locale } from "@/i18n/routing";
-import { ogImage } from "@/config/site";
-
-const base = "https://hassanahhmd.github.io/Architecture1";
+import { ogImage, siteUrl } from "@/config/site";
 
 /** The guide's worked example: 160 m² apartment, Essential package, gypsum ceilings and the armoured door. */
 const example = computeEstimate({ ...defaultSelection, unit: "apartment", tier: "essential", area: 160, gypsum: true, door: true, smart: false, hvac: false });
@@ -66,7 +64,7 @@ export default async function FinishingCostGuidePage({ params }: { params: Promi
     milestones: milestones.map((percent, i) => [t(i === 1 ? "est.m2_label" : `est.m${i + 1}`), `${percent}%`]),
   };
 
-  const url = `${base}/${locale}/guides/${guideSlug}/`;
+  const url = `${siteUrl}/${locale}/guides/${guideSlug}/`;
   const structured = [
     {
       "@context": "https://schema.org",
@@ -77,8 +75,8 @@ export default async function FinishingCostGuidePage({ params }: { params: Promi
       datePublished: guidePublished,
       dateModified: guideUpdated,
       mainEntityOfPage: url,
-      author: { "@type": "Person", name: locale === "ar" ? "م. حسن لاشين" : "Eng. Hassan Lasheen", url: `${base}/${locale}/about/` },
-      image: `${base}/og.png`,
+      author: { "@type": "Person", name: locale === "ar" ? "م. حسن لاشين" : "Eng. Hassan Lasheen", url: `${siteUrl}/${locale}/about/` },
+      image: `${siteUrl}/og.png`,
     },
     {
       "@context": "https://schema.org",
