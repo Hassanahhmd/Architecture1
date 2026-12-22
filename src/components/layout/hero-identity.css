@@ -1,0 +1,148 @@
+/* Plain CSS with prefixed names: CSS Modules do not work with this repo's Turbopack rule. */
+.hero-stage {
+  --arch-width: clamp(150px, 48vw, 330px);
+  --arch-height: calc(var(--arch-width) * 390 / 330);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  text-align: center;
+}
+
+/* The arch and the figure share one box, so the word can pass between them. */
+.hero-frame {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--arch-width);
+  height: var(--arch-height);
+  margin-left: calc(var(--arch-width) / -2);
+  animation: hero-rise 700ms var(--ease-out-soft) both;
+}
+/* Only drawn lines and a breath of light. */
+.hero-arch,
+.hero-arch::before {
+  border: 1px solid color-mix(in srgb, var(--color-paper) 42%, transparent);
+  border-block-end: 0;
+  border-radius: 999px 999px 0 0;
+}
+.hero-arch {
+  z-index: 0;
+  background: radial-gradient(70% 55% at 50% 52%, color-mix(in srgb, var(--color-orange) 26%, transparent), transparent);
+}
+.hero-arch::before {
+  content: "";
+  position: absolute;
+  inset: 9px 9px 0;
+  border-color: color-mix(in srgb, var(--color-orange) 70%, transparent);
+}
+.hero-figure {
+  z-index: 2;
+  pointer-events: none;
+}
+/* Shifted so that the head, not the shoulders, sits on the axis of the arch. */
+.hero-portrait {
+  position: absolute;
+  inset-block-end: -5%;
+  left: 50%;
+  width: 124%;
+  max-width: none;
+  height: auto;
+  translate: -43% 0;
+  /* lifts him off the letters behind */
+  filter: drop-shadow(0 0 22px color-mix(in srgb, var(--color-night) 75%, transparent));
+}
+
+/* The word glides in behind him and settles around his head. */
+.hero-word {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  margin-top: calc(var(--arch-height) * 0.12);
+  animation: hero-pass 1500ms 150ms var(--ease-out-soft) both;
+}
+
+.hero-text,
+.hero-actions {
+  position: relative;
+  z-index: 3;
+}
+.hero-name {
+  font-family: var(--font-body, var(--font-arabic)), system-ui, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+[dir="rtl"] .hero-name {
+  font-family: var(--font-arabic), system-ui, sans-serif;
+}
+.hero-role {
+  font-size: var(--text-step-1);
+  color: var(--color-orange);
+}
+.hero-desc {
+  max-width: 34rem;
+  margin: 0.6rem auto 0;
+  color: color-mix(in srgb, var(--color-paper) 85%, transparent);
+}
+.hero-actions {
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 1023px) {
+  .hero-stage {
+    grid-template-rows: calc(var(--arch-height) + 1.75rem) auto auto;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-stage {
+    --arch-width: clamp(290px, 27vw, 370px);
+    grid-template-columns: minmax(0, 1fr) calc(var(--arch-width) * 1.36) minmax(0, 1fr);
+    align-items: start;
+    min-height: calc(var(--arch-height) + 1.5rem);
+    margin-top: -2.75rem;
+    text-align: start;
+  }
+  .hero-word {
+    grid-column: 1 / -1;
+    margin-top: 34px;
+  }
+  .hero-text {
+    grid-column: 1;
+    margin-top: 0.9rem;
+  }
+  .hero-desc {
+    margin-inline: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .hero-actions {
+    grid-column: 3;
+  }
+}
+
+/* Move only, no fade: a portrait that starts transparent counts as late to load. */
+@keyframes hero-rise {
+  from {
+    transform: translateY(14px);
+  }
+}
+@keyframes hero-pass {
+  from {
+    transform: translateX(-12%);
+  }
+}
+[dir="rtl"] .hero-word {
+  animation-name: hero-pass-rtl;
+}
+@keyframes hero-pass-rtl {
+  from {
+    transform: translateX(12%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage .hero-frame,
+  .hero-stage .hero-word {
+    animation: none;
+  }
+}

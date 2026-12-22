@@ -2,31 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { locales, localeLabel, type Locale } from "@/i18n/routing";
-import { cn } from "@/lib/cn";
+import { Globe } from "lucide-react";
+import { localeLabel, type Locale } from "@/i18n/routing";
 
+/** One link to the other language, written in that language. */
 export function LocaleSwitcher({ locale }: { locale: Locale }) {
   const pathname = usePathname() || `/${locale}`;
-  const rest = pathname.replace(/^\/(ar|en)/, "");
+  const other: Locale = locale === "ar" ? "en" : "ar";
   return (
-    <div className="flex items-center gap-1 text-[0.85rem]">
-      {locales.map((next) => {
-        const target = `/${next}${rest}`;
-        return (
-          <Link
-            key={next}
-            href={target}
-            hrefLang={next}
-            aria-current={next === locale ? "true" : undefined}
-            className={cn(
-              "rounded-xs px-2 py-1 transition-colors",
-              next === locale ? "bg-olive text-alabaster" : "text-ink-soft hover:text-olive",
-            )}
-          >
-            {localeLabel[next]}
-          </Link>
-        );
-      })}
-    </div>
+    <Link
+      href={pathname.replace(/^\/(ar|en)(?=\/|$)/, `/${other}`)}
+      hrefLang={other}
+      className="inline-flex h-11 items-center gap-2 rounded-full border border-paper/25 px-4 text-[0.88rem] text-paper transition-colors hover:border-orange hover:text-orange"
+    >
+      <Globe size={16} aria-hidden className="max-[359px]:hidden" />
+      <span lang={other}>{localeLabel[other]}</span>
+    </Link>
   );
 }
