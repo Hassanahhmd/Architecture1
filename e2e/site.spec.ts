@@ -40,6 +40,7 @@ test("projects open on nine picks, expand to 18, and Industrial shows the Kabban
   await expect(page.locator("article").first()).toContainText("Built");
   await expect(page.locator("article", { hasText: "Kabbani" })).toContainText("Proposed design");
   await page.getByRole("button", { name: "Show all 18 projects" }).click();
+  await expect(page.locator("article").nth(9).locator("a").first()).toBeFocused();
   await expect(page.locator("article")).toHaveCount(18);
   await page.getByRole("button", { name: "Industrial" }).click();
   await expect(page.locator("article")).toHaveCount(1);

@@ -10,4 +10,5 @@ export const legacyAnchors: Record<string, { path: string; hash?: string }> = {
   skills: { path: "about", hash: "supervision" },
   education: { path: "about", hash: "supervision" },
   contact: { path: "about", hash: "contact" },
+  library: { path: "library" },
 };

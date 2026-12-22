@@ -159,6 +159,18 @@
     19.6vw 106px 0 0 rgb(244 236 214 / 0.58),
     87.5vw 46px 0 -0.2px rgb(244 236 214 / 0.22);
 }
+.night-stars:has([data-paused="true"])::before,
+.night-stars:has([data-paused="true"])::after,
+.night-stars [data-paused="true"] .night-bars i {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .night-stars::before,
+  .night-stars::after,
+  .night-bars i {
+    animation: none;
+  }
+}
 @keyframes night-twinkle {
   from { opacity: 0.25; }
   to { opacity: 1; }

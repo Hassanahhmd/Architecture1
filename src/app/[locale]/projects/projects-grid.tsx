@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
 import { useTranslations } from "next-intl";
 import {
   categories,
@@ -42,6 +43,7 @@ export function ProjectsGrid({
   const [showAll, setShowAll] = useState(false);
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const pushed = useRef(false);
+  const grid = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     const sync = () => {
@@ -87,7 +89,7 @@ export function ProjectsGrid({
   const list = useMemo(
     () =>
       filter === "all"
-        ? showAll ? projects : highlights
+        ? showAll ? [...highlights, ...projects.filter((p) => !highlights.includes(p))] : highlights
         : projects.filter((p) => p.category === filter),
     [filter, showAll],
   );
@@ -126,7 +128,7 @@ export function ProjectsGrid({
           {t("projects.filter_industrial")} — {t("projects.subtitle")}
         </p>
       ) : (
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul ref={grid} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((project, index) => (
             <li key={project.slug}>
               <article className="group overflow-hidden rounded-md border border-hairline bg-paper">
@@ -184,7 +186,11 @@ export function ProjectsGrid({
         <p className="mt-8 text-center">
           <button
             type="button"
-            onClick={() => setShowAll(true)}
+            onClick={() => {
+              // the button goes away, so keyboard focus moves on to the first project it revealed
+              flushSync(() => setShowAll(true));
+              grid.current?.querySelectorAll<HTMLAnchorElement>("article > a")[highlights.length]?.focus();
+            }}
             className="rounded-sm border border-olive px-5 py-3 text-[0.92rem] font-medium text-olive transition-colors hover:bg-olive hover:text-alabaster"
           >
             {t("projects.show_all", { count: projects.length })}

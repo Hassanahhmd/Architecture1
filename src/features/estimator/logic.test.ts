@@ -36,6 +36,7 @@ describe("estimator", () => {
 
   it("spans the timeline from the low end to the high end of the package", () => {
     expect(computeEstimate({ ...defaultSelection, tier: "signature" }).timeline).toEqual({ min: 9, max: 15 });
+    expect(computeEstimate({ ...defaultSelection, tier: "bespoke" }).timeline).toEqual({ min: 15, max: 18 });
   });
 
   it("splits the budget and the payments into 100%", () => {
@@ -44,8 +45,8 @@ describe("estimator", () => {
   });
 
   it("computes the timeline from area and tier", () => {
-    expect(computeTimeline(160, 20000)).toEqual({ min: 15, max: 18 });
-    expect(computeTimeline(90, 5500)).toEqual({ min: 8, max: 11 });
+    expect(computeTimeline(160, 6)).toEqual({ min: 15, max: 18 });
+    expect(computeTimeline(90, 0)).toEqual({ min: 8, max: 11 });
   });
 
   it("clamps the area to the slider range", () => {

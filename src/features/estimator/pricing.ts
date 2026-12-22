@@ -17,6 +17,13 @@ export const tiers = {
   bespoke: { min: 18000, max: 24000 },
 } as const;
 
+/** Weeks a package adds to the base duration, at the low and high end of its range. */
+export const tierExtraWeeks = {
+  essential: { min: 0, max: 0 },
+  signature: { min: 0, max: 3 },
+  bespoke: { min: 6, max: 6 },
+} as const;
+
 export type TierKey = keyof typeof tiers;
 
 export const addOnsPerM2 = {
