@@ -5,24 +5,26 @@ import { breakdown, defaultSelection, milestones, tiers } from "./pricing";
 describe("estimator", () => {
   it("returns the low and high ends of the package range", () => {
     const { total, ratePerM2 } = computeEstimate({ ...defaultSelection, tier: "bespoke" });
-    expect(total).toEqual({ min: 3_310_000, max: 3_950_000 });
-    expect(ratePerM2).toEqual({ min: 20_688, max: 24_688 });
+    expect(total).toEqual({ min: 2_990_000, max: 3_950_000 });
+    expect(ratePerM2).toEqual({ min: 18_688, max: 24_688 });
   });
 
   it("opens on the Essential package so the first total is not the top of the range", () => {
     expect(defaultSelection.tier).toBe("essential");
-    expect(computeEstimate(defaultSelection).total).toEqual({ min: 990_000, max: 1_230_000 });
+    expect(computeEstimate(defaultSelection).total).toEqual({ min: 990_000, max: 1_550_000 });
   });
 
-  it("keeps package ranges in order and without overlap", () => {
+  it("leaves no budget between two packages", () => {
     const { essential, signature, bespoke } = tiers;
-    const bounds = [essential.min, essential.max, signature.min, signature.max, bespoke.min, bespoke.max];
-    expect(bounds).toEqual([...bounds].sort((a, b) => a - b));
+    expect(signature.min).toBe(essential.max);
+    expect(bespoke.min).toBe(signature.max);
+    expect(essential.min).toBeLessThan(essential.max);
+    expect(bespoke.min).toBeLessThan(bespoke.max);
   });
 
   it("applies the unit multiplier before per-m2 add-ons", () => {
     const { total } = computeEstimate({ ...defaultSelection, tier: "bespoke", unit: "villa", gypsum: true, door: false });
-    expect(total.min).toBe((23_000 + 550) * 160);
+    expect(total.min).toBe((20_700 + 550) * 160);
   });
 
   it("adds flat add-ons after the variable part", () => {

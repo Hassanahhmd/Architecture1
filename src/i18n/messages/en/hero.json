@@ -29,5 +29,12 @@
   "sound_off": "Mute",
   "sound_error": "Sound unavailable, try again",
   "motion_pause": "Pause the scene",
-  "motion_play": "Play the scene"
+  "motion_play": "Play the scene",
+  "proof": {
+    "title": "Mivida store, from shell to handover",
+    "area": "280 m²",
+    "days": "45 days",
+    "detail": "Arches, wood and stone, electrical and HVAC coordination",
+    "renders": "Images are 3D renders"
+  }
 }

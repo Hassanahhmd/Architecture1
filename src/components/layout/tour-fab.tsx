@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Box, Library, Plus } from "lucide-react";
+import { ArrowUpRight, Box, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { site } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
@@ -13,7 +13,7 @@ const pill =
   "flex items-center gap-3 rounded-full bg-paper py-2 ps-2 pe-4 text-[0.88rem] text-ink shadow-lg ring-1 ring-hairline transition-colors hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass";
 
 /**
- * One compact launcher at the bottom-right that opens the portfolio, library and tour shortcuts.
+ * One compact launcher at the bottom-right that opens the portfolio and tour shortcuts.
  * It replaced two large always-visible buttons that covered page content. The menu uses the
  * native Popover API, so Escape and outside clicks close it without any client state.
  */
@@ -50,18 +50,6 @@ export function TourFab({ locale }: { locale: Locale }) {
             <ArrowUpRight className="size-5 rtl:-scale-x-100" strokeWidth={2} aria-hidden="true" />
           </span>
           {t("portfolioShort")}
-        </a>
-        <a
-          href="https://eng-hassan-lasheen.kitchenforge.workers.dev/get"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={t("libraryFab")}
-          className={pill}
-        >
-          <span className="grid size-9 place-items-center rounded-full bg-brass text-ink">
-            <Library className="size-5" strokeWidth={1.8} aria-hidden="true" />
-          </span>
-          {t("libraryShort")}
         </a>
         {showTour && (
           <Link href={`/${locale}/tour`} aria-label={t("tourFab")} className={pill}>

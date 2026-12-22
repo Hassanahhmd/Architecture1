@@ -51,6 +51,9 @@ export function Footer({ locale }: { locale: Locale }) {
           <p>
             © {t("footer.name")} — {t("footer.rights")}
           </p>
+          <Link href={`/${locale}/library`} className="transition-colors hover:text-orange">
+            {t("footer.library")}
+          </Link>
           <Link href={`/${locale}#top`} className="inline-flex items-center gap-1.5 transition-colors hover:text-orange">
             <ArrowUp size={15} aria-hidden /> {t("footer.to_top")}
           </Link>

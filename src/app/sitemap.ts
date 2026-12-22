@@ -5,7 +5,7 @@ import { siteUrl } from "@/config/site";
 
 export const dynamic = "force-static";
 
-const paths = ["", "/about", "/projects", "/tour", "/reels", "/estimator", "/book", "/guides/finishing-cost-egypt", "/lab/quiz", "/lab/lighting", "/lab/panorama", "/lab/materials"];
+const paths = ["", "/about", "/projects", "/tour", "/reels", "/estimator", "/book", "/library", "/guides/finishing-cost-egypt", "/lab/quiz", "/lab/lighting", "/lab/panorama", "/lab/materials"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const all = [...paths, ...projects.map((p) => `/projects/${p.slug}`)];

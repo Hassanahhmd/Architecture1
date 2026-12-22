@@ -49,7 +49,6 @@ export function LibraryVideo({ label, badge, playCta, duration, platforms }: Lib
             <button
               type="button"
               onClick={start}
-              aria-label={`${playCta}: ${label}`}
               className="group absolute inset-0 flex flex-col justify-end text-start focus-visible:outline-none"
             >
               <Image src="/library/update.webp" alt="" fill sizes="18.5rem" className="object-cover" />

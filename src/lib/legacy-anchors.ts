@@ -6,8 +6,8 @@ export const legacyAnchors: Record<string, { path: string; hash?: string }> = {
   projects: { path: "projects" },
   lab: { path: "lab" },
   estimator: { path: "estimator" },
-  experience: { path: "about", hash: "experience" },
-  skills: { path: "about", hash: "skills" },
-  education: { path: "about", hash: "education" },
+  experience: { path: "about", hash: "studio" },
+  skills: { path: "about", hash: "supervision" },
+  education: { path: "about", hash: "supervision" },
   contact: { path: "about", hash: "contact" },
 };

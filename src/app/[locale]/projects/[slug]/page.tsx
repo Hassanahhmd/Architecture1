@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { projects, getProject } from "@/features/projects/data";
 import { PageHero } from "@/components/ui/page-hero";
 import { Section } from "@/components/ui/section";
+import { StatusBadge } from "@/components/projects/status-badge";
 import { ProjectGallery } from "@/components/projects/project-gallery";
 
 export function generateStaticParams() {
@@ -44,7 +45,10 @@ export default async function ProjectPage({
         <Link href={`/${locale}/projects`} className="mt-5 inline-block text-[0.85rem] text-brass-ink hover:underline">
           {t("nav.projects")}
         </Link>
-        <p className="mt-4 text-[0.9rem] text-ink-soft">
+        <p className="mt-4">
+          <StatusBadge status={project.status} />
+        </p>
+        <p className="mt-2 text-[0.9rem] text-ink-soft">
           {project.client} · {project.tools.join(" · ")}
         </p>
       </PageHero>

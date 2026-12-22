@@ -7,9 +7,11 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { useTranslations } from "next-intl";
 import {
   categories,
+  highlights,
   projects,
   type ProjectCategory,
 } from "@/features/projects/data";
+import { StatusBadge } from "@/components/projects/status-badge";
 import { cn } from "@/lib/cn";
 import type { Locale } from "@/i18n/routing";
 
@@ -37,6 +39,7 @@ export function ProjectsGrid({
 }) {
   const t = useTranslations();
   const [filter, setFilter] = useState<Filter>(initialFilter);
+  const [showAll, setShowAll] = useState(false);
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const pushed = useRef(false);
 
@@ -84,9 +87,9 @@ export function ProjectsGrid({
   const list = useMemo(
     () =>
       filter === "all"
-        ? projects
+        ? showAll ? projects : highlights
         : projects.filter((p) => p.category === filter),
-    [filter],
+    [filter, showAll],
   );
 
   const selectFilter = (next: Filter) => {
@@ -147,6 +150,7 @@ export function ProjectsGrid({
                     <span className="absolute top-3 start-3 rounded-xs bg-orange px-2 py-1 text-[0.72rem] font-medium text-olive-dark">
                       {t(labels[project.category])}
                     </span>
+                    <StatusBadge status={project.status} className="absolute top-3 end-3" />
                     <span className="absolute bottom-3 end-3 rounded-xs bg-alabaster/90 px-2 py-1 text-[0.72rem] text-ink">
                       {project.gallery.length}
                     </span>
@@ -176,6 +180,17 @@ export function ProjectsGrid({
           ))}
         </ul>
       )}
+      {filter === "all" && !showAll ? (
+        <p className="mt-8 text-center">
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
+            className="rounded-sm border border-olive px-5 py-3 text-[0.92rem] font-medium text-olive transition-colors hover:bg-olive hover:text-alabaster"
+          >
+            {t("projects.show_all", { count: projects.length })}
+          </button>
+        </p>
+      ) : null}
       {openSlug && <ProjectModal slug={openSlug} locale={locale} onClose={closeProject} />}
     </>
   );
