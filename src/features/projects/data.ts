@@ -554,26 +554,28 @@ export function countByCategory(category: ProjectCategory | "all") {
   return category === "all" ? projects.length : projects.filter((p) => p.category === category).length;
 }
 
-/** The home page's opening selection, in display order. The first one gets the largest tile. */
-export const featuredWork: { slug: string; image: string }[] = [
+/** The home page's opening selection, in display order. The first one gets the largest tile, the second and last a wide one.
+ *  The two built projects open it; the Kabbani facade closes it, because it already fills the hero above.
+ *  `focus` picks the part of the picture a tile keeps, as a CSS object-position. */
+export const featuredWork: { slug: string; image: string; focus?: string }[] = [
   { slug: "retail-mivida", image: "/images/projects/mivida-lounge.webp" },
-  { slug: "kabbani-facades", image: "/images/projects/kabbani-street.webp" },
+  { slug: "neoclassical-apartment", image: "/images/projects/mountain-view-roof-pergola-night.webp", focus: "50% 100%" },
   { slug: "store", image: "/images/projects/jewelry-store-3.webp" },
   { slug: "facade", image: "/images/projects/neoclassical-building-wide.webp" },
   { slug: "double-height-reception", image: "/images/projects/double-height-reception.webp" },
-  { slug: "master-bedroom-proposal", image: "/images/projects/master-bedroom-marble.webp" },
   { slug: "dressing", image: "/images/projects/master-suite-dressing.webp" },
+  { slug: "kabbani-facades", image: "/images/projects/kabbani-street.webp" },
 ];
 
 /** The nine projects /projects opens with; the rest are one click away. */
 const highlightSlugs = [
   "retail-mivida",
+  "neoclassical-apartment",
   "kabbani-facades",
   "facade",
   "store",
   "double-height-reception",
   "master-bedroom-proposal",
-  "neoclassical-apartment",
   "majles",
   "roof-design",
 ];
