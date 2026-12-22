@@ -24,5 +24,10 @@
       "cta": "See the Mivida store"
     }
   },
-  "written_quote": "Written quotation after a site visit"
+  "written_quote": "Written quotation after a site visit",
+  "sound_on": "Play the night sound",
+  "sound_off": "Mute",
+  "sound_error": "Sound unavailable, try again",
+  "motion_pause": "Pause the scene",
+  "motion_play": "Play the scene"
 }
