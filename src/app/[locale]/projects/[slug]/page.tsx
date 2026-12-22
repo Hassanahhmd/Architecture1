@@ -7,6 +7,7 @@ import { PageHero } from "@/components/ui/page-hero";
 import { Section } from "@/components/ui/section";
 import { StatusBadge } from "@/components/projects/status-badge";
 import { ProjectGallery } from "@/components/projects/project-gallery";
+import { BeforeAfter } from "@/components/projects/before-after";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -66,6 +67,8 @@ export default async function ProjectPage({
           }}
         />
       </div>
+
+      {project.pairs ? <BeforeAfter pairs={project.pairs} locale={l} /> : null}
 
       {(() => {
         const position = projects.findIndex((item) => item.slug === project.slug);

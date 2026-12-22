@@ -47,7 +47,7 @@ function HomeContent({ locale }: { locale: Locale }) {
   const cards = [
     { href: `/${locale}/about`, title: t("studio.who_title"), blurb: t("studio.subtitle"), image: "/images/projects/mivida-built-04-corner.webp" },
     { href: `/${locale}/tour`, title: t("tour.title"), blurb: t("tour.desc"), image: "/images/tour-poster-card.webp" },
-    { href: `/${locale}/estimator`, title: t("est.title"), blurb: t("est.subtitle"), image: "/images/projects/mountain-view-04-kitchen-corner.webp" },
+    { href: `/${locale}/estimator`, title: t("est.title"), blurb: t("est.subtitle"), image: "/images/projects/mountain-view-kitchen.webp" },
   ];
 
   return (
