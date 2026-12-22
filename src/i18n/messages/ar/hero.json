@@ -5,17 +5,10 @@
   "portfolio": "البورتفوليو",
   "subtitle": "مهندس معماري ومصمم داخلي",
   "desc": "تصميم وتشطيب شقق وفلل ومحلات في القاهرة والرياض، من أول رسمة لحد التسليم. أكثر من 50 مشروع تصميم وإظهار 3D: سكني وتجاري وصناعي.",
-  "specialty": {
-    "architecture": "التصميم المعماري",
-    "interiors": "التصميم الداخلي",
-    "visualization": "التصور ثلاثي الأبعاد"
-  },
   "view_work": "تصفح المشاريع",
   "whatsapp": "محادثة واتساب",
   "estimator": "احسب التكلفة",
   "avatar_label": "HASSAN LASHEEN ARCHITECTURE",
-  "floating_projects": "مشروع تصميم و3D",
-  "floating_satisfaction": "جودة وتسليم للمفتاح",
   "paths": {
     "tag": "ابدأ من هنا",
     "client": {

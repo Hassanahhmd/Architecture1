@@ -66,12 +66,12 @@ export function HomeHero({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <Link href={`/${locale}/projects/kabbani-facades`} className="group relative mt-2 block md:-mt-6 lg:-mt-16">
+      <Link href={`/${locale}/projects/kabbani-facades`} className="group relative mt-2 block -outline-offset-4 md:-mt-6 lg:-mt-16">
         <picture>
           <source media="(max-width: 767px)" srcSet={`${basePath}/images/hero/kabbani-phone.webp`} width={760} height={730} />
           <img
             src={`${basePath}/images/hero/kabbani-wide.webp`}
-            alt={t("projects.hero_caption")}
+            alt=""
             width={2000}
             height={800}
             fetchPriority="high"

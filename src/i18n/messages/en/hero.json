@@ -5,17 +5,10 @@
   "portfolio": "Portfolio",
   "subtitle": "Architect & interior designer",
   "desc": "Design and finishing for apartments, villas and shops in Cairo and Riyadh, from the first drawing to handover. 50+ design and 3D visualization projects: residential, commercial and industrial.",
-  "specialty": {
-    "architecture": "Architecture",
-    "interiors": "Interiors",
-    "visualization": "3D visualization"
-  },
   "view_work": "Explore Projects",
   "whatsapp": "WhatsApp Chat",
   "estimator": "Cost Estimator",
   "avatar_label": "HASSAN LASHEEN ARCHITECTURE",
-  "floating_projects": "Design & 3D projects",
-  "floating_satisfaction": "Turnkey Quality",
   "paths": {
     "tag": "Where to start",
     "client": {
