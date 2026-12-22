@@ -1,7 +1,7 @@
 {
   "tag": "Selected Portfolio",
   "title": "Selected Work",
-  "subtitle": "Selected projects demonstrating clear design intent, detailed coordination, and considered delivery.",
+  "subtitle": "Every project shows its status: built, design and supervision, or proposed design.",
   "filter_all": "All",
   "filter_arch": "Architecture",
   "filter_interior": "Interior Design",
@@ -14,5 +14,9 @@
   "thumbnails": "Project images",
   "featured_title": "Work that speaks for itself",
   "featured_subtitle": "Shops, facades and homes I designed. Open any project for its images and details.",
-  "hero_caption": "Kabbani factory facades, 6th of October City (3D visualization)"
+  "hero_caption": "Kabbani factory facades, 6th of October City (3D visualization)",
+  "show_all": "Show all {count} projects",
+  "status_built": "Built",
+  "status_proposed": "Proposed design",
+  "status_design_supervision": "Design & supervision"
 }

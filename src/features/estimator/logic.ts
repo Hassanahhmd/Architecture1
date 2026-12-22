@@ -2,6 +2,7 @@ import {
   addOnsPerM2,
   areaRange,
   flatAddOns,
+  tierExtraWeeks,
   tiers,
   units,
   type AddOnKey,
@@ -38,20 +39,18 @@ function totalAtRate(selection: Selection, area: number, tierRate: number) {
 export function computeEstimate(selection: Selection): Estimate {
   const area = clampArea(selection.area);
   const { min, max } = tiers[selection.tier];
+  const extra = tierExtraWeeks[selection.tier];
   const total = { min: totalAtRate(selection, area, min), max: totalAtRate(selection, area, max) };
 
   return {
     total,
     ratePerM2: { min: Math.round(total.min / area), max: Math.round(total.max / area) },
-    timeline: { min: computeTimeline(area, min).min, max: computeTimeline(area, max).max },
+    timeline: { min: computeTimeline(area, extra.min).min, max: computeTimeline(area, extra.max).max },
   };
 }
 
-export function computeTimeline(area: number, tierRate: number) {
-  let base = Math.ceil(clampArea(area) / 18);
-  if (tierRate >= 13000) base += 3;
-  if (tierRate >= 20000) base += 3;
-  const min = Math.max(8, base);
+export function computeTimeline(area: number, extraWeeks: number) {
+  const min = Math.max(8, Math.ceil(clampArea(area) / 18) + extraWeeks);
   return { min, max: min + 3 };
 }
 

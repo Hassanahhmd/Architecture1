@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Box, Check, Send, Star } from "lucide-react";
-import { Section, SectionHeading } from "@/components/ui/section";
+import { Section } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { site } from "@/config/site";
@@ -18,7 +18,8 @@ export function LibraryShowcase() {
     <Section id="library" tone="sand">
       <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-center">
         <div>
-          <SectionHeading tag={t("tag")} title={t("title")} subtitle={t("subtitle")} />
+          <h1 className="text-[length:var(--text-step-3)] font-semibold text-olive-dark">{t("title")}</h1>
+          <p className="mt-3 mb-6 max-w-2xl text-ink-soft">{t("subtitle")}</p>
           <ul className="space-y-2.5">
             {FEATURE_KEYS.map((key) => (
               <li key={key} className="flex items-start gap-2.5 text-[0.95rem] text-ink-soft">
@@ -61,7 +62,7 @@ export function LibraryShowcase() {
             <span className="inline-flex items-center gap-1.5 rounded-full bg-orange px-3 py-1 text-[0.8rem] font-semibold text-ink">
               <Box size={14} aria-hidden /> {t("max_tag")}
             </span>
-            <h3 className="mt-3 text-xl font-semibold text-ink">{t("max_title")}</h3>
+            <h2 className="mt-3 text-xl font-semibold text-ink">{t("max_title")}</h2>
             <p className="mt-2 text-[0.95rem] text-ink-soft">{t("max_text")}</p>
             <div className="mt-5">
               <ButtonLink href={LIBRARY_SHOP_URL + "#max"} variant="outline" external>{t("max_cta")}</ButtonLink>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, Volume2 } from "lucide-react";
-import type { NightSound } from "./night-sound";
+import { createNightSound, type NightSound } from "./night-sound";
 import type { Wind } from "./wind-canvas";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -77,7 +77,7 @@ export function SceneControls({ sceneId, labels }: { sceneId: string; labels: La
     }
     setSound("on");
     try {
-      const { createNightSound } = await import("./night-sound");
+      // created inside the tap itself: iOS Safari keeps a player made later silent
       player.current ??= createNightSound();
       await player.current.play();
     } catch {

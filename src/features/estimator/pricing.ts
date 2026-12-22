@@ -9,11 +9,19 @@ export const units = {
 
 export type UnitKey = keyof typeof units;
 
-/** Each package is a range per m²; the exact rate is set by a written quotation after a site visit. */
+/** Each package is a range per m²; the exact rate is set by a written quotation after a site visit.
+ *  Each one starts where the previous ends, so every budget falls in a package. */
 export const tiers = {
-  essential: { min: 5500, max: 7000 },
-  signature: { min: 9300, max: 13000 },
-  bespoke: { min: 20000, max: 24000 },
+  essential: { min: 5500, max: 9000 },
+  signature: { min: 9000, max: 18000 },
+  bespoke: { min: 18000, max: 24000 },
+} as const;
+
+/** Weeks a package adds to the base duration, at the low and high end of its range. */
+export const tierExtraWeeks = {
+  essential: { min: 0, max: 0 },
+  signature: { min: 0, max: 3 },
+  bespoke: { min: 6, max: 6 },
 } as const;
 
 export type TierKey = keyof typeof tiers;

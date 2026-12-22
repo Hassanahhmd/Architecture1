@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Check } from "lucide-react";
+import { ButtonLink } from "@/components/ui/button";
 import { PageHero } from "@/components/ui/page-hero";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { buildWhatsAppUrl, site } from "@/config/site";
@@ -7,7 +10,7 @@ import { buildWhatsAppUrl, site } from "@/config/site";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const nav = await getTranslations({ locale, namespace: "nav" });
-  const about = await getTranslations({ locale, namespace: "exp" });
+  const about = await getTranslations({ locale, namespace: "studio" });
   return {
     title: nav("about"),
     description: about("subtitle"),
@@ -19,94 +22,68 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations();
-  const roles = [
-    { role: t("exp.r1_role"), company: t("exp.r1_comp"), points: [t("exp.r1_p1"), t("exp.r1_p2"), t("exp.r1_p3"), t("exp.r1_p4")] },
-    { role: t("exp.r2_role"), company: "", points: [t("exp.r2_p1")] },
-    { role: t("exp.r3_role"), company: "", points: [t("exp.r3_p1")] },
-  ];
-  const training = [
-    { title: t("skills.t1_title"), desc: t("skills.t1_desc") },
-    { title: t("skills.t2_title"), desc: t("skills.t2_desc") },
-    { title: t("skills.t3_title"), desc: t("skills.t3_desc") },
-  ];
-  const domains = [t("domain.d1"), t("domain.d2"), t("domain.d3"), t("domain.d4"), t("domain.d5"), t("domain.d6")];
+  const steps = ["c1", "c2", "c3", "c4"] as const;
+  const checks = ["q1", "q2", "q3", "q4", "q5", "q6"] as const;
 
   return (
     <>
-      <Section id="experience">
-        <PageHero tag={t("exp.tag")} title={t("exp.title")} subtitle={t("exp.subtitle")} />
-        <ol className="space-y-8">
-          {roles.map((role, index) => (
-            <li key={index} className="border-s-2 border-hairline ps-5">
-              <p className="text-[length:var(--text-step-1)] font-medium">{role.role}</p>
-              {role.company ? <p className="text-[0.88rem] text-brass-ink">{role.company}</p> : null}
-              <ul className="mt-2 space-y-1.5 text-[0.92rem] text-ink-soft">
-                {role.points.map((point, i) => (
-                  <li key={i}>{point}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-      </Section>
+      <Section id="studio">
+        <PageHero tag={t("studio.tag")} title={t("studio.title")} subtitle={t("studio.subtitle")} />
 
-      <Section tone="paper" id="skills">
-        <SectionHeading title={t("skills.title")} />
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
+          <figure>
+            <div className="relative aspect-4/3 overflow-hidden rounded-md bg-sand">
+              <Image src="/images/projects/mivida-main-space.webp" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            </div>
+            <figcaption className="mt-2 text-[0.78rem] text-ink-soft">{t("hero.proof.renders")}</figcaption>
+          </figure>
           <div>
-            <h3 className="text-[0.8rem] tracking-[0.16em] text-brass-ink uppercase">{t("skills.software_title")}</h3>
-            <ul className="mt-3 grid gap-2 sm:grid-cols-2" dir="ltr">
-              {[
-                ["AutoCAD (2019)", "Working Drawings & Detailing"],
-                ["Revit (2021)", "BIM Modeling & Documentation"],
-                ["3ds Max (2021)", "High-Poly Modeling & Staging"],
-                ["Lumion (2022)", "Architectural Animation & Renders"],
-                ["D5 Render (2025)", "Next-Gen Real-time Raytracing"],
-                ["Photoshop (2019)", "Post-Production & Mood Boards"],
-                ["AI Visualization", "Concept Acceleration & Prompting"],
-              ].map(([tool, note]) => (
-                <li key={tool} className="rounded-xs border border-hairline px-3 py-2 text-[0.85rem]">
-                  <span className="font-medium">{tool}</span>
-                  <span className="block text-[0.78rem] text-ink-soft">{note}</span>
+            <SectionHeading tag={t("studio.case_tag")} title={t("studio.case_title")} subtitle={t("studio.case_body")} />
+            <ol className="space-y-4">
+              {steps.map((step, index) => (
+                <li key={step} className="flex gap-4">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-olive-dark text-orange">{index + 1}</span>
+                  <div>
+                    <h3 className="font-semibold">{t(`studio.${step}_t`)}</h3>
+                    <p className="mt-0.5 text-[0.92rem] text-ink-soft">{t(`studio.${step}_b`)}</p>
+                  </div>
                 </li>
               ))}
-            </ul>
-            <h3 className="mt-6 text-[0.8rem] tracking-[0.16em] text-brass-ink uppercase">{t("skills.languages_title")}</h3>
-            <p className="mt-2 text-[0.9rem] text-ink-soft">
-              {t("skills.lang_ar")} — {t("skills.lang_ar_lvl")} · {t("skills.lang_en")} — {t("skills.lang_en_lvl")}
+            </ol>
+            <p className="mt-6">
+              <ButtonLink href={`/${locale}/projects/retail-mivida`}>{t("studio.case_cta")}</ButtonLink>
             </p>
           </div>
-          <div>
-            <h3 className="text-[0.8rem] tracking-[0.16em] text-brass-ink uppercase">{t("skills.training_title")}</h3>
-            <ul className="mt-3 space-y-4">
-              {training.map((item) => (
-                <li key={item.title}>
-                  <p className="font-medium">{item.title}</p>
-                  <p className="text-[0.88rem] text-ink-soft">{item.desc}</p>
-                </li>
-              ))}
-            </ul>
+        </div>
+      </Section>
+
+      <Section tone="olive" id="supervision">
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:gap-10">
+          <Image src="/images/profile-face.webp" alt="" width={160} height={160} className="size-28 shrink-0 rounded-full border border-paper/30 object-cover md:size-40" />
+          <div className="text-paper">
+            <h2 className="text-[length:var(--text-step-2)] font-semibold">{t("studio.who_title")}</h2>
+            <p className="mt-3 max-w-2xl text-paper/90">{t("studio.who_body")}</p>
+            <p className="mt-2 max-w-2xl text-[0.86rem] text-paper/75">{t("studio.who_edu")}</p>
+            <p className="mt-4">
+              <ButtonLink href={site.portfolio} variant="light" external>{t("studio.who_cv")}</ButtonLink>
+            </p>
           </div>
         </div>
+      </Section>
 
-        <h3 className="mt-10 text-[0.8rem] tracking-[0.16em] text-brass-ink uppercase">{t("exp.tag")}</h3>
-        <ul className="mt-3 flex flex-wrap gap-2">
-          {domains.map((domain) => (
-            <li key={domain} className="rounded-xs bg-sand px-3 py-1.5 text-[0.85rem] text-ink-soft">
-              {domain}
+      <Section tone="paper" id="handover">
+        <SectionHeading title={t("studio.q_title")} subtitle={t("studio.q_subtitle")} />
+        <ul className="grid gap-3 md:grid-cols-2">
+          {checks.map((check) => (
+            <li key={check} className="flex items-start gap-3 rounded-md border border-hairline bg-alabaster p-4">
+              <Check size={20} className="mt-0.5 shrink-0 text-olive" aria-hidden />
+              {t(`studio.${check}`)}
             </li>
           ))}
         </ul>
-      </Section>
-
-      <Section tone="olive" id="education">
-        <SectionHeading tag={t("edu.tag")} title={t("edu.title")} dark />
-        <div className="rounded-md border border-hairline bg-paper p-6 text-ink">
-          <p className="text-[length:var(--text-step-1)] font-medium">{t("edu.degree")}</p>
-          <p className="mt-1 text-ink-soft">{t("edu.school")}</p>
-          <p className="mt-1 text-[0.86rem] text-ink-soft">{t("edu.partner")}</p>
-          <p className="mt-1 text-[0.86rem] text-brass-ink">{t("edu.dates")}</p>
-        </div>
+        <p className="mt-8">
+          <ButtonLink href={`/${locale}/estimator`} variant="outline">{t("studio.cta_estimate")}</ButtonLink>
+        </p>
       </Section>
 
       <Section tone="orange" id="contact">

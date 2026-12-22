@@ -92,6 +92,7 @@ export function startWind(canvas: HTMLCanvasElement, picture: HTMLImageElement, 
   resize();
 
   let request = 0;
+  let contextLost = false;
   let last = 0;
   let time = 0;
   const light = { x: 1000, y: 350, on: 0 };
@@ -111,7 +112,7 @@ export function startWind(canvas: HTMLCanvasElement, picture: HTMLImageElement, 
   };
   const setRunning = (running: boolean) => {
     cancelAnimationFrame(request);
-    if (running) request = requestAnimationFrame(draw);
+    if (running && !contextLost) request = requestAnimationFrame(draw);
   };
 
   const move = (event: PointerEvent) => {
@@ -127,6 +128,7 @@ export function startWind(canvas: HTMLCanvasElement, picture: HTMLImageElement, 
     target = { ...target, on: 0 };
   };
   const lost = () => {
+    contextLost = true;
     setRunning(false);
     canvas.dataset.on = "false";
   };

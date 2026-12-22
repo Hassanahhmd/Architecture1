@@ -2,6 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ArrowUpRight, BadgeCheck, Box, Calculator, LayoutGrid } from "lucide-react";
 import { NightScene } from "@/components/home-scene/night-scene";
+import { MividaProof } from "@/components/layout/mivida-proof";
 import { ButtonLink } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { site } from "@/config/site";
@@ -16,7 +17,7 @@ export function HomeHero({ locale }: { locale: Locale }) {
   const t = useTranslations();
   return (
     <section id="top" className="night-stars relative overflow-hidden bg-night text-paper">
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-x-12 gap-y-6 px-5 pt-9 md:px-10 md:pt-12 lg:grid-cols-2 lg:items-end">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-x-12 gap-y-6 px-5 pt-8 md:px-10 md:pt-8 lg:grid-cols-2 lg:items-end">
         <div>
           <Badge tone="onDark">{t("hero.badge")}</Badge>
           <div className="mt-5 flex items-center gap-4">
@@ -34,9 +35,17 @@ export function HomeHero({ locale }: { locale: Locale }) {
             </div>
           </div>
           <p className="mt-5 max-w-xl text-[length:var(--text-step-0)] text-paper/85">{t("hero.desc")}</p>
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[0.82rem] text-paper/80">
+            {[t("edu.validation"), t("hero.written_quote")].map((item) => (
+              <li key={item} className="inline-flex items-center gap-1.5">
+                <BadgeCheck size={16} className="shrink-0 text-orange" aria-hidden /> {item}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div>
+        <div className="space-y-3">
+          <MividaProof locale={locale} />
           <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
             <ButtonLink href={`/${locale}/projects`} className={heroCta}>
               <LayoutGrid size={18} aria-hidden />
@@ -55,13 +64,6 @@ export function HomeHero({ locale }: { locale: Locale }) {
               {t("hero.portfolio")}
             </ButtonLink>
           </div>
-          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[0.82rem] text-paper/80">
-            {[t("edu.validation"), t("hero.written_quote")].map((item) => (
-              <li key={item} className="inline-flex items-center gap-1.5">
-                <BadgeCheck size={16} className="shrink-0 text-orange" aria-hidden /> {item}
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
 

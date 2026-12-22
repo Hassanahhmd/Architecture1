@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const routes = ["", "/about", "/projects", "/projects/store", "/reels", "/tour", "/estimator", "/lab/quiz", "/lab/lighting", "/lab/panorama", "/lab/materials"];
+const routes = ["", "/about", "/projects", "/projects/store", "/reels", "/tour", "/estimator", "/library", "/lab/quiz", "/lab/lighting", "/lab/panorama", "/lab/materials"];
 const locales = [
   { l: "en", dir: "ltr" },
   { l: "ar", dir: "rtl" },
@@ -30,12 +30,17 @@ for (const { l, dir } of locales) {
 
 test("estimator opens on the Essential range", async ({ page }) => {
   await page.goto("/en/estimator/");
-  await expect(page.locator("aside")).toContainText("990,000 – 1,230,000");
-  await expect(page.locator("aside")).toContainText("6,188 – 7,688");
+  await expect(page.locator("aside")).toContainText("990,000 – 1,550,000");
+  await expect(page.locator("aside")).toContainText("6,188 – 9,688");
 });
 
-test("filters narrow the 18 projects, and Industrial shows the Kabbani facades", async ({ page }) => {
+test("projects open on nine picks, expand to 18, and Industrial shows the Kabbani facades", async ({ page }) => {
   await page.goto("/en/projects/");
+  await expect(page.locator("article")).toHaveCount(9);
+  await expect(page.locator("article").first()).toContainText("Built");
+  await expect(page.locator("article", { hasText: "Kabbani" })).toContainText("Proposed design");
+  await page.getByRole("button", { name: "Show all 18 projects" }).click();
+  await expect(page.locator("article").nth(9).locator("a").first()).toBeFocused();
   await expect(page.locator("article")).toHaveCount(18);
   await page.getByRole("button", { name: "Industrial" }).click();
   await expect(page.locator("article")).toHaveCount(1);
@@ -286,6 +291,18 @@ test("the night scene is a still picture for visitors who prefer reduced motion"
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en/");
   await expect(page.locator(".night-car").first()).toHaveCSS("animation-name", "none");
+  await page.locator("#night-scene").scrollIntoViewIfNeeded();
   await expect(page.locator(".night-car").nth(4)).toBeInViewport();
   await expect(page.getByRole("button", { name: "Pause the scene" })).toBeHidden();
+});
+
+test("the Mivida proof opens its project, and the library is reached from the footer only", async ({ page }) => {
+  await page.goto("/en/");
+  await expect(page.locator("main")).not.toContainText("Design Scape Library");
+  await expect(page.locator('footer a[href="/en/library/"]')).toBeVisible();
+  const proof = page.locator("#top").getByRole("link", { name: /280 m².*45 days/ });
+  await expect(proof).toBeInViewport();
+  await proof.click();
+  await expect(page).toHaveURL(/retail-mivida/);
+  await expect(page.getByText("Built", { exact: true })).toBeVisible();
 });

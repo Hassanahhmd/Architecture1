@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { LayoutGrid } from "lucide-react";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
-import { featuredWork, getProject, plainTitle } from "@/features/projects/data";
+import { featuredWork, getProject } from "@/features/projects/data";
 import { cn } from "@/lib/cn";
 import type { Locale } from "@/i18n/routing";
 
@@ -43,7 +43,7 @@ export function FeaturedWork({ locale }: { locale: Locale }) {
                   className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04] motion-reduce:transition-none"
                 />
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night via-night/80 to-transparent px-3 pt-10 pb-3 text-[0.82rem] leading-snug font-medium text-paper md:px-4 md:text-[0.95rem]">
-                  {plainTitle(project.title[locale])}
+                  {project.title[locale]}
                 </span>
               </Link>
             </li>

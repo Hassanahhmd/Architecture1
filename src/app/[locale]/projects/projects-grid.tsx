@@ -4,12 +4,15 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
 import { useTranslations } from "next-intl";
 import {
   categories,
+  highlights,
   projects,
   type ProjectCategory,
 } from "@/features/projects/data";
+import { StatusBadge } from "@/components/projects/status-badge";
 import { cn } from "@/lib/cn";
 import type { Locale } from "@/i18n/routing";
 
@@ -37,8 +40,10 @@ export function ProjectsGrid({
 }) {
   const t = useTranslations();
   const [filter, setFilter] = useState<Filter>(initialFilter);
+  const [showAll, setShowAll] = useState(false);
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const pushed = useRef(false);
+  const grid = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     const sync = () => {
@@ -84,9 +89,9 @@ export function ProjectsGrid({
   const list = useMemo(
     () =>
       filter === "all"
-        ? projects
+        ? showAll ? [...highlights, ...projects.filter((p) => !highlights.includes(p))] : highlights
         : projects.filter((p) => p.category === filter),
-    [filter],
+    [filter, showAll],
   );
 
   const selectFilter = (next: Filter) => {
@@ -123,7 +128,7 @@ export function ProjectsGrid({
           {t("projects.filter_industrial")} — {t("projects.subtitle")}
         </p>
       ) : (
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul ref={grid} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((project, index) => (
             <li key={project.slug}>
               <article className="group overflow-hidden rounded-md border border-hairline bg-paper">
@@ -147,6 +152,7 @@ export function ProjectsGrid({
                     <span className="absolute top-3 start-3 rounded-xs bg-orange px-2 py-1 text-[0.72rem] font-medium text-olive-dark">
                       {t(labels[project.category])}
                     </span>
+                    <StatusBadge status={project.status} className="absolute top-3 end-3" />
                     <span className="absolute bottom-3 end-3 rounded-xs bg-alabaster/90 px-2 py-1 text-[0.72rem] text-ink">
                       {project.gallery.length}
                     </span>
@@ -176,6 +182,21 @@ export function ProjectsGrid({
           ))}
         </ul>
       )}
+      {filter === "all" && !showAll ? (
+        <p className="mt-8 text-center">
+          <button
+            type="button"
+            onClick={() => {
+              // the button goes away, so keyboard focus moves on to the first project it revealed
+              flushSync(() => setShowAll(true));
+              grid.current?.querySelectorAll<HTMLAnchorElement>("article > a")[highlights.length]?.focus();
+            }}
+            className="rounded-sm border border-olive px-5 py-3 text-[0.92rem] font-medium text-olive transition-colors hover:bg-olive hover:text-alabaster"
+          >
+            {t("projects.show_all", { count: projects.length })}
+          </button>
+        </p>
+      ) : null}
       {openSlug && <ProjectModal slug={openSlug} locale={locale} onClose={closeProject} />}
     </>
   );

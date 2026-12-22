@@ -6,6 +6,7 @@ import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { getProject } from "@/features/projects/data";
 import type { Locale } from "@/i18n/routing";
+import { StatusBadge } from "./status-badge";
 import { ProjectGallery } from "./project-gallery";
 
 /** Quick view opened from the projects grid. Loaded on demand, so it adds nothing to the
@@ -30,6 +31,7 @@ export default function ProjectModal({
         <Dialog.Content className="fixed inset-x-3 top-[4vh] bottom-[4vh] z-40 mx-auto flex max-w-4xl flex-col overflow-y-auto rounded-md bg-paper p-5 md:p-7">
           <div className="flex items-start justify-between gap-4">
             <div>
+              <StatusBadge status={project.status} className="mb-2" />
               <Dialog.Title className="text-[1.15rem] font-medium">{project.title[locale]}</Dialog.Title>
               <Dialog.Description className="mt-1 text-[0.85rem] text-ink-soft">
                 {project.client} · {project.tools.join(" · ")}

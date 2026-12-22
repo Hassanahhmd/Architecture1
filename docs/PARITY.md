@@ -14,7 +14,7 @@ This checklist is the acceptance record for the rebuild. Boxes remain unchecked 
 - [ ] Hero CTAs for quiz, projects and WhatsApp.
 - [ ] Stats: 50+ projects, zero violations, four engineers, 6+ compounds.
 - [ ] Home includes short experience, education and contact sections plus image-led cards for Projects, Tour, Lab, Estimator and Reels.
-- [ ] About has all three experience roles, seven skills/tools, three training items, six domains, education and full contact cards.
+- [x] About is a studio page (December 2026): the Mivida case, who supervises, handover checks and contact cards. Experience, skills and training live on hassanlasheen.net.
 
 ## Projects and case studies
 - [x] 18 projects and all five filters: all, architectural, interior, retail and industrial. (e2e: 18 articles, filter round trip)
@@ -71,7 +71,7 @@ This checklist is the acceptance record for the rebuild. Boxes remain unchecked 
 - [x] Tour poster + start gate; bundle served from `public/tour`
 - [ ] Lab: quiz scored and exercised in EN and AR (28 Nov); lighting, materials and panorama drag were found static or broken on 28 Nov and repaired, re-exercised in both locales. Earlier "[x]" here was not backed by an exercised control.
 - [x] Estimator with tested default 3,310,000 / 20,688, WhatsApp CTA, print
-- [x] About: experience, skills, training, domains, education, contact
+- [x] About: Mivida case, supervision, handover checks, contact
 - [ ] Scroll reveal and page transitions (Phase 4)
 - [x] Axe sweep: e2e runs axe on 11 routes in EN and AR, no serious issues (28 Nov)
 - [ ] Lighthouse CI wiring (needs workflow scope, not granted)

@@ -1,13 +1,17 @@
 // Generated from the original site data (assets/projects-data.json in Architecture1).
-// Do not hand-edit shapes: PARITY.md requires all 16 projects and their galleries.
+// Do not drop projects or galleries: docs/PARITY.md requires them. Titles and `status` match hassanlasheen.net.
 
 export type ProjectCategory = "architectural" | "interior" | "retail" | "industrial";
+
+/** built: executed on site. proposed: a design that was not executed by us. design_supervision: design plus site supervision. */
+export type ProjectStatus = "built" | "proposed" | "design_supervision";
 
 export type Localized = { ar: string; en: string };
 
 export type Project = {
   slug: string;
   category: ProjectCategory;
+  status: ProjectStatus;
   title: Localized;
   description: Localized;
   client: string;
@@ -20,9 +24,10 @@ export const projects: Project[] = [
   {
     "slug": "retail-mivida",
     "category": "retail",
+    "status": "built",
     "title": {
-      "ar": "R.E.T.A.I.L — متجر تجاري، ميفيدا",
-      "en": "R.E.T.A.I.L — Retail Store, Mivida"
+      "ar": "متجر تجاري، ميفيدا",
+      "en": "Retail Store, Mivida"
     },
     "description": {
       "ar": "تصميم ومتابعة تنفيذ فرع علامة إيطالية في ميفيدا على الهيكل: تقسيم الفراغ، أقواس داخلية وتجليدات خشب وحجر بروح فينتاج، جدارية مطبوعة خلف منطقة الجلوس، وتنسيق كامل للكهرباء والتكييف والصرف مع الورش لحد التسليم.",
@@ -49,9 +54,10 @@ export const projects: Project[] = [
   {
     "slug": "kabbani-facades",
     "category": "industrial",
+    "status": "proposed",
     "title": {
-      "ar": "K.A.B.B.A.N.I — واجهات مصنع قباني للأثاث، السادس من أكتوبر",
-      "en": "K.A.B.B.A.N.I — Kabbani Furniture Factory Facades, 6th of October"
+      "ar": "واجهات مصنع قباني للأثاث، السادس من أكتوبر",
+      "en": "Kabbani Furniture Factory Facades, 6th of October"
     },
     "description": {
       "ar": "تصميم وإظهار واجهات مصنع قباني للأثاث في السادس من أكتوبر: إطارات بتجليد حجري دافئ حوالين واجهات زجاجية بارتفاع المبنى تكشف المعارض من الشارع، مداخل بارزة متكررة، وإضاءة ليلية تبرز الأعمدة والاسم، مع ممشى أمامي وسور زجاجي وزراعة.",
@@ -74,12 +80,13 @@ export const projects: Project[] = [
   {
     "slug": "store",
     "category": "retail",
+    "status": "proposed",
     "title": {
-      "ar": "S.T.O.R.E — متجر مجوهرات وألماس فاخر",
-      "en": "S.T.O.R.E — Luxury Jewelry & Diamond Showroom"
+      "ar": "متجر مجوهرات وألماس فاخر",
+      "en": "Luxury Jewelry & Diamond Showroom"
     },
     "description": {
-      "ar": "تصميم وتنفيذ متجر مجوهرات وألماس راقي بواجهات عرض زجاجية مضيئة، كاونترات رخامية فاخرة وتجاليد خشبية دافئة مع إضاءة سبوت متخصصة CRI 95+ لإبراز بريق الذهب والأحجار الكريمة.",
+      "ar": "تصميم متجر مجوهرات وألماس راقي بواجهات عرض زجاجية مضيئة، كاونترات رخامية فاخرة وتجاليد خشبية دافئة مع إضاءة سبوت متخصصة CRI 95+ لإبراز بريق الذهب والأحجار الكريمة.",
       "en": "High-end luxury jewelry & diamond showroom featuring bespoke illuminated display vitrines, bookmatched marble consultation counters, and calibrated CRI 95+ accent lighting."
     },
     "client": "Luxury Jewelry Brand",
@@ -103,9 +110,10 @@ export const projects: Project[] = [
   {
     "slug": "facade",
     "category": "architectural",
+    "status": "proposed",
     "title": {
-      "ar": "F.A.C.A.D.E. — واجهة عمارة سكنية نيوكلاسيك ملكي",
-      "en": "F.A.C.A.D.E. — Royal Neoclassical Residential Building"
+      "ar": "واجهة عمارة سكنية نيوكلاسيك ملكي",
+      "en": "Royal Neoclassical Residential Building"
     },
     "description": {
       "ar": "تصميم معماري لواجهة مبنى سكني فاخر من 6 طوابق بالطراز النيوكلاسيكي الملكي، يتضمن مصعداً بانورامياً زجاجياً مدمجاً، شرفات بأعمدة كلاسيكية وتيجان مذهبة، وتكسيات حجرية متينة.",
@@ -131,9 +139,10 @@ export const projects: Project[] = [
   {
     "slug": "dressing",
     "category": "interior",
+    "status": "proposed",
     "title": {
-      "ar": "D.R.E.S.S.I.N.G — غرفة ملابس ودريسنج روم ماستر",
-      "en": "D.R.E.S.S.I.N.G — Luxury Walk-in Dressing Suite"
+      "ar": "غرفة ملابس ودريسنج روم ماستر",
+      "en": "Luxury Walk-in Dressing Suite"
     },
     "description": {
       "ar": "تصميم دريسنج روم مفتوح بتوزيع هندسي مدروس، خزائن بيضاء كلاسيكية بإضاءات LED خطية مدمجة، ركن تسريحة بمرآة مضيئة متموجة، ومنطقة جلوس استرخاء مخملية.",
@@ -157,9 +166,10 @@ export const projects: Project[] = [
   {
     "slug": "master-bedroom-proposal",
     "category": "interior",
+    "status": "proposed",
     "title": {
-      "ar": "Master-bedroom design proposal. — جناح النوم الرئيسي الفاخر",
-      "en": "Master-bedroom design proposal. — Luxury Master Suite"
+      "ar": "جناح النوم الرئيسي الفاخر",
+      "en": "Luxury Master Suite"
     },
     "description": {
       "ar": "جناح نوم رئيسي يجمع بين الفخامة والسكينة، جدار خلفي من الرخام الأبيض متصل العروق مع إضاءات دافئة مخفية، ثريا زجاجية كريستالية، وكراسي مخملية زمردية.",
@@ -182,9 +192,10 @@ export const projects: Project[] = [
   {
     "slug": "double-height-reception",
     "category": "interior",
+    "status": "proposed",
     "title": {
-      "ar": "DOUBLE HIGHT RECEPTION — ريسيبشن مزدوج الارتفاع فخم",
-      "en": "DOUBLE HIGHT RECEPTION — Palatial Double-Height Space"
+      "ar": "ريسبشن مزدوج الارتفاع",
+      "en": "Double-Height Reception"
     },
     "description": {
       "ar": "تصميم داخلي فخم بارتفاع مزدوج لفيلا سكنية، تكسيات رخامية متصلة وثريات معمارية عملاقة مع توزيع إضاءة مدروس لإبراز فخامة الفراغ.",
@@ -207,9 +218,10 @@ export const projects: Project[] = [
   {
     "slug": "luxe-villa",
     "category": "architectural",
+    "status": "design_supervision",
     "title": {
-      "ar": "L.U.X.E.  V.I.L.L.A. — فيلا لوكس ولاندسكيب متكامل",
-      "en": "L.U.X.E.  V.I.L.L.A. — Exterior Architecture & Landscape"
+      "ar": "فيلا لوكس ولاندسكيب متكامل",
+      "en": "Exterior Architecture & Landscape"
     },
     "description": {
       "ar": "دراسة كتل معمارية ودمج المساحات الخضراء والمسابح مع الكتل السكنية لتحقيق أقصى درجات الخصوصية والجمال الهندسي.",
@@ -239,9 +251,10 @@ export const projects: Project[] = [
   {
     "slug": "villa-entrance",
     "category": "architectural",
+    "status": "design_supervision",
     "title": {
-      "ar": "V.I.L.L.A.  E.N.T.R.A.N.C.E. — مدخل فيلا ملكي معاصر",
-      "en": "V.I.L.L.A.  E.N.T.R.A.N.C.E. — Grand Architectural Foyer Entrance"
+      "ar": "مدخل فيلا ملكي معاصر",
+      "en": "Contemporary Villa Entrance"
     },
     "description": {
       "ar": "تصميم مدخل رئيسي لفيلا خاصة بكتل معمارية متدرجة، مسارات مائية وإضاءات أرضية مخفية توجه حركة الزوار نحو الباب الرئيسي.",
@@ -263,9 +276,10 @@ export const projects: Project[] = [
   {
     "slug": "boss-desk",
     "category": "retail",
+    "status": "design_supervision",
     "title": {
-      "ar": "B.O.S.S.  D.E.S.K. — مكتب إداري وتنفيذي راقي",
-      "en": "B.O.S.S.  D.E.S.K. — Executive Corporate Suite"
+      "ar": "مكتب إداري تنفيذي",
+      "en": "Executive Office Suite"
     },
     "description": {
       "ar": "بيئة عمل تنفيذية راقية بتكسيات خشبية داكنة وجلسة اجتماعات مدمجة تعكس هوية الشركة وقوتها الإدارية.",
@@ -289,9 +303,10 @@ export const projects: Project[] = [
   {
     "slug": "modern-kitchen-360",
     "category": "interior",
+    "status": "design_supervision",
     "title": {
-      "ar": "Modern Kitchen 360. — مطبخ مودرن بانورامي تفاعلي",
-      "en": "Modern Kitchen 360. — Panoramic Kitchen & Island"
+      "ar": "مطبخ مودرن بجزيرة رخام",
+      "en": "Modern Kitchen with Marble Island"
     },
     "description": {
       "ar": "استغلال هندسي دقيق للمساحات، جزيرة مطبخ رخامية مدمجة مع أحدث أنظمة التخزين والإضاءة الذكية والتهوية المخفية.",
@@ -311,9 +326,10 @@ export const projects: Project[] = [
   {
     "slug": "roof-design",
     "category": "architectural",
+    "status": "built",
     "title": {
-      "ar": "ROOF DESIGN — تصميم روف وتراس خارجي",
-      "en": "ROOF DESIGN — Rooftop Terrace & Outdoor Living"
+      "ar": "تصميم روف وتراس خارجي",
+      "en": "Rooftop Terrace & Outdoor Living"
     },
     "description": {
       "ar": "تنسيق موقع خارجي وبرجولات خشبية ومناطق شواء مع مراعاة العزل المائي والحراري للأسطح وتصريف مياه الأمطار.",
@@ -337,9 +353,10 @@ export const projects: Project[] = [
   {
     "slug": "majles",
     "category": "interior",
+    "status": "proposed",
     "title": {
-      "ar": "M.A.J.L.E.S — مجلس ضيوف فاخر معاصر",
-      "en": "M.A.J.L.E.S — Contemporary Luxury Majles"
+      "ar": "مجلس ضيوف فاخر معاصر",
+      "en": "Contemporary Luxury Majles"
     },
     "description": {
       "ar": "تصميم مجلس عربي بطابع مودرن راقي يجمع بين الأصالة وفخامة الخامات والخطوط المعمارية الهادئة مع لمسات ذهبية أنيقة.",
@@ -362,12 +379,13 @@ export const projects: Project[] = [
   {
     "slug": "neoclassical-apartment",
     "category": "interior",
+    "status": "built",
     "title": {
-      "ar": "Neoclassical Apartment. — شقة نيوكلاسيك هايد بارك ماونتن فيو",
-      "en": "Neoclassical Apartment. — Turnkey Handover Mountain View"
+      "ar": "شقة نيوكلاسيك، ماونتن فيو هايد بارك",
+      "en": "Neoclassical Apartment, Mountain View Hyde Park"
     },
     "description": {
-      "ar": "تشطيب كامل من الطوب الأحمر وحتى المفتاح، إشراف موقعي دقيق وتنسيق كافة البنود المعمارية والكهربائية بصفر مخالفات.",
+      "ar": "تشطيب كامل من الطوب الأحمر وحتى المفتاح، إشراف موقعي دقيق وتنسيق كافة البنود المعمارية والكهربائية.",
       "en": "Turnkey fit-out from bare shell to final handover with on-site engineering supervision and refined neoclassical detailing."
     },
     "client": "Mountain View (Hyde Park)",
@@ -385,9 +403,10 @@ export const projects: Project[] = [
   {
     "slug": "panoramic-bedroom",
     "category": "interior",
+    "status": "design_supervision",
     "title": {
-      "ar": "Panoramic guest's bedroom design. — غرفة نوم ضيوف بانورامية",
-      "en": "Panoramic guest's bedroom design. — Panoramic Master Bedroom"
+      "ar": "غرفة نوم ضيوف بانورامية",
+      "en": "Panoramic Guest Bedroom"
     },
     "description": {
       "ar": "إطلالة بانورامية كاملة مع دراسة وافية للإضاءة الطبيعية والستائر الكهربائية وتوزيع الأثاث بما يحقق أقصى راحة للضيوف.",
@@ -407,9 +426,10 @@ export const projects: Project[] = [
   {
     "slug": "reception-american",
     "category": "interior",
+    "status": "design_supervision",
     "title": {
-      "ar": "Reception with American kitchen. — ريسبشن مع مطبخ أمريكي",
-      "en": "Reception with American kitchen. — Open Concept Living"
+      "ar": "ريسبشن مع مطبخ أمريكي",
+      "en": "Open Concept Living"
     },
     "description": {
       "ar": "مفهوم المساحات المفتوحة (Open Concept) يدمج منطقة الاستقبال مع مطبخ أمريكي عصري بركن إفطار رخامي متناسق.",
@@ -432,9 +452,10 @@ export const projects: Project[] = [
   {
     "slug": "bathroom",
     "category": "interior",
+    "status": "design_supervision",
     "title": {
-      "ar": "B.A.T.H.R.O.O.M — حمام ماستر فاخر",
-      "en": "B.A.T.H.R.O.O.M — Luxury Master Bathroom"
+      "ar": "حمام ماستر فاخر",
+      "en": "Luxury Master Bathroom"
     },
     "description": {
       "ar": "حمام ماستر بتكسيات رخامية متصلة، كابينة شاور زجاج سيكوريت مع أطقم وخلاطات دفن جروهي الألمانية وحوض رخامي معلق.",
@@ -455,9 +476,10 @@ export const projects: Project[] = [
   {
     "slug": "kitchen-design",
     "category": "interior",
+    "status": "design_supervision",
     "title": {
-      "ar": "KITCHEN DESIGN — مطبخ عصري مدمج",
-      "en": "KITCHEN DESIGN — Contemporary Fitted Kitchen"
+      "ar": "مطبخ عصري مدمج",
+      "en": "Contemporary Fitted Kitchen"
     },
     "description": {
       "ar": "مطبخ مودرن مدمج بتشطيبات مات وأجهزة بيلت-إن وتوزيع ميكانيكي وكهربائي دقيق لتسهيل الحركة والعمل.",
@@ -500,5 +522,16 @@ export const featuredWork: { slug: string; image: string }[] = [
   { slug: "dressing", image: "/images/projects/master-suite-dressing.webp" },
 ];
 
-/** Titles read "C.O.D.E — name"; tiles show only the name. */
-export function plainTitle(title: string) { return title.split(" — ").slice(1).join(" — ") || title; }
+/** The nine projects /projects opens with; the rest are one click away. */
+const highlightSlugs = [
+  "retail-mivida",
+  "kabbani-facades",
+  "facade",
+  "store",
+  "double-height-reception",
+  "master-bedroom-proposal",
+  "neoclassical-apartment",
+  "majles",
+  "roof-design",
+];
+export const highlights = highlightSlugs.flatMap((slug) => getProject(slug) ?? []);
