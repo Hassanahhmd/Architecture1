@@ -34,3 +34,11 @@ Checked against tag `original-site-2026-11-28` (`script.js`, `index.html`). Carr
 ## Header navigation (28 Nov)
 
 Header links used `prefetch`. On the static export that made some clicks (for example /en/about to /en/estimator) request an HTML page as a data payload and stall with no navigation. Removing `prefetch` fixed it in all tested paths, with no visual change. Covered by an e2e test.
+
+## Offer and claims (22 Dec 2026, owner-approved)
+
+- **Name:** Hassan Lasheen on both sites. "Hassan Ahmed" stays only as `alternateName` in structured data.
+- **Packages:** seven packages became three ranges built from the old rates (Essential 5,500–7,000, Signature 9,300–13,000, Bespoke 20,000–24,000 EGP/m²). No gifts; kitchens, dressing rooms, furniture and appliances are separate line items. This replaces item 7.
+- **Warranty:** the 10-year structural claim is gone; the site says the period and terms are in the contract.
+- **Track record:** "zero code violations" is gone, and "50+" now describes design and 3D projects, not delivered builds. This closes item 4.
+- **Audience:** residential and commercial clients both stay, in Cairo and Riyadh.

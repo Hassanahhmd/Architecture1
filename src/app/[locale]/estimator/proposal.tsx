@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { site } from "@/config/site";
-import { formatEGP, type Estimate, type Selection } from "@/features/estimator/logic";
-import { tiers } from "@/features/estimator/pricing";
+import { formatRange, type Estimate, type Range, type Selection } from "@/features/estimator/logic";
+import { breakdown, milestones, tiers } from "@/features/estimator/pricing";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -25,11 +25,11 @@ export function Proposal({
   addons: string;
 }) {
   const t = useTranslations();
-  const money = (value: number) => `${formatEGP(value, locale)} ${t("est.currency")}`;
+  const money = (range: Range) => `${formatRange(range, locale)} ${t("est.currency")}`;
   // Only stamped once printing starts (estimator.tsx), so the server HTML never carries a date.
   const pad = (value: number) => String(value).padStart(2, "0");
   const number = issuedAt
-    ? `HA-${issuedAt.getFullYear()}${pad(issuedAt.getMonth() + 1)}${pad(issuedAt.getDate())}-${pad(issuedAt.getHours())}${pad(issuedAt.getMinutes())}`
+    ? `HL-${issuedAt.getFullYear()}${pad(issuedAt.getMonth() + 1)}${pad(issuedAt.getDate())}-${pad(issuedAt.getHours())}${pad(issuedAt.getMinutes())}`
     : "";
   const dateText = issuedAt
     ? new Intl.DateTimeFormat(locale === "ar" ? "ar-EG-u-nu-latn" : "en-GB", { dateStyle: "long" }).format(issuedAt)
@@ -39,7 +39,7 @@ export function Proposal({
   const rows: [string, string][] = [
     [t("est.p_property"), unitName],
     [t("est.p_area"), `${selection.area} ${t("est.m2")}`],
-    [t("est.p_package"), `${t(`tier.${selection.tier}_name`)} (${money(tiers[selection.tier].rate)} / ${t("est.m2")})`],
+    [t("est.p_package"), `${t(`tier.${selection.tier}_name`)} (${money(tiers[selection.tier])} / ${t("est.m2")})`],
     [t("est.p_addons"), addons],
     [t("est.timeline_lbl"), `${estimate.timeline.min}–${estimate.timeline.max} ${t("est.weeks")}`],
     [t("est.warranty_lbl"), t("est.warranty_val")],
@@ -49,7 +49,7 @@ export function Proposal({
     <section aria-hidden className="proposal hidden text-[10.5pt] text-ink print:block">
       <div className="flex items-start justify-between border-b-2 border-olive pb-4">
         <div className="flex items-center gap-3">
-          <span className="grid size-14 place-items-center rounded-sm bg-olive font-display text-[20pt] text-alabaster">HA</span>
+          <span className="grid size-14 place-items-center rounded-sm bg-olive font-display text-[20pt] text-alabaster">HL</span>
           <div>
             <p className="font-display text-[15pt] font-semibold">{site.name[locale]}</p>
             <p className="text-[9pt] text-ink-soft">{site.role[locale]}</p>
@@ -94,13 +94,13 @@ export function Proposal({
           <table className="mt-2 w-full border-collapse">
             <tbody>
               {([
-                [t("est.b_materials"), estimate.breakdown.materials],
-                [t("est.b_labor"), estimate.breakdown.labor],
-                [t("est.b_supervision"), estimate.breakdown.supervision],
+                [t("est.b_materials"), breakdown.materials],
+                [t("est.b_labor"), breakdown.labor],
+                [t("est.b_supervision"), breakdown.supervision],
               ] as const).map(([label, value]) => (
                 <tr key={label} className="border-b border-hairline">
                   <th scope="row" className="py-1.5 text-start font-normal">{label}</th>
-                  <td className="py-1.5 text-end" dir="ltr">{money(value)}</td>
+                  <td className="py-1.5 text-end" dir="ltr">~{value * 100}%</td>
                 </tr>
               ))}
             </tbody>
@@ -110,13 +110,12 @@ export function Proposal({
           <h2 className="font-display text-[12pt] font-semibold text-olive">{t("est.milestones_title")}</h2>
           <table className="mt-2 w-full border-collapse">
             <tbody>
-              {estimate.milestones.map((m, i) => (
+              {milestones.map((percent, i) => (
                 <tr key={i} className="border-b border-hairline">
                   <th scope="row" className="py-1.5 text-start font-normal">
-                    <span dir="ltr" className="me-2 text-ink-soft">{m.percent}%</span>
                     {t(i === 1 ? "est.m2_label" : `est.m${i + 1}`)}
                   </th>
-                  <td className="py-1.5 text-end" dir="ltr">{money(m.amount)}</td>
+                  <td className="py-1.5 text-end" dir="ltr">{percent}%</td>
                 </tr>
               ))}
             </tbody>
@@ -124,7 +123,7 @@ export function Proposal({
         </div>
       </div>
 
-      <p className="mt-4"><span className="text-ink-soft">{t("est.gift_box_title")} </span>{t(`tier.${selection.tier}_gift`)}</p>
+      <p className="mt-4 text-[9pt] text-ink-soft">{t("est.excludes_note")}</p>
 
       <div className="mt-6 flex items-center gap-5 border-t-2 border-olive pt-4">
         {/* eslint-disable-next-line @next/next/no-img-element -- print-only static SVG, next/image adds nothing here */}

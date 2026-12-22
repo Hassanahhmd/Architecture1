@@ -1,36 +1,44 @@
 import { describe, expect, it } from "vitest";
-import { computeEstimate, computeTimeline, clampArea } from "./logic";
-import { defaultSelection } from "./pricing";
+import { computeEstimate, computeTimeline, clampArea, formatRange } from "./logic";
+import { breakdown, defaultSelection, milestones, tiers } from "./pricing";
 
 describe("estimator", () => {
-  it("reproduces the original elite estimate exactly", () => {
-    const estimate = computeEstimate({ ...defaultSelection, tier: "elite" });
-    expect(estimate.total).toBe(3_310_000);
-    expect(estimate.ratePerM2).toBe(20_688);
+  it("returns the low and high ends of the package range", () => {
+    const { total, ratePerM2 } = computeEstimate({ ...defaultSelection, tier: "bespoke" });
+    expect(total).toEqual({ min: 3_310_000, max: 3_950_000 });
+    expect(ratePerM2).toEqual({ min: 20_688, max: 24_688 });
   });
 
-  it("opens on the mid-range package so the first total is not the top of the range", () => {
-    expect(defaultSelection.tier).toBe("med");
-    expect(computeEstimate(defaultSelection).total).toBe((7_000 + 550) * 160 + 22_000);
+  it("opens on the Essential package so the first total is not the top of the range", () => {
+    expect(defaultSelection.tier).toBe("essential");
+    expect(computeEstimate(defaultSelection).total).toEqual({ min: 990_000, max: 1_230_000 });
+  });
+
+  it("keeps package ranges in order and without overlap", () => {
+    const { essential, signature, bespoke } = tiers;
+    const bounds = [essential.min, essential.max, signature.min, signature.max, bespoke.min, bespoke.max];
+    expect(bounds).toEqual([...bounds].sort((a, b) => a - b));
   });
 
   it("applies the unit multiplier before per-m2 add-ons", () => {
-    const estimate = computeEstimate({ ...defaultSelection, tier: "elite", unit: "villa", gypsum: false, door: false });
-    expect(estimate.effectiveRate).toBe(23_000);
-    expect(estimate.total).toBe(23_000 * 160);
+    const { total } = computeEstimate({ ...defaultSelection, tier: "bespoke", unit: "villa", gypsum: true, door: false });
+    expect(total.min).toBe((23_000 + 550) * 160);
   });
 
   it("adds flat add-ons after the variable part", () => {
     const withDoor = computeEstimate({ ...defaultSelection, door: true });
     const withoutDoor = computeEstimate({ ...defaultSelection, door: false });
-    expect(withDoor.total - withoutDoor.total).toBe(22_000);
+    expect(withDoor.total.min - withoutDoor.total.min).toBe(22_000);
+    expect(withDoor.total.max - withoutDoor.total.max).toBe(22_000);
   });
 
-  it("splits the breakdown 60/25/15", () => {
-    const { breakdown, total } = computeEstimate(defaultSelection);
-    expect(breakdown.materials).toBe(Math.round(total * 0.6));
-    expect(breakdown.labor).toBe(Math.round(total * 0.25));
-    expect(breakdown.supervision).toBe(Math.round(total * 0.15));
+  it("spans the timeline from the low end to the high end of the package", () => {
+    expect(computeEstimate({ ...defaultSelection, tier: "signature" }).timeline).toEqual({ min: 9, max: 15 });
+  });
+
+  it("splits the budget and the payments into 100%", () => {
+    expect(breakdown.materials + breakdown.labor + breakdown.supervision).toBeCloseTo(1);
+    expect(milestones.reduce<number>((sum, percent) => sum + percent, 0)).toBe(100);
   });
 
   it("computes the timeline from area and tier", () => {
@@ -42,5 +50,10 @@ describe("estimator", () => {
     expect(clampArea(10)).toBe(50);
     expect(clampArea(1000)).toBe(600);
     expect(clampArea(163)).toBe(165);
+  });
+
+  it("keeps the low end first in Arabic text", () => {
+    expect(formatRange({ min: 5500, max: 7000 }, "en")).toBe("5,500 – 7,000");
+    expect(formatRange({ min: 5500, max: 7000 }, "ar")).toBe("\u20665,500 – 7,000\u2069");
   });
 });

@@ -1,21 +1,20 @@
 {
   "portrait_role": "Architecture Engineer & 3D Visualization Specialist",
   "badge": "Available for Architecture & Interior Projects",
-  "name": "Hassan Ahmed",
+  "name": "Hassan Lasheen",
   "portfolio": "Portfolio",
-  "subtitle": "Architecture Engineer & 3D Visualization Specialist",
-  "desc": "End-to-end architecture and interior design, from concept and documentation through site coordination and handover. 50+ residential, commercial, and industrial projects delivered across Egypt.",
+  "subtitle": "Architect & interior designer",
+  "desc": "Design and finishing for apartments, villas and shops in Cairo and Riyadh, from the first drawing to handover. 50+ design and 3D visualization projects: residential, commercial and industrial.",
   "specialty": {
     "architecture": "Architecture",
     "interiors": "Interiors",
     "visualization": "3D visualization"
   },
-  "zero_violations": "Zero Code Violations across 30+ projects",
   "view_work": "Explore Projects",
   "whatsapp": "WhatsApp Chat",
   "estimator": "Cost Estimator",
-  "avatar_label": "HASSAN AHMED ARCHITECTURE",
-  "floating_projects": "Delivered Projects",
+  "avatar_label": "HASSAN LASHEEN ARCHITECTURE",
+  "floating_projects": "Design & 3D projects",
   "floating_satisfaction": "Turnkey Quality",
   "paths": {
     "tag": "Where to start",
@@ -25,11 +24,12 @@
       "body": "From concept to handover. Get an instant budget estimate, then talk to Eng. Hassan on WhatsApp.",
       "cta": "Estimate my cost"
     },
-    "designer": {
-      "eyebrow": "For designers",
-      "title": "Looking for ready 3D assets?",
-      "body": "Design Scape Library: SketchUp and 3ds Max kitchen components that save hours of modelling.",
-      "cta": "Explore the library"
+    "commercial": {
+      "eyebrow": "For shops and offices",
+      "title": "Opening a shop or an office?",
+      "body": "Layout, interior design, working drawings and fit-out. Start with the Mivida retail store.",
+      "cta": "See the Mivida store"
     }
-  }
+  },
+  "written_quote": "Written quotation after a site visit"
 }

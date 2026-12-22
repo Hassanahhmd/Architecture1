@@ -52,6 +52,6 @@ export const quizLabels = {
 
 export function quizMessage(locale: "ar" | "en", title: string, mats: string) {
   return locale === "ar"
-    ? `مرحباً م. حسن أحمد،\nقمت للتو بإجراء كويز الطراز المعماري على موقعك وكانت نتيجتي:\n\n• الطراز المقترح: ${title}\n• الخامات المفضلة: ${mats}\n\nأرغب في استشارة معمارية لتطبيق هذا الطراز في شقتي / فيلتي. شكراً جزيلاً!`
-    : `Hello Eng. Hassan Ahmed,\nI just completed your architectural style quiz and my result was:\n\n• Recommended Style: ${title}\n• Preferred Materials: ${mats}\n\nI would love to consult with you about designing my apartment / villa in this aesthetic. Thank you!`;
+    ? `مرحباً م. حسن لاشين،\nقمت للتو بإجراء كويز الطراز المعماري على موقعك وكانت نتيجتي:\n\n• الطراز المقترح: ${title}\n• الخامات المفضلة: ${mats}\n\nأرغب في استشارة معمارية لتطبيق هذا الطراز في شقتي / فيلتي. شكراً جزيلاً!`
+    : `Hello Eng. Hassan Lasheen,\nI just completed your architectural style quiz and my result was:\n\n• Recommended Style: ${title}\n• Preferred Materials: ${mats}\n\nI would love to consult with you about designing my apartment / villa in this aesthetic. Thank you!`;
 }

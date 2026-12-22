@@ -1,9 +1,7 @@
 import {
   addOnsPerM2,
   areaRange,
-  breakdown,
   flatAddOns,
-  milestones,
   tiers,
   units,
   type AddOnKey,
@@ -21,43 +19,31 @@ export type Selection = {
   hvac: boolean;
 };
 
+export type Range = { min: number; max: number };
+
 export type Estimate = {
-  effectiveRate: number;
-  variable: number;
-  total: number;
-  ratePerM2: number;
-  breakdown: { materials: number; labor: number; supervision: number };
-  timeline: { min: number; max: number };
-  milestones: { percent: number; amount: number }[];
+  total: Range;
+  ratePerM2: Range;
+  timeline: Range;
 };
+
+/** Prices the selection at one end of its package range. */
+function totalAtRate(selection: Selection, area: number, tierRate: number) {
+  const perM2 = (["gypsum", "smart", "hvac"] as const satisfies readonly AddOnKey[]).filter((key) => selection[key]);
+  const addOnRate = perM2.reduce((sum, key) => sum + addOnsPerM2[key], 0);
+  const flat = selection.door ? flatAddOns.door : 0;
+  return Math.round((tierRate * units[selection.unit] + addOnRate) * area + flat);
+}
 
 export function computeEstimate(selection: Selection): Estimate {
   const area = clampArea(selection.area);
-  const tierRate = tiers[selection.tier].rate;
-  const effectiveRate = tierRate * units[selection.unit];
-
-  const perM2: AddOnKey[] = [];
-  if (selection.gypsum) perM2.push("gypsum");
-  if (selection.smart) perM2.push("smart");
-  if (selection.hvac) perM2.push("hvac");
-  const addOnRate = perM2.reduce((sum, key) => sum + addOnsPerM2[key], 0);
-
-  const variable = (effectiveRate + addOnRate) * area;
-  const flat = selection.door ? flatAddOns.door : 0;
-  const total = variable + flat;
+  const { min, max } = tiers[selection.tier];
+  const total = { min: totalAtRate(selection, area, min), max: totalAtRate(selection, area, max) };
 
   return {
-    effectiveRate,
-    variable,
     total,
-    ratePerM2: Math.round(total / area),
-    breakdown: {
-      materials: Math.round(total * breakdown.materials),
-      labor: Math.round(total * breakdown.labor),
-      supervision: Math.round(total * breakdown.supervision),
-    },
-    timeline: computeTimeline(area, tierRate),
-    milestones: milestones.map((percent) => ({ percent, amount: Math.round((total * percent) / 100) })),
+    ratePerM2: { min: Math.round(total.min / area), max: Math.round(total.max / area) },
+    timeline: { min: computeTimeline(area, min).min, max: computeTimeline(area, max).max },
   };
 }
 
@@ -78,4 +64,10 @@ export function formatEGP(value: number, locale: "ar" | "en") {
   return new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-latn" : "en-EG", {
     maximumFractionDigits: 0,
   }).format(value);
+}
+
+/** "990,000 – 1,230,000". Arabic wraps it in a left-to-right isolate so the low end stays first in any text. */
+export function formatRange(range: Range, locale: "ar" | "en") {
+  const text = `${formatEGP(range.min, locale)} – ${formatEGP(range.max, locale)}`;
+  return locale === "ar" ? `\u2066${text}\u2069` : text;
 }

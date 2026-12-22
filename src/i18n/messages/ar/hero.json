@@ -1,21 +1,20 @@
 {
   "portrait_role": "Architecture Engineer & 3D Visualization Specialist",
   "badge": "متاح للمشاريع والاستشارات المعمارية",
-  "name": "حسن أحمد",
+  "name": "حسن لاشين",
   "portfolio": "البورتفوليو",
-  "subtitle": "Architecture Engineer & 3D Visualization Specialist",
-  "desc": "أقود التصميم المعماري والداخلي من الفكرة إلى التسليم، مع تنسيق الموقع وإدارة التفاصيل. أكثر من 50 مشروعاً سكنياً وتجارياً وصناعياً في مصر.",
+  "subtitle": "مهندس معماري ومصمم داخلي",
+  "desc": "تصميم وتشطيب شقق وفلل ومحلات في القاهرة والرياض، من أول رسمة لحد التسليم. أكثر من 50 مشروع تصميم وإظهار 3D: سكني وتجاري وصناعي.",
   "specialty": {
     "architecture": "التصميم المعماري",
     "interiors": "التصميم الداخلي",
     "visualization": "التصور ثلاثي الأبعاد"
   },
-  "zero_violations": "صفر مخالفات هندسية عبر 30+ مشروع",
   "view_work": "تصفح المشاريع",
   "whatsapp": "محادثة واتساب",
   "estimator": "احسب التكلفة",
-  "avatar_label": "HASSAN AHMED ARCHITECTURE",
-  "floating_projects": "مشروع منفذ",
+  "avatar_label": "HASSAN LASHEEN ARCHITECTURE",
+  "floating_projects": "مشروع تصميم و3D",
   "floating_satisfaction": "جودة وتسليم للمفتاح",
   "paths": {
     "tag": "ابدأ من هنا",
@@ -25,11 +24,12 @@
       "body": "من الفكرة لحد التسليم. اعرف ميزانيتك التقديرية فوراً، وكلم م. حسن على واتساب.",
       "cta": "احسب التكلفة"
     },
-    "designer": {
-      "eyebrow": "للمصممين",
-      "title": "محتاج عناصر 3D جاهزة؟",
-      "body": "مكتبة Design Scape: عناصر مطابخ لسكتش أب و3ds Max توفر عليك ساعات من الرسم.",
-      "cta": "تصفح المكتبة"
+    "commercial": {
+      "eyebrow": "للمحلات والمكاتب",
+      "title": "بتفتح محل أو مكتب؟",
+      "body": "توزيع المساحة، التصميم الداخلي، الرسومات التنفيذية والتشطيب. ابدأ بمتجر ميفيدا.",
+      "cta": "شوف متجر ميفيدا"
     }
-  }
+  },
+  "written_quote": "عرض سعر مكتوب بعد المعاينة"
 }

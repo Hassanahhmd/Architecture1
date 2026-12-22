@@ -5,15 +5,15 @@ import { PageHero } from "@/components/ui/page-hero";
 import { Section } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
 import { addOnsPerM2, defaultSelection, flatAddOns, milestones, tiers, units, type TierKey, type UnitKey } from "@/features/estimator/pricing";
-import { computeEstimate, formatEGP } from "@/features/estimator/logic";
-import { finishingCostGuide, guidePublished, guideSlug, type GuideSection } from "@/features/guides/finishing-cost";
+import { computeEstimate, formatEGP, formatRange } from "@/features/estimator/logic";
+import { finishingCostGuide, guidePublished, guideSlug, guideUpdated, type GuideSection } from "@/features/guides/finishing-cost";
 import type { Locale } from "@/i18n/routing";
 import { ogImage } from "@/config/site";
 
 const base = "https://hassanahhmd.github.io/Architecture1";
 
-/** The guide's worked example: 160 m² apartment, Medium package, gypsum ceilings and the armoured door. */
-const example = computeEstimate({ ...defaultSelection, unit: "apartment", tier: "med", area: 160, gypsum: true, door: true, smart: false, hvac: false });
+/** The guide's worked example: 160 m² apartment, Essential package, gypsum ceilings and the armoured door. */
+const example = computeEstimate({ ...defaultSelection, unit: "apartment", tier: "essential", area: 160, gypsum: true, door: true, smart: false, hvac: false });
 
 function asLocale(value: string): Locale {
   return value === "ar" ? "ar" : "en";
@@ -21,7 +21,7 @@ function asLocale(value: string): Locale {
 
 function fill(text: string, locale: Locale) {
   return text
-    .replace("{total}", formatEGP(example.total, locale))
+    .replace("{total}", formatRange(example.total, locale))
     .replace("{min}", String(example.timeline.min))
     .replace("{max}", String(example.timeline.max));
 }
@@ -55,7 +55,7 @@ export default async function FinishingCostGuidePage({ params }: { params: Promi
   const money = (value: number) => `${formatEGP(value, locale)} ${t("est.currency")}`;
 
   const rows: Record<NonNullable<GuideSection["table"]>, [string, string][]> = {
-    tiers: (Object.keys(tiers) as TierKey[]).map((tier) => [t(`tier.${tier}_name`), `${money(tiers[tier].rate)} / ${t("est.m2")}`]),
+    tiers: (Object.keys(tiers) as TierKey[]).map((tier) => [t(`tier.${tier}_name`), `${formatRange(tiers[tier], locale)} ${t("est.currency")} / ${t("est.m2")}`]),
     units: (Object.keys(units) as UnitKey[]).map((unit) => [t(`est.unit_${unit === "apartment" ? "apt" : unit}`), `× ${units[unit].toFixed(2)}`]),
     addons: [
       [t("est.add_gypsum"), `${money(addOnsPerM2.gypsum)} / ${t("est.m2")}`],
@@ -75,9 +75,9 @@ export default async function FinishingCostGuidePage({ params }: { params: Promi
       description: guide.description,
       inLanguage: locale,
       datePublished: guidePublished,
-      dateModified: guidePublished,
+      dateModified: guideUpdated,
       mainEntityOfPage: url,
-      author: { "@type": "Person", name: locale === "ar" ? "م. حسن أحمد" : "Eng. Hassan Ahmed", url: `${base}/${locale}/about/` },
+      author: { "@type": "Person", name: locale === "ar" ? "م. حسن لاشين" : "Eng. Hassan Lasheen", url: `${base}/${locale}/about/` },
       image: `${base}/og.png`,
     },
     {
@@ -97,7 +97,7 @@ export default async function FinishingCostGuidePage({ params }: { params: Promi
       <PageHero tag={t("guide.tag")} title={guide.title} subtitle={guide.description} />
       <article className="mx-auto max-w-3xl">
         <p className="text-[0.8rem] text-ink-soft">
-          {guide.updated}: <time dateTime={guidePublished}>{guidePublished}</time>
+          {guide.updated}: <time dateTime={guideUpdated}>{guideUpdated}</time>
         </p>
         <p className="mt-4 text-[length:var(--text-step-0)] leading-relaxed text-ink">{guide.intro}</p>
 

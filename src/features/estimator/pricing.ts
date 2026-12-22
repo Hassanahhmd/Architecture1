@@ -9,14 +9,11 @@ export const units = {
 
 export type UnitKey = keyof typeof units;
 
+/** Each package is a range per m²; the exact rate is set by a written quotation after a site visit. */
 export const tiers = {
-  eco: { rate: 5500 },
-  med: { rate: 7000 },
-  vip: { rate: 9300 },
-  uvip: { rate: 11000 },
-  suvip: { rate: 13000 },
-  elite: { rate: 20000 },
-  lux: { rate: 24000 },
+  essential: { min: 5500, max: 7000 },
+  signature: { min: 9300, max: 13000 },
+  bespoke: { min: 20000, max: 24000 },
 } as const;
 
 export type TierKey = keyof typeof tiers;
@@ -35,7 +32,7 @@ export const areaRange = { min: 50, max: 600, step: 5, default: 160 } as const;
 
 export const defaultSelection = {
   unit: "apartment" as UnitKey,
-  tier: "med" as TierKey,
+  tier: "essential" as TierKey,
   area: 160,
   gypsum: true,
   door: true,

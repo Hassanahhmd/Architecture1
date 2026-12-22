@@ -3,12 +3,11 @@
 import { useEffect, useReducer, useState } from "react";
 import { flushSync } from "react-dom";
 import { useTranslations } from "next-intl";
-import { computeEstimate, formatEGP, type Selection } from "@/features/estimator/logic";
-import { areaRange, defaultSelection, tiers, units, type TierKey, type UnitKey } from "@/features/estimator/pricing";
+import { computeEstimate, formatRange, type Selection } from "@/features/estimator/logic";
+import { areaRange, breakdown, defaultSelection, milestones, tiers, units, type TierKey, type UnitKey } from "@/features/estimator/pricing";
 import Link from "next/link";
 import { buildWhatsAppUrl } from "@/config/site";
 import { track } from "@/lib/track";
-import { whatsappTierCopy } from "@/features/estimator/whatsapp-copy";
 import { cn } from "@/lib/cn";
 import { Proposal } from "./proposal";
 
@@ -46,7 +45,7 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
   }, []);
 
   const printProposal = () => {
-    track("estimator_proposal", { tier: selection.tier, unit: selection.unit, area: selection.area, total: estimate.total });
+    track("estimator_proposal", { tier: selection.tier, unit: selection.unit, area: selection.area, total_min: estimate.total.min, total_max: estimate.total.max });
     window.print();
   };
   const estimate = computeEstimate(selection);
@@ -62,16 +61,15 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
   const chosen = (Object.keys(addonNames) as (keyof typeof addonNames)[]).filter((key) => selection[key]).map((key) => addonNames[key][locale]);
   const addonsText = chosen.length ? chosen.join(locale === "ar" ? "، " : ", ") : locale === "ar" ? "بدون إضافات" : "Standard";
   const unitName = t(`est.unit_${selection.unit === "apartment" ? "apt" : selection.unit}`);
-  const tierName = whatsappTierCopy[selection.tier][locale === "ar" ? "nameAr" : "nameEn"];
-  const tierGift = whatsappTierCopy[selection.tier][locale === "ar" ? "giftAr" : "giftEn"];
-  const tierRate = formatEGP(tiers[selection.tier].rate, locale);
-  const total = formatEGP(estimate.total, locale);
-  const perM2 = formatEGP(estimate.ratePerM2, locale);
+  const tierName = t(`tier.${selection.tier}_name`);
+  const tierRate = formatRange(tiers[selection.tier], locale);
+  const total = formatRange(estimate.total, locale);
+  const perM2 = formatRange(estimate.ratePerM2, locale);
   const { min, max } = estimate.timeline;
   const message =
     locale === "ar"
-      ? `مرحباً م. حسن أحمد،\nاستخدمت الحاسبة للحصول على تقدير أولي للميزانية. أرجو إرسال عرض سعر محدث ومكتوب للتأكيد:\n\n• نوع الوحدة: ${unitName}\n• المساحة: ${selection.area} م²\n• باقة التشطيب لعام 2027 (سعر استرشادي): ${tierName} (~${tierRate} ج.م/م²)\n• 🎁 الهدايا المشمولة مجاناً: ${tierGift}\n• البنود الإضافية: ${addonsText}\n• التكلفة الإجمالية التقديرية: ${total} جنيه مصري (~${perM2} ج.م/م²)\n• مدة التنفيذ المقترحة: ${min}-${max} أسبوع\n\nبرجاء إفادتي بإمكانية تحديد موعد لمعاينة الموقع ومناقشة تفاصيل التعاقد واستلام الهدايا المشمولة. شكراً لك!`
-      : `Hello Eng. Hassan Ahmed,\nI used the estimator for an initial budget reference. Please send a current written quotation to confirm:\n\n• Property Type: ${unitName}\n• Total Area: ${selection.area} m²\n• 2027 Selected package (indicative rate): ${tierName} (~${tierRate} EGP/m²)\n• 🎁 Included Complimentary Perks: ${tierGift}\n• Selected Add-ons: ${addonsText}\n• Estimated Total: ${total} EGP (~${perM2} EGP/m²)\n• Estimated Timeline: ${min}-${max} weeks\n\nLooking forward to scheduling a site inspection and discussing contract execution and perks. Thank you!`;
+      ? `مرحباً م. حسن لاشين،\nاستخدمت الحاسبة للحصول على تقدير أولي للميزانية. أرجو تحديد معاينة وإرسال عرض سعر مكتوب:\n\n• نوع الوحدة: ${unitName}\n• المساحة: ${selection.area} م²\n• الباقة (سعر استرشادي): ${tierName} (${tierRate} ج.م/م²)\n• البنود الإضافية: ${addonsText}\n• التكلفة التقديرية: ${total} جنيه مصري (${perM2} ج.م/م²)\n• مدة التنفيذ التقديرية: ${min}-${max} أسبوع\n\nشكراً لك!`
+      : `Hello Eng. Hassan Lasheen,\nI used the estimator for an initial budget. Please arrange a site visit and send a written quotation:\n\n• Property type: ${unitName}\n• Area: ${selection.area} m²\n• Package (indicative rate): ${tierName} (${tierRate} EGP/m²)\n• Add-ons: ${addonsText}\n• Estimated cost: ${total} EGP (${perM2} EGP/m²)\n• Estimated timeline: ${min}-${max} weeks\n\nThank you!`;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] print:block">
@@ -117,7 +115,7 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
 
         <fieldset>
           <legend className="text-[0.8rem] tracking-[0.16em] text-brass-ink uppercase">{t("est.tier_label")}</legend>
-          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          <div className="mt-3 grid gap-2">
             {tierKeys.map((tier) => (
               <label
                 key={tier}
@@ -140,7 +138,7 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
                 <span className="flex items-baseline justify-between gap-3">
                   <span className="text-[0.92rem] font-medium">{t(`tier.${tier}_name`)}</span>
                   <span className="text-[0.78rem] text-ink-soft" dir="ltr">
-                    {formatEGP(tiers[tier].rate, locale)} / {t("est.m2")}
+                    {formatRange(tiers[tier], locale)} / {t("est.m2")}
                   </span>
                 </span>
                 <span className="mt-1 block text-[0.8rem] text-ink-soft">{t(`tier.${tier}_desc`)}</span>
@@ -149,14 +147,13 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
           </div>
           <div className="mt-4 rounded-sm border border-hairline bg-sand/40 p-4" aria-live="polite">
             <p className="text-[0.78rem] tracking-[0.16em] text-brass-ink uppercase">{t("est.quotas_live_tag")}</p>
-            <p className="mt-2 text-[0.82rem] font-medium">{t("est.gift_box_title")}</p>
-            <p className="mt-1 text-[0.85rem]">{t(`tier.${selection.tier}_gift`)}</p>
+            <p className="mt-2 text-[0.82rem] font-medium">{t("est.includes_title")}</p>
             <ul className="mt-3 list-disc space-y-1 ps-5 text-[0.82rem] text-ink-soft">
               {(["f1", "f2", "f3", "f4"] as const).map((f) => (
                 <li key={f}>{t(`tier.${selection.tier}_${f}`)}</li>
               ))}
             </ul>
-            <p className="mt-3 text-[0.75rem] text-ink-soft">{t("est.gift_note")}</p>
+            <p className="mt-3 text-[0.75rem] text-ink-soft">{t("est.excludes_note")}</p>
           </div>
         </fieldset>
 
@@ -192,22 +189,22 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
           <span dir="ltr" className="text-paper/70 print:text-ink-soft">({tierRate} / {t("est.m2")})</span>
         </p>
         <p className="mt-4 text-[length:var(--text-step-2)] font-semibold text-orange print:text-olive">
-          {formatEGP(estimate.total, locale)} <span className="text-[0.9rem] font-normal text-paper/80 print:text-ink-soft">{t("est.currency")}</span>
+          <span dir="ltr">{total}</span> <span className="text-[0.9rem] font-normal text-paper/80 print:text-ink-soft">{t("est.currency")}</span>
         </p>
         <p className="mt-1 text-[0.85rem] text-paper/80 print:text-ink-soft">
-          {formatEGP(estimate.ratePerM2, locale)} {t("est.currency")} / {t("est.m2")}
+          <span dir="ltr">{perM2}</span> {t("est.currency")} / {t("est.m2")}
         </p>
 
         <dl className="mt-5 space-y-2 border-t border-paper/20 print:border-hairline pt-4 text-[0.85rem]">
-          <div className="flex justify-between"><dt>{t("est.b_materials")}</dt><dd>{formatEGP(estimate.breakdown.materials, locale)}</dd></div>
-          <div className="flex justify-between"><dt>{t("est.b_labor")}</dt><dd>{formatEGP(estimate.breakdown.labor, locale)}</dd></div>
-          <div className="flex justify-between"><dt>{t("est.b_supervision")}</dt><dd>{formatEGP(estimate.breakdown.supervision, locale)}</dd></div>
+          <div className="flex justify-between"><dt>{t("est.b_materials")}</dt><dd dir="ltr">~{breakdown.materials * 100}%</dd></div>
+          <div className="flex justify-between"><dt>{t("est.b_labor")}</dt><dd dir="ltr">~{breakdown.labor * 100}%</dd></div>
+          <div className="flex justify-between"><dt>{t("est.b_supervision")}</dt><dd dir="ltr">~{breakdown.supervision * 100}%</dd></div>
         </dl>
 
         <dl className="mt-4 space-y-2 border-t border-paper/20 print:border-hairline pt-4 text-[0.85rem]">
           <div className="flex justify-between">
             <dt>{t("est.timeline_lbl")}</dt>
-            <dd dir="ltr">{estimate.timeline.min}–{estimate.timeline.max} {t("est.weeks")}</dd>
+            <dd><span dir="ltr">{min}–{max}</span> {t("est.weeks")}</dd>
           </div>
           <div className="flex justify-between"><dt>{t("est.warranty_lbl")}</dt><dd>{t("est.warranty_val")}</dd></div>
         </dl>
@@ -215,13 +212,10 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
         <div className="mt-4 border-t border-paper/20 print:border-hairline pt-4">
           <p className="text-[0.85rem] font-medium">{t("est.milestones_title")}</p>
           <ol className="mt-2 space-y-2 text-[0.85rem]">
-            {estimate.milestones.map((m, i) => (
+            {milestones.map((percent, i) => (
               <li key={i} className="flex justify-between gap-3">
-                <span>
-                  <span dir="ltr" className="me-2 text-paper/80 print:text-ink-soft">{m.percent}%</span>
-                  {t(i === 1 ? "est.m2_label" : `est.m${i + 1}`)}
-                </span>
-                <span>{formatEGP(m.amount, locale)}</span>
+                <span>{t(i === 1 ? "est.m2_label" : `est.m${i + 1}`)}</span>
+                <span dir="ltr">{percent}%</span>
               </li>
             ))}
           </ol>
@@ -247,7 +241,7 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
             href={buildWhatsAppUrl(message)}
             target="_blank"
             rel="noreferrer noopener"
-            onClick={() => track("estimator_whatsapp", { tier: selection.tier, total: estimate.total })}
+            onClick={() => track("estimator_whatsapp", { tier: selection.tier, total_min: estimate.total.min, total_max: estimate.total.max })}
             className="rounded-sm bg-orange px-4 py-3 text-center text-[0.9rem] font-medium text-olive-dark"
           >
             {t("est.cta_whatsapp")}

@@ -2,7 +2,9 @@
  *  The original repeated the phone number eight times across HTML and JS. */
 
 export const site = {
-  name: { ar: "م. حسن أحمد", en: "Eng. Hassan Ahmed" },
+  name: { ar: "م. حسن لاشين", en: "Eng. Hassan Lasheen" },
+  /** The name used before December 2026; kept in structured data so searches for it still resolve. */
+  formerName: { ar: "حسن أحمد", en: "Hassan Ahmed" },
   role: { ar: "مهندس معماري ومصمم داخلي", en: "Architect & Interior Designer" },
   phone: "+201096978258",
   phoneDisplay: "+20 109 697 8258",
@@ -13,7 +15,7 @@ export const site = {
   },
   behance: "https://www.behance.net/Hassan_ahhmd",
   /** The new single-page portfolio; the work link sent to companies. */
-  portfolio: "https://hassanahhmd.github.io/portfolio/",
+  portfolio: "https://hassanlasheen.net/",
   tiktok: "https://www.tiktok.com/@designscape_art",
   whatsappBase: "https://wa.me/201096978258",
   /** The /book page: working days (0 = Sunday … 6 = Saturday; Friday off), Cairo-time slots and how many days ahead to offer. */
@@ -34,7 +36,7 @@ export const ogImage = {
   url: "https://hassanahhmd.github.io/Architecture1/og.png",
   width: 1200,
   height: 630,
-  alt: "Hassan Ahmed, Architecture Engineer and 3D Visualization Specialist",
+  alt: "Hassan Lasheen, architect and interior designer",
 };
 
 /** Every WhatsApp link on the site goes through this builder. */

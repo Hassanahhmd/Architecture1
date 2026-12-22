@@ -28,17 +28,18 @@ for (const { l, dir } of locales) {
   }
 }
 
-test("estimator default is 3,310,000 EGP", async ({ page }) => {
+test("estimator opens on the Essential range", async ({ page }) => {
   await page.goto("/en/estimator/");
-  await expect(page.locator("aside")).toContainText("3,310,000");
-  await expect(page.locator("aside")).toContainText("20,688");
+  await expect(page.locator("aside")).toContainText("990,000 – 1,230,000");
+  await expect(page.locator("aside")).toContainText("6,188 – 7,688");
 });
 
-test("industrial filter shows an empty state, all shows 17 projects", async ({ page }) => {
+test("categories with no projects have no filter, and a filter narrows the 17 projects", async ({ page }) => {
   await page.goto("/en/projects/");
   await expect(page.locator("article")).toHaveCount(17);
-  await page.getByRole("button", { name: "Industrial" }).click();
-  await expect(page.locator("article")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Industrial" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Interior" }).click();
+  await expect(page.locator("article")).not.toHaveCount(17);
   await page.getByRole("button", { name: "All", exact: true }).click();
   await expect(page.locator("article")).toHaveCount(17);
 });
@@ -133,18 +134,18 @@ test("gallery full screen opens, steps, closes with Escape and returns focus", a
   await expect(expand).toBeFocused();
 });
 
-test("estimator has 4 unit types, a 50-600 step 5 slider at 160, 7 tiers and 4 add-ons", async ({ page }) => {
+test("estimator has 4 unit types, a 50-600 step 5 slider at 160, 3 tiers and 4 add-ons", async ({ page }) => {
   await page.goto("/en/estimator/");
   const range = page.locator('input[type="range"]');
   await expect(range).toHaveAttribute("min", "50");
   await expect(range).toHaveAttribute("max", "600");
   await expect(range).toHaveAttribute("step", "5");
   await expect(range).toHaveValue("160");
-  await expect(page.getByRole("radio")).toHaveCount(7);
+  await expect(page.getByRole("radio")).toHaveCount(3);
   await expect(page.locator('input[type="checkbox"]')).toHaveCount(4);
   for (const n of ["Apartment", "Villa / Duplex", "Corporate Office", "Retail Store"]) await expect(page.getByRole("button", { name: n })).toBeVisible();
   await page.getByRole("button", { name: "Retail Store" }).click();
-  await expect(page.locator("aside")).not.toContainText("3,310,000");
+  await expect(page.locator("aside")).not.toContainText("990,000 –");
 });
 
 test("lab: lighting has 3 modes, materials 3 presets, panorama 2 rooms with auto-rotate and reset", async ({ page }) => {

@@ -7,12 +7,13 @@ const base = "https://hassanahhmd.github.io/Architecture1";
 /** Person and ProfessionalService structured data, built only from config/site.ts. */
 export function JsonLd({ locale }: { locale: Locale }) {
   const sameAs = site.socials.map((s) => s.href);
-  const rates = Object.values(tiers).map((tier) => tier.rate);
+  const rates = Object.values(tiers).flatMap((tier) => [tier.min, tier.max]);
   const data = [
     {
       "@context": "https://schema.org",
       "@type": "Person",
       name: site.name[locale],
+      alternateName: site.formerName[locale],
       jobTitle: site.role[locale],
       email: `mailto:${site.email}`,
       telephone: site.phone,

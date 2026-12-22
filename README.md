@@ -1,6 +1,6 @@
 # Architecture1 — Next.js portfolio
 
-The bilingual (AR default / EN) portfolio of Eng. Hassan Ahmed, rebuilt as a Next.js App Router
+The bilingual (AR default / EN) portfolio of Eng. Hassan Lasheen, rebuilt as a Next.js App Router
 application with a static export, so the existing GitHub Pages site can keep serving it.
 
 ## Scripts

@@ -4,7 +4,7 @@ import { PageHero } from "@/components/ui/page-hero";
 import { Section } from "@/components/ui/section";
 import { Estimator } from "./estimator";
 import { tiers, type TierKey } from "@/features/estimator/pricing";
-import { formatEGP } from "@/features/estimator/logic";
+import { formatRange } from "@/features/estimator/logic";
 import { guideSlug } from "@/features/guides/finishing-cost";
 import Link from "next/link";
 
@@ -35,20 +35,21 @@ export default async function EstimatorPage({ params }: { params: Promise<{ loca
               <tr className="border-b border-hairline text-ink-soft">
                 <th scope="col" className="py-2 pe-4 text-start font-medium">{t("est.tier_label")}</th>
                 <th scope="col" className="py-2 pe-4 text-start font-medium">{t("est.rate_label")}</th>
-                <th scope="col" className="py-2 text-start font-medium">{t("est.gift_box_title")}</th>
+                <th scope="col" className="py-2 text-start font-medium">{t("est.includes_title")}</th>
               </tr>
             </thead>
             <tbody>
               {(Object.keys(tiers) as TierKey[]).map((tier) => (
                 <tr key={tier} className="border-b border-hairline align-top">
                   <th scope="row" className="py-3 pe-4 text-start font-medium">{t(`tier.${tier}_name`)}</th>
-                  <td className="py-3 pe-4" dir="ltr">{formatEGP(tiers[tier].rate, locale === "ar" ? "ar" : "en")} {t("est.currency")}</td>
-                  <td className="py-3">{t(`tier.${tier}_gift`)}</td>
+                  <td className="py-3 pe-6 whitespace-nowrap"><span dir="ltr">{formatRange(tiers[tier], locale === "ar" ? "ar" : "en")}</span> {t("est.currency")}</td>
+                  <td className="py-3">{(["f1", "f2", "f3", "f4"] as const).map((f) => t(`tier.${tier}_${f}`)).join(locale === "ar" ? "، " : ", ")}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        <p className="mt-3 text-[0.8rem] text-ink-soft">{t("est.excludes_note")}</p>
       </section>
     </Section>
   );
