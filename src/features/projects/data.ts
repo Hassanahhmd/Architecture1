@@ -381,8 +381,8 @@ export const projects: Project[] = [
     "category": "interior",
     "status": "built",
     "title": {
-      "ar": "شقة نيوكلاسيك، ماونتن فيو هايد بارك",
-      "en": "Neoclassical Apartment, Mountain View Hyde Park"
+      "ar": "شقة نيوكلاسيك تسليم مفتاح، ماونتن فيو هايد بارك",
+      "en": "Turnkey Neoclassical Apartment, Mountain View Hyde Park"
     },
     "description": {
       "ar": "تشطيب كامل من الطوب الأحمر وحتى المفتاح، إشراف موقعي دقيق وتنسيق كافة البنود المعمارية والكهربائية.",

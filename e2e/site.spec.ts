@@ -209,7 +209,7 @@ test("mobile drawer opens, lists routes and closes", async ({ page }) => {
 });
 
 test("every header link navigates on a click from another route", async ({ page }) => {
-  for (const [from, to] of [["/en/about/", "/en/estimator/"], ["/en/estimator/", "/en/reels/"], ["/en/reels/", "/en/projects/"], ["/en/projects/", "/en/tour/"], ["/en/tour/", "/en/about/"], ["/en/about/", "/en/"]]) {
+  for (const [from, to] of [["/en/about/", "/en/estimator/"], ["/en/estimator/", "/en/projects/"], ["/en/projects/", "/en/tour/"], ["/en/tour/", "/en/about/"], ["/en/about/", "/en/"]]) {
     await page.goto(from);
     await page.locator(`header nav a[href$="${to}"]`).first().click();
     await expect(page).toHaveURL(new RegExp(`${to}$`));
