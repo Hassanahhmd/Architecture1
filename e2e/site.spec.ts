@@ -204,3 +204,27 @@ test("every header link navigates on a click from another route", async ({ page 
     await expect(page).toHaveURL(new RegExp(`${to}$`));
   }
 });
+
+test("analytics download only after the first interaction, and keep queued events", async ({ page }) => {
+  const requested: string[] = [];
+  await page.route(/googletagmanager\.com|clarity\.ms/, (route) => {
+    requested.push(new URL(route.request().url()).host);
+    return route.abort();
+  });
+  await page.goto("/en/");
+  await page.waitForFunction(() => typeof (window as unknown as { gtag?: unknown }).gtag === "function");
+  await page.waitForTimeout(1000);
+  expect(requested).toEqual([]);
+  await page.keyboard.press("Tab");
+  await expect.poll(() => [...requested].sort()).toEqual(["www.clarity.ms", "www.googletagmanager.com"]);
+  const queued = await page.evaluate(() => (window as unknown as { dataLayer: ArrayLike<unknown>[] }).dataLayer.map((entry) => entry[0]));
+  expect(queued).toEqual(["js", "config"]);
+});
+
+test("content below the fold is revealed on scroll", async ({ page }) => {
+  await page.goto("/en/");
+  const card = page.locator("main div.transition-\\[opacity\\,transform\\]").last();
+  await expect(card).toHaveCSS("opacity", "0");
+  await card.scrollIntoViewIfNeeded();
+  await expect(card).toHaveCSS("opacity", "1");
+});

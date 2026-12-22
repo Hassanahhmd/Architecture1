@@ -17,29 +17,20 @@ export function Reveal({
   as?: "div" | "li" | "section";
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
-  // null means "no animation applied yet": the server HTML stays visible, so the
-  // page is complete without JavaScript. The observer only hides below-fold
-  // content once it knows it can reveal it again.
-  const [shown, setShown] = useState<boolean | null>(null);
+  // Starts visible so the page is complete without JavaScript. Only content that
+  // is still below the fold gets hidden, once the observer can reveal it again.
+  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
     const node = ref.current;
-    if (!node) return;
-    if (typeof IntersectionObserver === "undefined") return;
-    const rect = node.getBoundingClientRect();
-    if (rect.top < window.innerHeight) {
-      setShown(true);
-      return;
-    }
-    setShown(false);
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    // The observer reports positions itself, so nothing here forces a layout.
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setShown(true);
-            observer.disconnect();
-          }
-        }
+        const entry = entries[entries.length - 1];
+        const belowFold = !entry.isIntersecting && entry.boundingClientRect.top >= window.innerHeight;
+        setHidden(belowFold);
+        if (!belowFold) observer.disconnect();
       },
       { rootMargin: "0px 0px -10% 0px", threshold: 0.1 },
     );
@@ -53,7 +44,7 @@ export function Reveal({
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
       className={cn(
         "transition-[opacity,transform] duration-500 ease-[var(--ease-out-soft)] motion-reduce:transition-none",
-        shown === null ? "" : shown ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
+        hidden ? "translate-y-3 opacity-0" : "translate-y-0 opacity-100",
         className,
       )}
     >
