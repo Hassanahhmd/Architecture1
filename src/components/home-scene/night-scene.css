@@ -12,6 +12,12 @@
   /* a street has no reading direction: without this the step strips overflow the wrong way in Arabic */
   direction: ltr;
 }
+/* on a slow connection nobody walks or drives before there is a street to be on (a script marks it as arrived) */
+@media (scripting: enabled) {
+  .night-scene:not(:has(.night-base[data-loaded])) .night-world {
+    visibility: hidden;
+  }
+}
 .night-base,
 .night-wind {
   position: absolute;

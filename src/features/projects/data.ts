@@ -402,8 +402,8 @@ export const projects: Project[] = [
       "en": "Turnkey Apartment, Mountain View Hyde Park"
     },
     "description": {
-      "ar": "تشطيب كامل من الطوب الأحمر حتى المفتاح: المطبخ والحمام والأسقف والإضاءة والأرضيات والسلم، مع إشراف هندسي على البنود المعمارية والكهربائية وأعمال MEP حتى التسليم. ومعاها تصميم الروف، معروض هنا بالرندر.",
-      "en": "Turnkey fit-out from bare shell to handover: kitchen, bathroom, ceilings, lighting, floors and stair, with engineering supervision of the architectural, electrical and MEP works. The roof terrace was designed too, and is shown here as renders."
+      "ar": "تشطيب كامل من الطوب الأحمر حتى المفتاح: المطبخ والحمام والأسقف والإضاءة والأرضيات والسلم، مع إشراف هندسي على البنود المعمارية والكهربائية وأعمال MEP حتى التسليم. تصميم الروف في الأول بالرندر، وبعده صور الشقة بعد التشطيب.",
+      "en": "Turnkey fit-out from bare shell to handover: kitchen, bathroom, ceilings, lighting, floors and stair, with engineering supervision of the architectural, electrical and MEP works. The roof design comes first, as renders, then photos of the finished flat."
     },
     "client": "Mountain View (Hyde Park)",
     "tools": [
@@ -417,6 +417,15 @@ export const projects: Project[] = [
       "/images/projects/mountain-view-roof-bench.webp",
       "/images/projects/mountain-view-roof-terrace-day.webp",
       "/images/projects/mountain-view-roof-dining-night.webp",
+      "/images/projects/mountain-view-stair.webp",
+      "/images/projects/mountain-view-corridor.webp",
+      "/images/projects/mountain-view-bedroom-lit.webp",
+      "/images/projects/mountain-view-wardrobe.webp",
+      "/images/projects/mountain-view-marble-steps.webp",
+      "/images/projects/mountain-view-lit-shelves.webp",
+      "/images/projects/mountain-view-upper-room.webp",
+      "/images/projects/mountain-view-terrace-dusk.webp",
+      "/images/projects/mountain-view-bedroom.webp",
       "/images/projects/mountain-view-kitchen.webp",
       "/images/projects/mountain-view-reception-wall.webp",
       "/images/projects/mountain-view-bathroom.webp",

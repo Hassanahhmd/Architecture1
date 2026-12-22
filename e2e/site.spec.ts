@@ -374,3 +374,68 @@ test("the header offers only the other language, and Escape closes the phone men
   await expect(page).toHaveURL(/\/ar\/projects/);
   await expect(page.locator("header").first().getByRole("link", { name: "العربية" })).toHaveCount(0);
 });
+
+test("a weak connection shows the outline of the next page, then the page", async ({ page }) => {
+  await page.route("**/*.txt*", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 2500));
+    await route.continue().catch(() => {}); // the page may close before a prefetch is let through
+  });
+  await page.goto("/en/");
+  await page.locator("header").getByRole("link", { name: "About", exact: true }).first().click();
+  const outline = page.locator(".page-skeleton");
+  await expect(outline).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Opening the page" })).toHaveCount(1);
+  const headerBottom = await page.locator("header").first().evaluate((el) => el.getBoundingClientRect().bottom);
+  const outlineTop = await outline.evaluate((el) => el.getBoundingClientRect().top);
+  expect(outlineTop).toBeLessThanOrEqual(headerBottom + 1); // no strip of the old page between them
+  await expect(page).toHaveURL(/\/en\/about\/$/, { timeout: 15_000 });
+  await expect(outline).toHaveCount(0);
+});
+
+test("going back to the page already open cancels the wait, and the phone menu opens during one", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route("**/*.txt*", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 6000));
+    await route.continue().catch(() => {});
+  });
+  await page.goto("/en/");
+  const outline = page.locator(".page-skeleton");
+  const menu = page.locator("header button[aria-controls]");
+  await menu.click();
+  await page.locator("#mobile-nav").getByRole("link", { name: "About", exact: true }).click();
+  await expect(outline).toBeVisible();
+  await menu.click();
+  const home = page.locator("#mobile-nav").getByRole("link", { name: "Home", exact: true });
+  await home.click(); // Playwright refuses this if the outline lies over the menu
+  await expect(outline).toHaveCount(0);
+  await page.waitForTimeout(700);
+  await expect(outline).toHaveCount(0);
+});
+
+test("a picture's place glows until the picture arrives", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/images/projects/**", async (route) => {
+    await held;
+    await route.continue().catch(() => {});
+  });
+  await page.goto("/en/projects/", { waitUntil: "domcontentloaded" });
+  const place = page.locator(".skeleton").first();
+  const glow = () => place.evaluate((el) => getComputedStyle(el, "::before").content);
+  expect(await glow()).toBe('""');
+  release();
+  await expect(place.locator("img").first()).toHaveAttribute("data-loaded", "");
+  expect(await glow()).toBe("none");
+});
+
+test("on a phone an upright photo gets an upright frame", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/ar/projects/neoclassical-apartment/");
+  const picture = page.locator("main img").first();
+  const frame = picture.locator("..");
+  const shape = () => frame.evaluate((el) => el.clientHeight / el.clientWidth);
+  await expect(picture).toHaveAttribute("src", /mountain-view-roof-pergola-night/);
+  expect(await shape()).toBeLessThan(0.7);
+  await page.locator('main a[href*="mountain-view-stair"]').click();
+  await expect.poll(shape).toBeGreaterThan(1.2);
+});

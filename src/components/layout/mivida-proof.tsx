@@ -17,15 +17,9 @@ export function MividaProof({ locale }: { locale: Locale }) {
     >
       <span className="flex shrink-0 gap-1">
         {shots.map((shot, index) => (
-          <Image
-            key={shot}
-            src={`/images/projects/thumbs/${shot}.webp`}
-            alt=""
-            width={64}
-            height={72}
-            loading="eager"
-            className={`h-18 w-14 rounded-sm object-cover sm:w-16 ${index === 2 ? "max-sm:hidden" : ""}`}
-          />
+          <span key={shot} className={`skeleton skeleton-dark relative h-18 w-14 overflow-hidden rounded-sm bg-paper/10 sm:w-16 ${index === 2 ? "max-sm:hidden" : ""}`}>
+            <Image src={`/images/projects/${shot}.webp`} alt="" fill sizes="96px" className="object-cover" />
+          </span>
         ))}
       </span>
       <span className="min-w-0 flex-1">

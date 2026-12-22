@@ -13,10 +13,14 @@ import {
   type ProjectCategory,
 } from "@/features/projects/data";
 import { StatusBadge } from "@/components/projects/status-badge";
+import { ModalSkeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/cn";
 import type { Locale } from "@/i18n/routing";
 
-const ProjectModal = dynamic(() => import("@/components/projects/project-modal"), { ssr: false });
+const ProjectModal = dynamic(() => import("@/components/projects/project-modal"), { ssr: false, loading: ModalSkeleton });
+
+/** The first card is what a phone paints largest, so its picture goes ahead of the rest. */
+const firstPicture = { loading: "eager", fetchPriority: "high" } as const;
 
 type Filter = ProjectCategory | "all";
 
@@ -135,17 +139,15 @@ export function ProjectsGrid({
                 <Link
                   href={`/${locale}/projects/${project.slug}`}
                   className="block w-full text-start"
+                  data-in-place
                   onClick={(event) => openProject(event, project.slug)}
                 >
-                  <div className="relative aspect-4/3 w-full overflow-hidden bg-sand">
+                  <div className="skeleton relative aspect-4/3 w-full overflow-hidden bg-sand">
                     <Image
-                      src={project.cover.replace(
-                        "/images/projects/",
-                        "/images/projects/thumbs/",
-                      )}
+                      src={project.cover}
                       alt={project.title[locale]}
                       fill
-                      priority={index < 3}
+                      {...(index === 0 ? firstPicture : undefined)}
                       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                       className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.05]"
                     />

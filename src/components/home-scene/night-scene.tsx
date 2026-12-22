@@ -19,10 +19,10 @@ export function NightScene({ locale }: { locale: Locale }) {
   const t = useTranslations();
   return (
     <div className="relative mt-2 md:-mt-6 lg:-mt-16">
-      <div id={sceneId} role="img" aria-label={t("projects.hero_caption")} className="night-scene">
+      <div id={sceneId} role="img" aria-label={t("projects.hero_caption")} className="night-scene skeleton skeleton-dark">
         <picture>
           <source media="(max-width: 767px)" srcSet={`${folder}/night-phone.webp`} width={760} height={730} />
-          <img src={`${folder}/night-wide.webp`} alt="" width={2000} height={800} fetchPriority="high" className="night-base" />
+          <img src={`${folder}/night-wide.webp`} alt="" width={2000} height={800} loading="lazy" className="night-base" />
         </picture>
         <canvas className="night-wind" aria-hidden />
         <div className="night-world">

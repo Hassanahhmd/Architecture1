@@ -36,7 +36,7 @@ export function ReelsGrid() {
                 <button
                   type="button"
                   onClick={() => setPlaying(id)}
-                  className="group absolute inset-0 flex items-center justify-center text-alabaster"
+                  className="skeleton skeleton-dark group absolute inset-0 flex items-center justify-center overflow-hidden text-alabaster"
                   aria-label={`${t(`tiktok.${key}_title`)} (${t("tiktok.title")})`}
                 >
                   <Image

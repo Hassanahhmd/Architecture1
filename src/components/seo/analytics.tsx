@@ -14,6 +14,8 @@ export const analyticsHosts = {
 
 /** Without any interaction, load the tools this long after the page has loaded. */
 const FALLBACK_DELAY_MS = 8000;
+/** The first touch or scroll belongs to the visitor: the tools keep a weak phone busy for most of a second. */
+const AFTER_TOUCH_MS = 2500;
 
 const gaStub = `window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','${gaId}');`;
 const clarityStub = `window.clarity=window.clarity||function(){(clarity.q=clarity.q||[]).push(arguments);};`;
@@ -24,18 +26,18 @@ const toolUrls = [
 ].filter(Boolean);
 
 /** The stubs queue events straight away. The tools themselves are heavy, so they download on the
- *  first interaction (or after the fallback delay) and then send whatever was queued. */
+ *  first interaction, once its own work is done, or after the fallback delay, and then send whatever was queued. */
 const loader = `(function(){
 ${gaId ? gaStub : ""}
 ${clarityId ? clarityStub : ""}
 var events=['pointerdown','touchstart','keydown','scroll'],timer=0,done=false;
 function load(){
 if(done)return;done=true;clearTimeout(timer);
-events.forEach(function(e){removeEventListener(e,load);});
 ${JSON.stringify(toolUrls)}.forEach(function(src){var s=document.createElement('script');s.async=true;s.src=src;document.head.appendChild(s);});
 }
 function wait(){if(!done)timer=setTimeout(load,${FALLBACK_DELAY_MS});}
-events.forEach(function(e){addEventListener(e,load,{passive:true});});
+function touched(){events.forEach(function(e){removeEventListener(e,touched);});setTimeout(load,${AFTER_TOUCH_MS});}
+events.forEach(function(e){addEventListener(e,touched,{passive:true});});
 if(document.readyState==='complete')wait();else addEventListener('load',wait,{once:true});
 })();`;
 

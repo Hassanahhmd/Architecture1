@@ -6,7 +6,7 @@ const folder = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/hero/scene`;
 /* Plain <img>: small cut-outs that CSS animates, next/image would only add weight. */
 export function Sprite({ file, width, height, className, style }: { file: string; width: number; height: number; className?: string; style?: React.CSSProperties }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={`${folder}/${file}.webp`} alt="" width={width} height={height} decoding="async" className={className} style={style} />;
+  return <img src={`${folder}/${file}.webp`} alt="" width={width} height={height} loading="lazy" decoding="async" className={className} style={style} />;
 }
 
 /** A car on turning wheels, with a breath of air slipping over the roof and a leaf lifted behind it. */

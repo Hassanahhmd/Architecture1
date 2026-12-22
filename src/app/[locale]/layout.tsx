@@ -10,6 +10,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { TourFab } from "@/components/layout/tour-fab";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
+import { SlowNetwork } from "@/components/ui/slow-network";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Analytics, analyticsHosts } from "@/components/seo/analytics";
 import { ogImage, site, siteUrl } from "@/config/site";
@@ -100,6 +101,7 @@ export default async function LocaleLayout({
             {t("skip")}
           </a>
           <Navbar locale={locale as Locale} />
+          <SlowNetwork label={t("loading")} />
           <main id="main">{children}</main>
           <Footer locale={locale as Locale} />
           <TourFab locale={locale as Locale} />
