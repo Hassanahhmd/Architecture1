@@ -9,6 +9,8 @@
   position: absolute;
   inset: 0;
   container-type: inline-size;
+  /* a street has no reading direction: without this the step strips overflow the wrong way in Arabic */
+  direction: ltr;
 }
 .night-base,
 .night-wind {
@@ -33,14 +35,109 @@
 .night-car {
   position: absolute;
   left: 0;
-  max-width: none;
   will-change: transform;
   animation: night-drive-right var(--time) linear var(--delay) infinite;
 }
-.night-car-far {
+.night-car[data-direction="left"] {
   animation-name: night-drive-left;
 }
-.night-scene[data-paused="true"] .night-car {
+.night-body {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  animation: night-bob 0.9s ease-in-out infinite alternate;
+}
+.night-wheel {
+  position: absolute;
+  width: var(--wheel);
+  height: auto;
+  margin: calc(var(--wheel) / -2) 0 0 calc(var(--wheel) / -2);
+  animation: night-turn var(--turn) linear infinite;
+}
+.night-car[data-direction="left"] .night-wheel {
+  animation-direction: reverse;
+}
+
+/* Air sliding back over the roof: two hair-thin arcs, only just visible. */
+.night-air {
+  position: absolute;
+  top: -7%;
+  left: 14%;
+  width: 40%;
+  height: 22%;
+  border-top: 1px solid var(--color-paper);
+  border-radius: 50%;
+  opacity: 0;
+  mask-image: linear-gradient(to right, transparent 12%, black 50%, transparent 88%);
+  animation: night-air 3.4s ease-out infinite;
+}
+.night-air + .night-air {
+  top: 6%;
+  animation-duration: 4.6s;
+  animation-delay: -2.1s;
+}
+.night-car[data-direction="left"] .night-air {
+  left: 46%;
+  --air: -1;
+}
+
+/* Leaves: one is lifted by each passing car, three drift across the street on their own. */
+.night-leaf,
+.night-drift {
+  position: absolute;
+  width: 0.22cqw;
+  min-width: 2.5px;
+  aspect-ratio: 1.7;
+  border-radius: 100% 0;
+  background: var(--color-brass);
+  opacity: 0;
+}
+.night-leaf {
+  bottom: 6%;
+  left: 6%;
+  animation: night-leaf 5.5s ease-out infinite;
+}
+.night-car[data-direction="left"] .night-leaf {
+  left: 95%;
+  --air: -1;
+}
+.night-drift {
+  top: 60%;
+  left: 0;
+  animation: night-drift 19s linear infinite;
+}
+.night-drift + .night-drift {
+  top: 71%;
+  animation-duration: 26s;
+  animation-delay: -9s;
+}
+.night-drift + .night-drift + .night-drift {
+  top: 52%;
+  animation-duration: 31s;
+  animation-delay: -21s;
+}
+
+/* The box walks and turns round; the strip inside it plays the steps. */
+.night-walker {
+  position: absolute;
+  left: 0;
+  overflow: hidden;
+  will-change: transform;
+  transform: translateX(var(--from));
+  animation: night-stroll var(--time) linear var(--delay) infinite;
+}
+.night-walker img {
+  width: auto;
+  height: 100%;
+  max-width: none;
+  animation: night-steps var(--step) steps(16) infinite;
+}
+.night-walker[data-inside] {
+  opacity: 0.82;
+}
+
+.night-scene[data-paused="true"] *,
+.night-scene[data-idle] * {
   animation-play-state: paused;
 }
 /* melts the top of the picture into the hero background */
@@ -60,6 +157,42 @@
   from { transform: translateX(170cqw); }
   to { transform: translateX(-100%); }
 }
+@keyframes night-turn {
+  to { transform: rotate(1turn); }
+}
+@keyframes night-bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-0.7%); }
+}
+@keyframes night-air {
+  0% { opacity: 0; transform: translateX(calc(var(--air, 1) * 45%)); }
+  35% { opacity: 0.3; }
+  100% { opacity: 0; transform: translateX(calc(var(--air, 1) * -75%)); }
+}
+@keyframes night-leaf {
+  0%, 30% { opacity: 0; transform: none; }
+  40% { opacity: 0.8; transform: translate(calc(var(--air, 1) * -0.8cqw), -0.7cqw) rotate(140deg); }
+  70% { opacity: 0.6; transform: translate(calc(var(--air, 1) * -2.6cqw), -0.9cqw) rotate(400deg); }
+  100% { opacity: 0; transform: translate(calc(var(--air, 1) * -4.2cqw), 0) rotate(620deg); }
+}
+@keyframes night-drift {
+  0% { opacity: 0; transform: translate(12cqw, 0) rotate(0); }
+  10% { opacity: 0.7; }
+  30% { transform: translate(34cqw, -1.1cqw) rotate(300deg); }
+  55% { transform: translate(55cqw, 0.5cqw) rotate(520deg); }
+  75% { transform: translate(72cqw, -0.8cqw) rotate(860deg); }
+  90% { opacity: 0.7; }
+  100% { opacity: 0; transform: translate(90cqw, 0.4cqw) rotate(1100deg); }
+}
+@keyframes night-stroll {
+  0% { transform: translateX(var(--from)); }
+  49.99% { transform: translateX(var(--to)); }
+  50% { transform: translateX(var(--to)) scaleX(-1); }
+  100% { transform: translateX(var(--from)) scaleX(-1); }
+}
+@keyframes night-steps {
+  to { transform: translateX(-100%); }
+}
 
 @media (max-width: 767px) {
   .night-scene {
@@ -74,17 +207,45 @@
   }
 }
 
-/* Still picture: the cars are parked where the scene would have started. */
+/* Still picture: the cars are parked where the scene would have started, the people stand still. */
 @media (prefers-reduced-motion: reduce) {
-  .night-car {
+  .night-world * {
     animation: none !important;
+  }
+  .night-car {
     transform: translateX(var(--start));
+  }
+  .night-walker {
+    transform: translateX(var(--rest));
   }
   .night-motion-button {
     display: none !important;
   }
 }
 
+.night-sound-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-orange);
+  color: var(--color-night);
+}
+/* A soft ring invites the first tap and stops once the sound has been switched on. */
+.night-sound-hint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-orange);
+  border-radius: 50%;
+  animation: night-ring 2.8s ease-out infinite;
+}
+@keyframes night-ring {
+  from { opacity: 0.8; transform: scale(1); }
+  70%, to { opacity: 0; transform: scale(1.7); }
+}
 .night-bars {
   display: inline-flex;
   align-items: flex-end;
@@ -161,12 +322,13 @@
 }
 .night-stars:has([data-paused="true"])::before,
 .night-stars:has([data-paused="true"])::after,
-.night-stars [data-paused="true"] .night-bars i {
+.night-stars:has([data-paused="true"]) :is(.night-bars i, .night-sound-hint::after) {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
   .night-stars::before,
   .night-stars::after,
+  .night-sound-hint::after,
   .night-bars i {
     animation: none;
   }

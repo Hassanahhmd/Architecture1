@@ -1,23 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, Volume2 } from "lucide-react";
-import { createNightSound, type NightSound } from "./night-sound";
+import { Pause, Play } from "lucide-react";
 import type { Wind } from "./wind-canvas";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const button =
-  "inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border border-paper/25 bg-night/80 px-3.5 text-[0.78rem] text-paper transition-colors hover:border-orange hover:text-orange";
 
-type Labels = { soundOn: string; soundOff: string; soundError: string; pause: string; play: string };
+type Labels = { pause: string; play: string };
 
-/** Sound and pause buttons. Also starts the moving air once the page has settled. */
+/** Pause button. Also starts the moving air once the page has settled. */
 export function SceneControls({ sceneId, labels }: { sceneId: string; labels: Labels }) {
   const [paused, setPaused] = useState(false);
-  const [sound, setSound] = useState<"off" | "on" | "error">("off");
   const pausedRef = useRef(false);
+  const visible = useRef(true);
   const wind = useRef<Wind | null>(null);
-  const player = useRef<NightSound | null>(null);
 
   useEffect(() => {
     const scene = document.getElementById(sceneId);
@@ -25,20 +21,22 @@ export function SceneControls({ sceneId, labels }: { sceneId: string; labels: La
     const picture = scene?.querySelector<HTMLImageElement>("picture img");
     if (!scene || !canvas || !picture || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let cancelled = false;
-    let visible = true;
-    const update = () => wind.current?.setRunning(visible && !pausedRef.current);
+    // the whole street rests while nobody can see it
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      update();
+      visible.current = entry.isIntersecting;
+      scene.toggleAttribute("data-idle", !visible.current);
+      wind.current?.setRunning(visible.current && !pausedRef.current);
     });
+    observer.observe(scene);
     const start = async () => {
       const map = new Image();
       map.src = `${basePath}/images/hero/scene/wind.webp`;
       try {
         const [{ startWind }] = await Promise.all([import("./wind-canvas"), map.decode(), picture.decode()]);
         if (cancelled) return;
-        wind.current = startWind(canvas, picture, map);
-        observer.observe(scene);
+        const started = startWind(canvas, picture, map);
+        wind.current = started;
+        started?.setRunning(visible.current && !pausedRef.current);
       } catch {
         // the still picture and the moving cars are already there, so the page loses only the breeze
       }
@@ -56,8 +54,6 @@ export function SceneControls({ sceneId, labels }: { sceneId: string; labels: La
       observer.disconnect();
       wind.current?.destroy();
       wind.current = null;
-      player.current?.destroy();
-      player.current = null;
     };
   }, [sceneId]);
 
@@ -65,48 +61,18 @@ export function SceneControls({ sceneId, labels }: { sceneId: string; labels: La
     const next = !paused;
     setPaused(next);
     pausedRef.current = next;
-    wind.current?.setRunning(!next);
+    wind.current?.setRunning(visible.current && !next);
     document.getElementById(sceneId)?.setAttribute("data-paused", String(next));
   };
 
-  const toggleSound = async () => {
-    if (sound === "on") {
-      player.current?.stop();
-      setSound("off");
-      return;
-    }
-    setSound("on");
-    try {
-      // created inside the tap itself: iOS Safari keeps a player made later silent
-      player.current ??= createNightSound();
-      await player.current.play();
-    } catch {
-      setSound("error");
-    }
-  };
-
   return (
-    <>
-      <button type="button" onClick={toggleSound} className={button}>
-        {sound === "on" ? (
-          <span className="night-bars" aria-hidden>
-            <i />
-            <i />
-            <i />
-          </span>
-        ) : (
-          <Volume2 size={15} aria-hidden />
-        )}
-        <span aria-live="polite">{{ on: labels.soundOff, off: labels.soundOn, error: labels.soundError }[sound]}</span>
-      </button>
-      <button
-        type="button"
-        onClick={togglePaused}
-        aria-label={paused ? labels.play : labels.pause}
-        className={`${button} night-motion-button w-9 justify-center !px-0`}
-      >
-        {paused ? <Play size={14} aria-hidden /> : <Pause size={14} aria-hidden />}
-      </button>
-    </>
+    <button
+      type="button"
+      onClick={togglePaused}
+      aria-label={paused ? labels.play : labels.pause}
+      className="night-motion-button inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-paper/25 bg-night/80 text-paper transition-colors hover:border-orange hover:text-orange"
+    >
+      {paused ? <Play size={14} aria-hidden /> : <Pause size={14} aria-hidden />}
+    </button>
   );
 }
