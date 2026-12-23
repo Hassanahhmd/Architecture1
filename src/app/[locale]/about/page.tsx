@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { SmartGuide } from "@/components/layout/smart-guide";
+import type { Locale } from "@/i18n/routing";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Check, Images, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
@@ -56,6 +58,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             </p>
           </div>
         </div>
+        <SmartGuide locale={locale as Locale} className="mt-10" />
       </Section>
 
       <Section tone="navy" id="supervision">

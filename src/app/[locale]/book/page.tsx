@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { SmartGuide } from "@/components/layout/smart-guide";
+import type { Locale } from "@/i18n/routing";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/ui/page-hero";
 import { Section } from "@/components/ui/section";
@@ -17,6 +19,7 @@ export default async function BookPage({ params }: { params: Promise<{ locale: s
   return (
     <Section>
       <PageHero tag={t("tag")} title={t("title")} subtitle={t("subtitle")} />
+      <SmartGuide locale={locale as Locale} className="mb-8" />
       <BookingForm locale={locale === "ar" ? "ar" : "en"} />
     </Section>
   );

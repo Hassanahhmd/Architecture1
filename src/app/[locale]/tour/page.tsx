@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { SmartGuide } from "@/components/layout/smart-guide";
+import type { Locale } from "@/i18n/routing";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/ui/page-hero";
 import { Section, SectionHeading } from "@/components/ui/section";
@@ -20,6 +22,7 @@ export default async function TourPage({ params }: { params: Promise<{ locale: s
     <>
       <Section className="!pb-0">
         <PageHero tag={t("walk.type")} title={t("tour.page_title")} subtitle={t("tour.page_desc")} />
+        <SmartGuide locale={locale as Locale} className="mb-10" />
       </Section>
       <Section id={homeTourId} tone="navy">
         <HomeTour />

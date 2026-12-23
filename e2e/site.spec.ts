@@ -1,5 +1,9 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+
+/** The browser skips the parts of a page that are far from the screen, and gives them no real colours or sizes yet.
+ *  A check that reads the whole page first has them all drawn, as they are for a visitor who scrolls there. */
+const drawWholePage = (page: Page) => page.addStyleTag({ content: "#top ~ section, body > footer { content-visibility: visible !important; }" });
 
 const routes = ["", "/about", "/projects", "/projects/store", "/reels", "/tour", "/estimator", "/library", "/lab/quiz", "/lab/lighting", "/lab/panorama", "/lab/materials"];
 const locales = [
@@ -19,6 +23,7 @@ for (const { l, dir } of locales) {
       await expect(page.locator("html")).toHaveAttribute("lang", l);
       await expect(page.locator("html")).toHaveAttribute("dir", dir);
       await expect(page.locator("h1").first()).toBeVisible();
+      await drawWholePage(page);
       await page.waitForTimeout(800); // let the 500 ms scroll reveal finish so axe does not read mid-fade colours
       // on a busy machine the reveals start late: also wait until every fade has ended
       await page.waitForFunction(() =>
@@ -268,6 +273,7 @@ test("analytics download only after the first interaction, and keep queued event
 
 test("content below the fold is revealed on scroll", async ({ page }) => {
   await page.goto("/en/");
+  await drawWholePage(page);
   const card = page.locator("main div.transition-\\[opacity\\,transform\\]").last();
   await expect(card).toHaveCSS("opacity", "0");
   await page.emulateMedia({ media: "print" });
@@ -418,8 +424,12 @@ test("going back to the page already open cancels the wait, and the phone menu o
   await page.goto("/en/");
   const outline = page.locator(".page-skeleton");
   const menu = page.locator("header button[aria-controls]");
-  await menu.click();
-  await page.locator("#mobile-nav").getByRole("link", { name: "About", exact: true }).click();
+  const about = page.locator("#mobile-nav").getByRole("link", { name: "About", exact: true });
+  await expect(async () => { // a press before the page has come alive does nothing
+    if (!(await about.isVisible())) await menu.click();
+    await expect(about).toBeVisible({ timeout: 500 });
+  }).toPass();
+  await about.click();
   await expect(outline).toBeVisible();
   await menu.click();
   const home = page.locator("#mobile-nav").getByRole("link", { name: "Home", exact: true });
@@ -509,6 +519,7 @@ test("the drawing story moves from the plan to the finished store with the scrol
 test("with less motion the drawing story is one screen, and its steps are pressed", async ({ browser }) => {
   const page = await (await browser.newContext({ reducedMotion: "reduce", viewport: { width: 390, height: 844 } })).newPage();
   await page.goto("/en/");
+  await drawWholePage(page);
   const story = page.locator(".story");
   expect((await story.boundingBox())!.height).toBeLessThan(844);
   await story.getByRole("button", { name: /Built/ }).click();
@@ -642,4 +653,42 @@ test("the person at the gate says who he is in the same scene, and the street co
   await page.keyboard.press("Escape");
   await expect(panel).toBeHidden();
   await expect(person).toBeFocused();
+});
+
+test("the cartoon guide has a place of its own, asks three questions and writes the message", async ({ page }) => {
+  await page.goto("/ar/projects/store/");
+  const guide = page.locator("site-guide");
+  await guide.locator(".go").click();
+  for (const answer of ["فيلا", "من 100 لـ 200 م²", "خلال 3 شهور"]) await guide.getByRole("button", { name: answer }).click();
+  const href = await guide.locator("a.go").getAttribute("href");
+  const message = new URL(href!).searchParams.get("text");
+  for (const part of ["المكان: فيلا", "المساحة: من 100 لـ 200 م²", "البداية: خلال 3 شهور", "متجر مجوهرات"]) expect(message).toContain(part);
+  // a block in the page, never something that floats over it
+  expect(await guide.evaluate((el) => getComputedStyle(el).position)).toBe("static");
+});
+
+test("the guide greets a returning visitor once and goes on from the open question", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("lds-guide")) localStorage.setItem("lds-guide", JSON.stringify({ last: 1, answers: { type: 1 }, seen: { title: "Store", url: "/en/projects/store/" } }));
+  });
+  await page.goto("/en/projects/");
+  const guide = page.locator("site-guide");
+  await expect(guide.locator(".text")).toContainText("Good to see you again");
+  await expect(guide.getByRole("link", { name: /Store/ })).toBeVisible();
+  await guide.locator(".go").click();
+  await expect(guide.locator(".about")).toHaveText("Question 2 of 3");
+  await page.reload();
+  await expect(guide.locator(".text")).toContainText("This is my work");
+});
+
+test("the guide is silent until his sound button is pressed", async ({ page }) => {
+  const recordings: string[] = [];
+  page.on("request", (request) => { if (request.url().includes("/guide/voice/")) recordings.push(request.url()); });
+  await page.goto("/en/about/");
+  const guide = page.locator("site-guide");
+  await expect(guide.locator(".text")).toBeVisible();
+  expect(recordings).toEqual([]);
+  await guide.getByRole("button", { name: "Hear this line" }).click();
+  await expect.poll(() => recordings.length).toBeGreaterThan(0);
+  expect(recordings[0]).toContain("/voice/en/about.mp3");
 });

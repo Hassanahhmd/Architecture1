@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { SmartGuide } from "@/components/layout/smart-guide";
+import type { Locale } from "@/i18n/routing";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/ui/page-hero";
 import { Section } from "@/components/ui/section";
@@ -22,6 +24,7 @@ export default async function EstimatorPage({ params }: { params: Promise<{ loca
     <Section>
       <PageHero tag={t("est.tag")} title={t("est.title")} subtitle={t("est.subtitle")} />
       <Estimator locale={locale === "ar" ? "ar" : "en"} />
+      <SmartGuide locale={locale as Locale} className="mt-8" />
       <section className="mt-16 print-hide" aria-labelledby="matrix-title">
         <p className="text-[0.78rem] tracking-[0.16em] text-brass-ink uppercase">{t("matrix.badge")}</p>
         <h2 id="matrix-title" className="mt-2 font-display text-[1.6rem]">{t("matrix.title")}</h2>

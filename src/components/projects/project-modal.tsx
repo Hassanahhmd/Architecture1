@@ -9,6 +9,7 @@ import type { Locale } from "@/i18n/routing";
 import { StatusBadge } from "./status-badge";
 import { ProjectGallery } from "./project-gallery";
 import { BeforeAfter } from "./before-after";
+import { SmartGuide } from "@/components/layout/smart-guide";
 
 /** Quick view opened from the projects grid. Loaded on demand, so it adds nothing to the
  *  first-load JS of /projects. The URL carries ?project=slug; the prerendered
@@ -61,6 +62,7 @@ export default function ProjectModal({
               }}
             />
           </div>
+          <SmartGuide locale={locale} project={{ title: project.title[locale], status: project.status }} className="mt-5" />
           {project.pairs ? <BeforeAfter pairs={project.pairs} locale={locale} /> : null}
           <Link
             href={`/${locale}/projects/${project.slug}`}
