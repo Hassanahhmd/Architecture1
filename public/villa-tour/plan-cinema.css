@@ -17,3 +17,7 @@ body.cine.touring #pad,body.cine #hint3{display:none}
 #cine-bar{position:absolute;inset-inline:0;bottom:10px;display:flex;justify-content:center;gap:8px;z-index:3}
 #cine-bar button{background:#15110fd9;color:#f6e7cf;border:1px solid #d9b98c66;border-radius:99px;min-height:44px;padding:0 18px;backdrop-filter:blur(8px)}
 #cine-bar button:active{transform:scale(.96)}
+#floorplans[hidden],#floorplans .row[hidden]{display:none}
+#floor-pick{position:absolute;top:66px;inset-inline:0;display:flex;justify-content:center;gap:6px;z-index:3}
+#floor-pick button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid #d9b98c66;background:#15110fd9;color:#f6e7cf}
+#floor-pick button.primary{background:#d9b98c;color:#1d1a16}

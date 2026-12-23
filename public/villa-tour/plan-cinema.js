@@ -90,7 +90,7 @@
       fade.classList.remove("on");
       const gl = plan.gl;
       if (gl) {
-        gl.clip.constant = 2.7;
+        gl.clip.constant = plan.cutHeight;
         gl.renderer.clippingPlanes = plan.mode === "cut" ? [gl.clip] : [];
       }
       label();
@@ -171,7 +171,7 @@
         if (t > 0.6) say(text("…لبيتك", "…to your home"));
       }, id);
       if (!finished) return;
-      gl.clip.constant = 2.7;
+      gl.clip.constant = plan.cutHeight;
       gl.renderer.clippingPlanes = [];
       if (!(await animate(1.6, () => {}, id))) return;
       say("");
