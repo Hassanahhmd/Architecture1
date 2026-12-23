@@ -38,7 +38,7 @@ export function Footer({ locale }: { locale: Locale }) {
                     rel="noreferrer noopener"
                     aria-label={social.label}
                     title={social.label}
-                    className="grid size-11 place-items-center rounded-full border border-paper/20 bg-paper/10 text-paper transition-[transform,background-color,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-orange hover:bg-orange hover:text-olive-dark motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                    className="grid size-11 place-items-center rounded-full border border-paper/20 bg-paper/10 text-paper transition-[transform,background-color,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-orange hover:bg-orange hover:text-navy-dark motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
                     <SocialIcon name={social.key} />
                   </a>

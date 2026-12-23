@@ -118,8 +118,8 @@ export function ProjectsGrid({
             className={cn(
               "rounded-xs border px-3.5 py-2 text-[0.85rem] transition-colors",
               filter === key
-                ? "border-olive bg-olive text-alabaster"
-                : "border-hairline text-ink-soft hover:border-olive",
+                ? "border-navy bg-navy text-alabaster"
+                : "border-hairline text-ink-soft hover:border-navy",
             )}
           >
             {t(labels[key])}
@@ -151,7 +151,7 @@ export function ProjectsGrid({
                       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                       className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.05]"
                     />
-                    <span className="absolute top-3 start-3 rounded-xs bg-orange px-2 py-1 text-[0.72rem] font-medium text-olive-dark">
+                    <span className="absolute top-3 start-3 rounded-xs bg-orange px-2 py-1 text-[0.72rem] font-medium text-navy-dark">
                       {t(labels[project.category])}
                     </span>
                     <StatusBadge status={project.status} className="absolute top-3 end-3" />
@@ -171,7 +171,7 @@ export function ProjectsGrid({
                     </p>
                   </div>
                 </Link>
-                <div className="border-t-2 border-orange bg-olive-dark px-4 py-2.5">
+                <div className="border-t-2 border-orange bg-navy-dark px-4 py-2.5">
                   <Link
                     href={`/${locale}/projects/${project.slug}`}
                     className="text-[0.82rem] font-medium text-orange hover:underline"
@@ -193,7 +193,7 @@ export function ProjectsGrid({
               flushSync(() => setShowAll(true));
               grid.current?.querySelectorAll<HTMLAnchorElement>("article > a")[highlights.length]?.focus();
             }}
-            className="rounded-sm border border-olive px-5 py-3 text-[0.92rem] font-medium text-olive transition-colors hover:bg-olive hover:text-alabaster"
+            className="rounded-sm border border-navy px-5 py-3 text-[0.92rem] font-medium text-navy transition-colors hover:bg-navy hover:text-alabaster"
           >
             {t("projects.show_all", { count: projects.length })}
           </button>

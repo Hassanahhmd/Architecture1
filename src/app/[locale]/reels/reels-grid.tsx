@@ -60,7 +60,7 @@ export function ReelsGrid() {
                 href={`https://www.tiktok.com/@designscape_art/video/${id}`}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="mt-2 inline-block text-[0.8rem] text-olive hover:underline"
+                className="mt-2 inline-block text-[0.8rem] text-navy hover:underline"
               >
                 {t("tiktok.watch")}
               </a>
@@ -73,7 +73,7 @@ export function ReelsGrid() {
           href="https://www.tiktok.com/@designscape_art"
           target="_blank"
           rel="noreferrer noopener"
-          className="text-[0.9rem] text-olive hover:underline"
+          className="text-[0.9rem] text-navy hover:underline"
         >
           {t("tiktok.profile")} — @designscape_art
         </a>

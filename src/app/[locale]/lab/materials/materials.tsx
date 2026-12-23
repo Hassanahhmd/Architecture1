@@ -68,7 +68,7 @@ export function Materials({ locale, heading, stylePrefix }: { locale: "en" | "ar
               type="button"
               aria-pressed={i === index}
               onClick={() => setI(index)}
-              className={`rounded-md border p-4 text-start ${i === index ? "border-olive bg-olive/10" : "border-hairline bg-paper"}`}
+              className={`rounded-md border p-4 text-start ${i === index ? "border-navy bg-navy/10" : "border-hairline bg-paper"}`}
             >
               <strong className="block text-[0.95rem]">{preset.title[locale]}</strong>
               <span className="mt-1 block text-[0.82rem] text-ink-soft">{preset.desc[locale]}</span>

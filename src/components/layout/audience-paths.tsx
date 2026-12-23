@@ -13,7 +13,7 @@ export function AudiencePaths({ locale }: { locale: Locale }) {
   return (
     <section aria-label={t("tag")} className="px-3 pb-10 md:px-10 md:pb-16">
       <div className="mx-auto grid w-full max-w-6xl gap-4 md:grid-cols-[1.25fr_1fr]">
-        <Link href={`/${locale}/estimator`} className={cn(card, "bg-olive-dark text-paper")}>
+        <Link href={`/${locale}/estimator`} className={cn(card, "blueprint bg-navy-dark text-paper")}>
           <Calculator aria-hidden className="absolute -end-6 -bottom-6 size-36 text-paper/5" strokeWidth={1.2} />
           <p className="text-[0.78rem] tracking-[0.16em] text-orange uppercase">{t("client.eyebrow")}</p>
           <h2 className="mt-3 text-[length:var(--text-step-2)] font-semibold">{t("client.title")}</h2>
@@ -24,11 +24,11 @@ export function AudiencePaths({ locale }: { locale: Locale }) {
           </span>
         </Link>
         <Link href={`/${locale}/projects/retail-mivida`} className={cn(card, "border border-hairline bg-sand text-ink")}>
-          <Store aria-hidden className="absolute -end-6 -bottom-6 size-36 text-olive/10" strokeWidth={1.2} />
+          <Store aria-hidden className="absolute -end-6 -bottom-6 size-36 text-navy/10" strokeWidth={1.2} />
           <p className="text-[0.78rem] tracking-[0.16em] text-brass-ink uppercase">{t("commercial.eyebrow")}</p>
           <h2 className="mt-3 text-[length:var(--text-step-2)] font-semibold">{t("commercial.title")}</h2>
           <p className="mt-3 max-w-md text-[0.92rem] text-ink-soft">{t("commercial.body")}</p>
-          <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[0.92rem] font-medium text-olive">
+          <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[0.92rem] font-medium text-navy">
             {t("commercial.cta")}
             <ArrowUpRight size={16} aria-hidden className="transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />
           </span>

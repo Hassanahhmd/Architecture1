@@ -59,11 +59,11 @@ function HomeContent({ locale }: { locale: Locale }) {
 
       <AudiencePaths locale={locale} />
 
-      <Section tone="olive" className="!py-10 md:!py-24">
+      <Section tone="navy" className="!py-10 md:!py-24">
         <dl className="grid gap-x-5 gap-y-6 sm:grid-cols-3 lg:gap-8">
           {stats.map((stat, index) => (
             <Reveal key={stat.title} delay={index * 60}>
-              <dt className="text-[length:var(--text-step-2)] font-semibold text-orange md:text-[length:var(--text-step-3)]" dir="ltr">{stat.value}</dt>
+              <dt className="text-[length:var(--text-step-2)] font-semibold text-orange md:text-[length:var(--text-step-3)]"><bdi dir="ltr">{stat.value}</bdi></dt>
               <dd className="mt-1 text-[0.88rem] font-medium text-paper md:text-[0.95rem]">{stat.title}</dd>
               <dd className="mt-1 text-[0.76rem] leading-snug text-paper/80 md:text-[0.84rem]">{stat.desc}</dd>
             </Reveal>

@@ -33,7 +33,7 @@ export function FeaturedWork({ locale }: { locale: Locale }) {
             <li key={slug} className={cn(spans[index])}>
               <Link
                 href={`/${locale}/projects/${slug}`}
-                className="skeleton skeleton-dark group relative block size-full overflow-hidden rounded-md bg-olive-dark outline-offset-4"
+                className="skeleton skeleton-dark group relative block size-full overflow-hidden rounded-md bg-navy-dark outline-offset-4"
               >
                 <Image
                   src={image}

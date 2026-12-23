@@ -176,7 +176,7 @@ export function TourViewer({ locale }: { locale: string }) {
               /* ignore */
             }
           }}
-          className="inline-flex items-center gap-1.5 text-olive underline-offset-4 hover:underline"
+          className="inline-flex items-center gap-1.5 text-navy underline-offset-4 hover:underline"
         >
           <ExternalLink size={15} aria-hidden />
           {t("walk.openFull")}

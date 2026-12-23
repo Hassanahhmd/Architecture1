@@ -47,16 +47,16 @@ export function Proposal({
 
   return (
     <section aria-hidden className="proposal hidden text-[10.5pt] text-ink print:block">
-      <div className="flex items-start justify-between border-b-2 border-olive pb-4">
+      <div className="flex items-start justify-between border-b-2 border-navy pb-4">
         <div className="flex items-center gap-3">
-          <span className="grid size-14 place-items-center rounded-sm bg-olive font-display text-[20pt] text-alabaster">HL</span>
+          <span className="grid size-14 place-items-center rounded-sm bg-navy font-display text-[20pt] text-alabaster">HL</span>
           <div>
             <p className="font-display text-[15pt] font-semibold">{site.name[locale]}</p>
             <p className="text-[9pt] text-ink-soft">{site.role[locale]}</p>
           </div>
         </div>
         <div className="text-end text-[9pt]">
-          <p className="font-display text-[14pt] font-semibold text-olive">{t("est.p_title")}</p>
+          <p className="font-display text-[14pt] font-semibold text-navy">{t("est.p_title")}</p>
           {issuedAt ? (
             <>
               <p>{t("est.p_no")}: <span dir="ltr">{number}</span></p>
@@ -71,7 +71,7 @@ export function Proposal({
         <strong>{clientName.trim() || t("est.p_client_blank")}</strong>
       </p>
 
-      <h2 className="mt-5 font-display text-[12pt] font-semibold text-olive">{t("est.p_scope")}</h2>
+      <h2 className="mt-5 font-display text-[12pt] font-semibold text-navy">{t("est.p_scope")}</h2>
       <table className="mt-2 w-full border-collapse">
         <tbody>
           {rows.map(([label, value]) => (
@@ -90,7 +90,7 @@ export function Proposal({
 
       <div className="mt-5 grid grid-cols-2 gap-6">
         <div>
-          <h2 className="font-display text-[12pt] font-semibold text-olive">{t("est.p_breakdown")}</h2>
+          <h2 className="font-display text-[12pt] font-semibold text-navy">{t("est.p_breakdown")}</h2>
           <table className="mt-2 w-full border-collapse">
             <tbody>
               {([
@@ -107,7 +107,7 @@ export function Proposal({
           </table>
         </div>
         <div>
-          <h2 className="font-display text-[12pt] font-semibold text-olive">{t("est.milestones_title")}</h2>
+          <h2 className="font-display text-[12pt] font-semibold text-navy">{t("est.milestones_title")}</h2>
           <table className="mt-2 w-full border-collapse">
             <tbody>
               {milestones.map((percent, i) => (
@@ -125,7 +125,7 @@ export function Proposal({
 
       <p className="mt-4 text-[9pt] text-ink-soft">{t("est.excludes_note")}</p>
 
-      <div className="mt-6 flex items-center gap-5 border-t-2 border-olive pt-4">
+      <div className="mt-6 flex items-center gap-5 border-t-2 border-navy pt-4">
         {/* eslint-disable-next-line @next/next/no-img-element -- print-only static SVG, next/image adds nothing here */}
         <img src={`${basePath}/qr-whatsapp.svg`} alt="" width={96} height={96} className="size-24" />
         <div className="text-[9pt]">

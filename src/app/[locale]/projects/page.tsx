@@ -26,7 +26,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
           href="https://www.behance.net/Hassan_ahhmd"
           target="_blank"
           rel="noreferrer noopener"
-          className="text-[0.9rem] text-olive hover:underline"
+          className="text-[0.9rem] text-navy hover:underline"
         >
           {t("projects.behance_cta")}
         </a>

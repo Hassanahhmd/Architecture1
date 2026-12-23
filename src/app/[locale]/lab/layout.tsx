@@ -27,7 +27,7 @@ export default async function LabLayout({
           <Link
             key={tab.href}
             href={tab.href}
-            className="rounded-xs border border-hairline bg-paper/60 px-3.5 py-2 text-[0.85rem] text-ink transition-colors hover:border-olive hover:text-olive-dark"
+            className="rounded-xs border border-hairline bg-paper/60 px-3.5 py-2 text-[0.85rem] text-ink transition-colors hover:border-navy hover:text-navy-dark"
           >
             {tab.label}
           </Link>
