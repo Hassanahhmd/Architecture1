@@ -534,3 +534,31 @@ test("a project's picture grows from its card into the window and back", async (
   await expect(page.getByRole("dialog")).toBeHidden();
   await expect.poll(seen).toEqual(["grew", "grew"]);
 });
+
+test("dots on a project's picture name what is under them, and leave with the picture", async ({ page }) => {
+  await page.goto("/en/projects/kabbani-facades/");
+  const dots = page.getByRole("group", { name: "Details on the picture" }).getByRole("button");
+  await expect(dots).toHaveCount(5);
+  await dots.nth(3).click();
+  await expect(page.getByText("A planted promenade in front")).toBeVisible();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.getByText("A planted promenade in front")).toHaveCount(0);
+});
+
+test("the Kabbani facade lights up in view, and its button turns the lights off", async ({ page }) => {
+  await page.goto("/ar/projects/kabbani-facades/");
+  const facade = page.locator(".facade-lights");
+  await expect(facade).toHaveAttribute("data-lit", "false");
+  await facade.scrollIntoViewIfNeeded();
+  await expect(facade).toHaveAttribute("data-lit", "true");
+  await facade.getByRole("button").click();
+  await expect(facade).toHaveAttribute("data-lit", "false");
+});
+
+test("the calculator counts to the same total the WhatsApp message carries", async ({ page }) => {
+  await page.goto("/en/estimator/");
+  await page.locator("input[type=range]").fill("450");
+  const total = page.locator("aside .tabular-nums").first();
+  await expect(total).toHaveText("2,744,500 – 4,319,500");
+  await expect(page.locator("aside a[href*='wa.me']")).toHaveAttribute("href", /2%2C744%2C500/);
+});

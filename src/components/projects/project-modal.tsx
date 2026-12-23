@@ -45,7 +45,9 @@ export default function ProjectModal({
           <p className="mt-4 text-[0.9rem] leading-relaxed">{project.description[locale]}</p>
           <div className="mt-5">
             <ProjectGallery
-          slug={project.slug}
+              slug={project.slug}
+              notes={project.notes}
+              locale={locale}
               images={project.gallery.length ? project.gallery : [project.cover]}
               alt={project.title[locale]}
               labels={{
@@ -54,6 +56,8 @@ export default function ProjectModal({
                 next: t("walk.next"),
                 expand: t("projects.expand"),
                 thumbnails: t("projects.thumbnails"),
+                notes: t("projects.notes"),
+                notesHint: t("projects.notes_hint"),
               }}
             />
           </div>

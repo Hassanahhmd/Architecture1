@@ -7,6 +7,7 @@ import { PageHero } from "@/components/ui/page-hero";
 import { Section } from "@/components/ui/section";
 import { StatusBadge } from "@/components/projects/status-badge";
 import { ProjectGallery } from "@/components/projects/project-gallery";
+import { FacadeLights } from "@/components/projects/facade-lights";
 import { BeforeAfter } from "@/components/projects/before-after";
 
 export function generateStaticParams() {
@@ -57,6 +58,8 @@ export default async function ProjectPage({
       <div className="mt-8">
         <ProjectGallery
           slug={project.slug}
+          notes={project.notes}
+          locale={l}
           images={project.gallery.length ? project.gallery : [project.cover]}
           alt={project.title[l]}
           labels={{
@@ -65,9 +68,13 @@ export default async function ProjectPage({
             next: t("walk.next"),
             expand: t("projects.expand"),
             thumbnails: t("projects.thumbnails"),
+            notes: t("projects.notes"),
+            notesHint: t("projects.notes_hint"),
           }}
         />
       </div>
+
+      {project.lighting ? <FacadeLights lighting={project.lighting} title={project.title[l]} /> : null}
 
       {project.pairs ? <BeforeAfter pairs={project.pairs} locale={l} /> : null}
 
