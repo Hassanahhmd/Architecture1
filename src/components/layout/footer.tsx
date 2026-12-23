@@ -8,9 +8,9 @@ import { SocialIcon } from "@/components/ui/social-icon";
 export function Footer({ locale }: { locale: Locale }) {
   const t = useTranslations();
   return (
-    <footer className="bg-olive-dark text-paper px-5 pt-12 pb-8 md:px-10">
-      {/* pr-16 keeps the links clear of the fixed quick-links button at bottom-right (see tour-fab.tsx) */}
-      <div className="mx-auto w-full max-w-6xl pr-16">
+    <footer className="border-t border-paper/10 bg-night px-5 pt-12 pb-8 text-paper md:px-10">
+      {/* pr-16 keeps the links clear of the fixed quick-links button at bottom-right (see tour-fab.tsx); wide screens have room beside the page */}
+      <div className="mx-auto w-full max-w-6xl pr-16 min-[1340px]:pr-0">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div>
             <p className="text-lg font-semibold">{t("footer.name")}</p>
@@ -22,8 +22,8 @@ export function Footer({ locale }: { locale: Locale }) {
                   {site.email.split("@")[1]}
                 </span>
               </a>
-              <a href={`tel:${site.phone}`} className="inline-flex items-center gap-2 transition-colors hover:text-orange" dir="ltr">
-                <Phone size={15} aria-hidden className="shrink-0" /> {site.phoneDisplay}
+              <a href={`tel:${site.phone}`} className="inline-flex items-center gap-2 transition-colors hover:text-orange">
+                <Phone size={15} aria-hidden className="shrink-0" /> <bdi dir="ltr">{site.phoneDisplay}</bdi>
               </a>
             </div>
           </div>

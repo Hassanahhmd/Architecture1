@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Check } from "lucide-react";
+import { Check, Images, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ContactCard } from "@/components/layout/contact-card";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHero } from "@/components/ui/page-hero";
 import { Section, SectionHeading } from "@/components/ui/section";
@@ -86,30 +87,31 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </p>
       </Section>
 
-      <Section tone="orange" id="contact">
-        <SectionHeading tag={t("contact.tag")} title={t("contact.title")} subtitle={t("contact.desc")} invert />
+      <Section tone="night" id="contact">
+        <SectionHeading tag={t("contact.tag")} title={t("contact.title")} subtitle={t("contact.desc")} dark />
         <ul className="grid gap-3 sm:grid-cols-2">
-          <li className="rounded-sm border border-hairline bg-paper px-4 py-3">
-            <a href={buildWhatsAppUrl(locale === "ar" ? "مرحبًا م. حسن، عايز أستشيرك في مشروع." : "Hi Hassan, I'd like to discuss a project.")} target="_blank" rel="noreferrer noopener" className="font-medium hover:text-olive">
-              WhatsApp <span dir="ltr">{site.phoneDisplay}</span>
-            </a>
+          <li>
+            <ContactCard
+              icon={MessageCircle}
+              label="WhatsApp"
+              value={site.phoneDisplay}
+              href={buildWhatsAppUrl(locale === "ar" ? "مرحبًا م. حسن، عايز أستشيرك في مشروع." : "Hi Hassan, I'd like to discuss a project.")}
+              external
+              ltr
+            />
           </li>
-          <li className="rounded-sm border border-hairline bg-paper px-4 py-3">
-            <a href={`tel:${site.phone}`} dir="ltr" className="font-medium hover:text-olive">
-              {site.phoneDisplay}
-            </a>
+          <li>
+            <ContactCard icon={Phone} label={t("contact.phone_label")} value={site.phoneDisplay} href={`tel:${site.phone}`} ltr />
           </li>
-          <li className="rounded-sm border border-hairline bg-paper px-4 py-3">
-            <a href={`mailto:${site.email}`} className="font-medium hover:text-olive">
-              {site.email}
-            </a>
+          <li>
+            <ContactCard icon={Mail} label={t("contact.email_label")} value={site.email} href={`mailto:${site.email}`} ltr />
           </li>
-          <li className="rounded-sm border border-hairline bg-paper px-4 py-3">
-            <a href={site.behance} target="_blank" rel="noreferrer noopener" className="font-medium hover:text-olive">
-              Behance
-            </a>
+          <li>
+            <ContactCard icon={Images} label={t("contact.behance_label")} value="Behance" href={site.behance} external />
           </li>
-          <li className="rounded-sm border border-hairline bg-paper px-4 py-3 text-[0.9rem]">{t("contact.loc_val")}</li>
+          <li className="sm:col-span-2">
+            <ContactCard icon={MapPin} label={t("contact.loc_label")} value={t("contact.loc_val")} />
+          </li>
         </ul>
       </Section>
     </>

@@ -440,3 +440,15 @@ test("on a phone an upright photo gets an upright frame", async ({ page }) => {
   await page.locator('main a[href*="mountain-view-stair"]').click();
   await expect.poll(shape).toBeGreaterThan(1.2);
 });
+
+test("the page closes on the night colour of the header, with the booking button in orange", async ({ page }) => {
+  const colour = (selector: string) => page.locator(selector).last().evaluate((el) => getComputedStyle(el).backgroundColor);
+  for (const path of ["/ar/", "/en/about/"]) {
+    await page.goto(path);
+    const night = await colour("header.sticky");
+    expect(await colour("main section"), path).toBe(night);
+    expect(await colour("footer"), path).toBe(night);
+  }
+  await page.goto("/ar/");
+  expect(await colour('main section a[href="/ar/book/"]')).toBe("rgb(255, 143, 58)");
+});
