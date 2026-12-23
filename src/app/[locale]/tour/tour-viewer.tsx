@@ -98,7 +98,7 @@ export function TourViewer({ locale }: { locale: string }) {
           {started ? (
             <iframe
               src={tourUrl}
-              title={t("tour.title")}
+              title={t("tour.villa_title")}
               allow="fullscreen; xr-spatial-tracking"
               className="absolute inset-0 h-full w-full"
               onLoad={() => {

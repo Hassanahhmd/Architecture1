@@ -214,6 +214,21 @@ test("tour: poster first, iframe only after start, gone after leaving the route"
   await expect(page.locator("iframe")).toHaveCount(0);
 });
 
+test("the newest tour: the host leads there from home, the film loads only on play, then he asks for a message", async ({ page }) => {
+  const films: string[] = [];
+  page.on("request", (r) => r.url().includes("/tours/") && films.push(r.url()));
+  await page.goto("/en/");
+  await page.getByRole("link", { name: "See the tour" }).click();
+  await expect(page).toHaveURL(/\/en\/tour\/#home-tour$/);
+  const stage = page.locator("#home-tour .tour-stage");
+  await expect(stage).toHaveAttribute("data-pose", "point");
+  expect(films).toEqual([]);
+  await stage.getByRole("button", { name: /Play the tour/ }).click();
+  await expect(stage).toHaveAttribute("data-pose", "phone");
+  await expect.poll(() => films.length).toBeGreaterThan(0);
+  await expect(stage.getByRole("link", { name: /Message me/ })).toHaveAttribute("href", /^https:\/\/wa\.me\/\d+\?text=/);
+});
+
 test("mobile drawer opens, lists routes and closes", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto("/en/");
