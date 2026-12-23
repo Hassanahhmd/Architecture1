@@ -1,0 +1,19 @@
+/* Full-screen presentation of the built model. */
+body.cine{overflow:hidden}
+body.cine #viewer{position:fixed;inset:0;z-index:40;background:#0d0b12;gap:0;margin:0;max-width:none}
+body.cine #screen{flex:1;min-height:0;border:0;border-radius:0}
+body.cine #c3{height:100%;min-height:0}
+body.cine #viewer>.row,body.cine #viewer>p{margin:0;padding:6px 10px;flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;scrollbar-width:none;background:#15110f}
+body.cine #viewer>.row>*{flex:0 0 auto;white-space:nowrap}
+body.cine #viewer>#modes{position:absolute;top:env(safe-area-inset-top,0);inset-inline:0;z-index:3;background:linear-gradient(#0b0911cc,transparent);padding-top:10px}
+body.cine #viewer>p.sub{font-size:11px;opacity:.7;text-align:center;white-space:nowrap}
+body.cine #refbox{display:none}
+body.cine #pad{bottom:66px}
+body.cine.touring #pad,body.cine #hint3{display:none}
+#cine-title{position:absolute;inset-inline:0;bottom:16%;text-align:center;color:#f6e7cf;font:600 30px "Cormorant Garamond","IBM Plex Sans Arabic",serif;text-shadow:0 2px 18px #000;pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
+#cine-title.on{opacity:1;transform:none}
+#cine-fade{position:absolute;inset:0;background:#0b0911;opacity:0;pointer-events:none;transition:opacity .45s}
+#cine-fade.on{opacity:1}
+#cine-bar{position:absolute;inset-inline:0;bottom:10px;display:flex;justify-content:center;gap:8px;z-index:3}
+#cine-bar button{background:#15110fd9;color:#f6e7cf;border:1px solid #d9b98c66;border-radius:99px;min-height:44px;padding:0 18px;backdrop-filter:blur(8px)}
+#cine-bar button:active{transform:scale(.96)}
