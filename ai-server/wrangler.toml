@@ -4,7 +4,7 @@ compatibility_date = "2026-12-01"
 
 [vars]
 ALLOWED_ORIGINS = "https://studio.hassanlasheen.net"
-MODEL = "gemini-flash-latest"
+MODEL = "gemini-flash-latest,gemini-3-flash-preview,gemini-flash-lite-latest"
 
 # Six readings a minute for each visitor.
 [[ratelimits]]

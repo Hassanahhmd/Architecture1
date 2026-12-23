@@ -26,7 +26,9 @@ Rules:
 
 const MAX_IMAGE_CHARS = 6_000_000; // base64, about 4.5 MB of image
 const TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
-const TIMEOUT_MS = 90_000;
+const TIMEOUT_MS = 45_000;
+// Worth trying the next model: it is retired, over quota, or overloaded.
+const TRY_NEXT = new Set([404, 429, 500, 503]);
 
 const reply = (status, body, origin) =>
   new Response(body === null ? null : JSON.stringify(body), {
@@ -56,8 +58,8 @@ const readImage = async (request) => {
   return { image, mediaType };
 };
 
-const askModel = (env, { image, mediaType }) =>
-  fetch(`https://generativelanguage.googleapis.com/v1beta/models/${env.MODEL}:generateContent`, {
+const askModel = (env, model, { image, mediaType }) =>
+  fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: "POST",
     signal: AbortSignal.timeout(TIMEOUT_MS),
     headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
@@ -66,6 +68,23 @@ const askModel = (env, { image, mediaType }) =>
       generationConfig: { responseMimeType: "application/json", temperature: 0.1 },
     }),
   });
+
+// MODEL is a comma-separated list, best first.
+const askAny = async (env, input) => {
+  let upstream;
+  for (const model of env.MODEL.split(",")) {
+    try {
+      upstream = await askModel(env, model, input);
+    } catch (error) {
+      console.error("model unavailable", model, error.name);
+      upstream = new Response("", { status: 503 });
+      continue;
+    }
+    if (upstream.ok || !TRY_NEXT.has(upstream.status)) break;
+    console.error("model unavailable", model, upstream.status);
+  }
+  return upstream;
+};
 
 export default {
   async fetch(request, env) {
@@ -84,7 +103,7 @@ export default {
     if (!env.GEMINI_API_KEY) return reply(503, { error: "not_configured" }, origin);
 
     try {
-      const upstream = await askModel(env, input);
+      const upstream = await askAny(env, input);
       if (!upstream.ok) {
         console.error("model error", upstream.status, (await upstream.text()).slice(0, 500));
         return reply(upstream.status === 429 ? 429 : 502, { error: "model" }, origin);

@@ -73,6 +73,30 @@ test("passes on the busy signal and hides other upstream errors", async () => {
   }
 });
 
+test("moves to the next model when one is busy or gone", async () => {
+  const replies = [new Response("", { status: 503 }), new Response("", { status: 404 }), ok()];
+  const { response, calls } = await withFetch(
+    () => replies.shift(),
+    () => worker.fetch(request(image), { ...env, MODEL: "first,second,third" })
+  );
+  assert.equal(response.status, 200);
+  assert.deepEqual(calls.map((c) => c.url.match(/models\/(\w+):/)[1]), ["first", "second", "third"]);
+});
+
+test("moves to the next model when one does not answer in time", async () => {
+  let calls = 0;
+  const { response } = await withFetch(
+    () => {
+      calls += 1;
+      if (calls === 1) throw new DOMException("too slow", "TimeoutError");
+      return ok();
+    },
+    () => worker.fetch(request(image), { ...env, MODEL: "first,second" })
+  );
+  assert.equal(response.status, 200);
+  assert.equal(calls, 2);
+});
+
 test("applies the per-visitor limit", async () => {
   const limited = { ...env, LIMITER: { limit: async () => ({ success: false }) } };
   const { response, calls } = await withFetch(ok, () => worker.fetch(request(image), limited));
