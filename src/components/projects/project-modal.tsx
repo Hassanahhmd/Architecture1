@@ -29,7 +29,7 @@ export default function ProjectModal({
     <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-ink/70" />
-        <Dialog.Content className="fixed inset-x-3 top-[4vh] bottom-[4vh] z-40 mx-auto flex max-w-4xl flex-col overflow-y-auto rounded-md bg-paper p-5 md:p-7">
+        <Dialog.Content data-open-project={project.slug} className="fixed inset-x-3 top-[4vh] bottom-[4vh] z-40 mx-auto flex max-w-4xl flex-col overflow-y-auto rounded-md bg-paper p-5 md:p-7">
           <div className="flex items-start justify-between gap-4">
             <div>
               <StatusBadge status={project.status} className="mb-2" />
@@ -45,6 +45,7 @@ export default function ProjectModal({
           <p className="mt-4 text-[0.9rem] leading-relaxed">{project.description[locale]}</p>
           <div className="mt-5">
             <ProjectGallery
+          slug={project.slug}
               images={project.gallery.length ? project.gallery : [project.cover]}
               alt={project.title[locale]}
               labels={{

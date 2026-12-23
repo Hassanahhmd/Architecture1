@@ -210,3 +210,30 @@ html {
   .tour-fab, .library-fab, .tour-fab-ring, .library-fab-ring { animation: none; }
   .tour-fab-ring, .library-fab-ring { opacity: 0; }
 }
+
+/* A project's picture grows from its card into the project page or window, and shrinks back (ViewTransition). */
+::view-transition-group(.picture) {
+  animation-duration: 480ms;
+  animation-timing-function: var(--ease-out-soft);
+}
+::view-transition-image-pair(.picture) {
+  overflow: clip;
+  border-radius: var(--radius-md);
+}
+::view-transition-old(.picture),
+::view-transition-new(.picture) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

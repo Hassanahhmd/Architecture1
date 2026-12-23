@@ -1,0 +1,130 @@
+/* One store in three steps: the working drawing, the design, the finished place. The section is taller than the
+   screen and its content stays put, so scrolling moves the story on. drawing-story.tsx sets the four shares (0 to 1). */
+.story {
+  --plan: 1;
+  --plan-out: 0;
+  --lines: 0;
+  --render: 0;
+  --photo: 0;
+  --scan: 0;
+  height: 290svh;
+}
+.story-pin {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  height: 100svh;
+  padding: 5.5rem 1.25rem 1.25rem;
+  overflow: hidden;
+}
+.story-frame {
+  position: relative;
+  aspect-ratio: 1;
+  max-height: 52svh;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--color-paper) 18%, transparent);
+}
+.story-layer {
+  position: absolute;
+  inset: 0;
+}
+.story-plan {
+  clip-path: inset(0 calc((1 - var(--plan)) * 100%) 0 0);
+  opacity: calc(1 - var(--plan-out));
+  scale: calc(1 + var(--plan-out) * 0.35);
+}
+.story-lines {
+  clip-path: inset(calc((1 - var(--lines)) * 100%) 0 0 0);
+}
+.story-render {
+  clip-path: inset(0 calc((1 - var(--render)) * 100%) 0 0);
+}
+.story-photo {
+  clip-path: inset(0 calc((1 - var(--photo)) * 100%) 0 0);
+}
+/* the edge of whichever picture is being uncovered */
+.story-scan {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 100%;
+  border-left: 2px solid var(--color-orange);
+  box-shadow: -14px 0 28px -8px color-mix(in srgb, var(--color-orange) 60%, transparent);
+  translate: calc(var(--scan) * 100%) 0;
+  opacity: clamp(0, var(--scan) * (1 - var(--scan)) * 40, 1);
+}
+.story-step {
+  opacity: 0.62;
+  transition: opacity 300ms ease;
+}
+.story-step[data-on="true"] {
+  opacity: 1;
+}
+.story-step-bar {
+  scale: 0 1;
+  transform-origin: 0 50%;
+  transition: scale 400ms var(--ease-out-soft);
+}
+[dir="rtl"] .story-step-bar {
+  transform-origin: 100% 50%;
+}
+.story-step[data-on="true"] .story-step-bar {
+  scale: 1 1;
+}
+
+@media (min-width: 1024px) {
+  .story-pin {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+    align-items: center;
+    gap: 3.5rem;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding: 6rem 2.5rem 2rem;
+  }
+  .story-frame {
+    order: 2;
+    aspect-ratio: 3 / 2;
+    max-height: calc(100svh - 9rem);
+  }
+}
+
+/* Less motion: one screen, and the three steps are pressed instead of scrolled. */
+@media (prefers-reduced-motion: reduce) {
+  .story {
+    height: auto;
+  }
+  .story-pin {
+    position: static;
+    height: auto;
+    padding-block: 3.5rem;
+  }
+}
+
+/* No JavaScript: the three pictures one after the other. */
+@media (scripting: none) {
+  .story,
+  .story-pin {
+    height: auto;
+  }
+  .story-pin {
+    position: static;
+  }
+  .story-frame {
+    display: grid;
+    aspect-ratio: auto;
+    max-height: none;
+  }
+  .story-layer {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    clip-path: none;
+  }
+  .story-lines,
+  .story-scan {
+    display: none;
+  }
+}

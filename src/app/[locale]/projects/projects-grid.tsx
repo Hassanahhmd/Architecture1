@@ -1,9 +1,8 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, ViewTransition, type ComponentProps, type ComponentType, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { useTranslations } from "next-intl";
 import {
@@ -15,12 +14,18 @@ import {
 import { StatusBadge } from "@/components/projects/status-badge";
 import { ModalSkeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/cn";
+import { morphPicture } from "@/lib/picture-morph";
 import type { Locale } from "@/i18n/routing";
 
-const ProjectModal = dynamic(() => import("@/components/projects/project-modal"), { ssr: false, loading: ModalSkeleton });
+const loadModal = () => import("@/components/projects/project-modal");
+type ProjectModalProps = ComponentProps<Awaited<ReturnType<typeof loadModal>>["default"]>;
 
 /** The first card is what a phone paints largest, so its picture goes ahead of the rest. */
 const firstPicture = { loading: "eager", fetchPriority: "high" } as const;
+
+/** The picture on show in the open project window, and the picture on a project's card. */
+const windowPicture = () => document.querySelector<HTMLElement>("[role=dialog] [data-picture]");
+const cardPicture = (slug: string) => document.querySelector<HTMLElement>(`[data-card-picture="${slug}"]`);
 
 type Filter = ProjectCategory | "all";
 
@@ -46,6 +51,11 @@ export function ProjectsGrid({
   const [filter, setFilter] = useState<Filter>(initialFilter);
   const [showAll, setShowAll] = useState(false);
   const [openSlug, setOpenSlug] = useState<string | null>(null);
+  // the window's code comes when a card is pointed at, so it is usually here before the press
+  const [ProjectModal, setProjectModal] = useState<ComponentType<ProjectModalProps> | null>(null);
+  const wantModal = () => {
+    if (!ProjectModal) loadModal().then((module) => setProjectModal(() => module.default), () => {});
+  };
   const pushed = useRef(false);
   const grid = useRef<HTMLUListElement>(null);
 
@@ -54,13 +64,32 @@ export function ProjectsGrid({
       const slug = new URLSearchParams(window.location.search).get("project");
       setOpenSlug(slug && projects.some((p) => p.slug === slug) ? slug : null);
     };
+    // Back closes the window: its picture shrinks into the card it came from
+    const step = () => {
+      const open = document.querySelector<HTMLElement>("[data-open-project]")?.dataset.openProject;
+      morphPicture(open ? windowPicture() : null, () => flushSync(sync), () => (open ? cardPicture(open) : null));
+    };
     const id = requestAnimationFrame(sync);
-    window.addEventListener("popstate", sync);
+    window.addEventListener("popstate", step);
     return () => {
       cancelAnimationFrame(id);
-      window.removeEventListener("popstate", sync);
+      window.removeEventListener("popstate", step);
     };
   }, []);
+
+  useEffect(() => {
+    if (!openSlug || ProjectModal) return;
+    let wanted = true;
+    loadModal().then(
+      (module) => wanted && setProjectModal(() => module.default),
+      // the code did not arrive, so a full load is the way out, not another client navigation
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      () => wanted && window.location.assign(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/${locale}/projects/${openSlug}/`),
+    );
+    return () => {
+      wanted = false;
+    };
+  }, [openSlug, ProjectModal, locale]);
 
   const openProject = (event: MouseEvent<HTMLAnchorElement>, slug: string) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -69,7 +98,7 @@ export function ProjectsGrid({
     url.searchParams.set("project", slug);
     window.history.pushState(null, "", url);
     pushed.current = true;
-    setOpenSlug(slug);
+    morphPicture(cardPicture(slug), () => flushSync(() => setOpenSlug(slug)), windowPicture);
   };
 
   const closeProject = () => {
@@ -140,17 +169,21 @@ export function ProjectsGrid({
                   href={`/${locale}/projects/${project.slug}`}
                   className="block w-full text-start"
                   data-in-place
+                  onPointerEnter={wantModal}
+                  onFocus={wantModal}
                   onClick={(event) => openProject(event, project.slug)}
                 >
-                  <div className="skeleton relative aspect-4/3 w-full overflow-hidden bg-sand">
-                    <Image
-                      src={project.cover}
-                      alt={project.title[locale]}
-                      fill
-                      {...(index === 0 ? firstPicture : undefined)}
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.05]"
-                    />
+                  <div data-card-picture={project.slug} className="skeleton relative aspect-4/3 w-full overflow-hidden bg-sand">
+                    <ViewTransition name={openSlug === project.slug ? undefined : `project-${project.slug}`} share="picture" default="none">
+                      <Image
+                        src={project.cover}
+                        alt={project.title[locale]}
+                        fill
+                        {...(index === 0 ? firstPicture : undefined)}
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.05]"
+                      />
+                    </ViewTransition>
                     <span className="absolute top-3 start-3 rounded-xs bg-orange px-2 py-1 text-[0.72rem] font-medium text-navy-dark">
                       {t(labels[project.category])}
                     </span>
@@ -199,7 +232,7 @@ export function ProjectsGrid({
           </button>
         </p>
       ) : null}
-      {openSlug && <ProjectModal slug={openSlug} locale={locale} onClose={closeProject} />}
+      {openSlug && (ProjectModal ? <ProjectModal slug={openSlug} locale={locale} onClose={closeProject} /> : <ModalSkeleton />)}
     </>
   );
 }

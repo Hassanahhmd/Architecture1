@@ -56,6 +56,7 @@ export default async function ProjectPage({
 
       <div className="mt-8">
         <ProjectGallery
+          slug={project.slug}
           images={project.gallery.length ? project.gallery : [project.cover]}
           alt={project.title[l]}
           labels={{
