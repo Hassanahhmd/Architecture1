@@ -1,0 +1,602 @@
+/* The architect by the gate and the camera that moves in on him. His feet are at (868, 548) of the 2000x800 street. */
+.meet {
+  --person-x: 43.4%;
+  --person-y: 68.5%;
+  /* where the camera leaves him: his middle across, his feet down */
+  --stand-x: 50%;
+  --stand-y: 91%;
+  --near: 6.4;
+  --close-up: 8.4;
+  position: relative;
+  overflow: hidden;
+}
+.meet-camera {
+  position: relative;
+  transform-origin: var(--person-x) var(--person-y);
+  transition: transform 1.4s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.meet[data-open] .meet-camera {
+  transform: translate(calc(50% - var(--person-x)), calc(var(--stand-y) - var(--person-y))) scale(var(--near));
+}
+.meet[data-stage="ready"] .meet-camera {
+  transform: translate(calc(var(--stand-x) - var(--person-x)), calc(var(--stand-y) - var(--person-y))) scale(var(--close-up));
+}
+/* the same box as .night-world: phones look at a window of the street */
+.meet-street {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  direction: ltr;
+  pointer-events: none;
+}
+/* the street steps back behind him while he speaks */
+.meet-dim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(9% 22% at 43.4% 62%, color-mix(in srgb, var(--color-night) 30%, transparent), color-mix(in srgb, var(--color-night) 86%, transparent));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+.meet[data-stage="ready"] .meet-dim {
+  opacity: 1;
+}
+.meet-person {
+  position: absolute;
+  top: 60.5%;
+  left: 43.4%;
+  display: grid;
+  width: max(2.6cqw, 44px);
+  height: 7.7%;
+  transform: translateX(-50%);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.meet-person::after {
+  /* a finger needs more room than he takes */
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+.meet-person:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+/* Every pose shares this box, a little taller than he is. One pose shows at a time and the stage decides which. */
+.meet-cast {
+  position: absolute;
+  bottom: -4.1%;
+  left: 50%;
+  height: 112.8%;
+  aspect-ratio: 420 / 660;
+  transform: translateX(-50%);
+}
+.meet-pose {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  visibility: hidden;
+  transform-origin: 50% 96.4%;
+}
+.meet:is([data-stage="street"], [data-stage="coming"]) .meet-idle,
+.meet[data-stage="caught"] .meet-caught,
+.meet[data-stage="tie"] .meet-tie,
+.meet[data-stage="ahem"] .meet-ahem,
+.meet[data-stage="ready"] :is(.meet-ready, .meet-hand) {
+  visibility: visible;
+}
+.meet-idle {
+  animation: meet-breath 2.6s ease-in-out infinite alternate;
+}
+/* he shoots up and hangs there for a moment, as cartoons do, before the ground remembers him */
+.meet[data-stage="caught"] .meet-caught {
+  animation: meet-jump 1.7s linear both;
+}
+.meet[data-stage="tie"] .meet-tie {
+  animation: meet-fix 1.5s ease-in-out both;
+}
+.meet[data-stage="ahem"] .meet-ahem {
+  animation: meet-cough 1s ease-in-out both;
+}
+.meet[data-stage="ready"] .meet-ready {
+  animation: meet-proud 0.7s var(--ease-out-soft) both;
+}
+.meet[data-stage="ready"] .meet-hand {
+  transform-origin: 23.6% 31.2%;
+  animation: meet-wave 0.62s ease-in-out 0.25s 6 alternate;
+}
+/* his shadow on the pavement, small while he is in the air */
+.meet-cast::before {
+  content: "";
+  position: absolute;
+  bottom: 1.4%;
+  left: 18%;
+  width: 64%;
+  height: 4.6%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-night) 78%, transparent), transparent);
+}
+.meet[data-stage="caught"] .meet-cast::before {
+  animation: meet-shadow 1.7s linear both;
+}
+/* the drawings slip from his hand, bounce, and stay on the ground */
+.meet-roll {
+  position: absolute;
+  top: 43.9%;
+  left: 69.8%;
+  width: 21.9%;
+  max-width: none;
+  height: auto;
+  visibility: hidden;
+  transform: translateY(242%) rotate(59deg);
+}
+.meet:is([data-stage="caught"], [data-stage="tie"], [data-stage="ahem"], [data-stage="ready"]) .meet-roll {
+  visibility: visible;
+}
+.meet[data-stage="caught"] .meet-roll {
+  animation: meet-drop 1.5s both;
+}
+.meet-glow {
+  position: absolute;
+  inset: -45% -30% -14%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-sun) 80%, transparent), transparent);
+  animation: meet-breathe 2.8s ease-in-out infinite alternate;
+}
+.meet-spark {
+  position: absolute;
+  top: 2%;
+  left: calc(50% + 0.35cqw);
+  width: max(0.9cqw, 11px);
+  aspect-ratio: 1;
+  background: var(--color-paper);
+  clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+  animation: meet-spark 3.4s ease-in-out infinite;
+}
+.meet-tag {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--color-sun) 60%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-night) 86%, transparent);
+  color: var(--color-paper);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  /* back only when the camera is back */
+  transition: opacity 0.4s ease 1.3s;
+}
+.meet-person:hover .meet-tag {
+  color: var(--color-sun);
+}
+.meet[data-open] :is(.meet-tag, .meet-spark) {
+  opacity: 0;
+  animation: none;
+  transition: opacity 0.2s ease;
+}
+/* only him: the buttons and the link of the scene step aside */
+.meet + div {
+  transition:
+    opacity 0.4s ease,
+    visibility 0s;
+}
+.meet[data-open] + div {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.4s ease,
+    visibility 0s 0.4s;
+}
+/* the light of the page rests while he speaks */
+section:has(.meet[data-open]) > .sun {
+  opacity: 0;
+}
+section > .sun {
+  transition: opacity 0.6s ease;
+}
+
+/* What he says, over his head where the camera leaves him. */
+.meet-words {
+  position: absolute;
+  bottom: 63%;
+  left: 50%;
+  z-index: 1;
+  max-width: 80vw;
+  padding: 0.5rem 1.1rem;
+  border-radius: 1.1rem;
+  background: var(--color-paper);
+  color: var(--color-night);
+  font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transform-origin: 0 120%;
+  animation: meet-say 0.3s var(--ease-out-soft) backwards;
+  pointer-events: none;
+}
+/* room for the jump */
+.meet[data-stage="caught"] .meet-words {
+  bottom: 72%;
+}
+.meet-words::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: calc(50% - 7px);
+  border: 7px solid transparent;
+  border-block-start-color: var(--color-paper);
+  border-block-end: 0;
+}
+/* melts the close view into the page above it */
+.meet::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 34%;
+  background: linear-gradient(to bottom, var(--color-night) 12%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+.meet[data-open]::before {
+  opacity: 1;
+}
+
+.meet-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 91%;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: clamp(1rem, 3vw, 2.75rem);
+  padding-inline: clamp(1rem, 5vw, 5rem);
+  color: var(--color-paper);
+  visibility: hidden;
+}
+.meet[data-open] .meet-panel {
+  visibility: visible;
+}
+/* the arch of his portrait at the top of the page, drawn around him from the ground up */
+.meet-arch,
+.meet-arch::before {
+  border: 1px solid color-mix(in srgb, var(--color-paper) 45%, transparent);
+  border-block-end: 0;
+  border-radius: 999px 999px 0 0;
+}
+.meet-arch {
+  position: relative;
+  grid-column: 2;
+  width: min(23.5vw, 340px);
+  height: 82%;
+  opacity: 0;
+  transform: scale(0.3);
+  transform-origin: 50% 100%;
+}
+.meet-arch::before {
+  content: "";
+  position: absolute;
+  inset: 9px 9px 0;
+  border-color: color-mix(in srgb, var(--color-orange) 75%, transparent);
+}
+.meet[data-stage="ready"] .meet-arch {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 1.2s var(--ease-out-soft) 0.2s,
+    opacity 0.6s ease 0.2s;
+}
+.meet-text {
+  grid-column: 3;
+  align-self: center;
+  max-width: 24rem;
+}
+.meet-text > * {
+  transform: translateY(16px);
+  opacity: 0;
+}
+.meet[data-stage="ready"] .meet-text > * {
+  transform: none;
+  opacity: 1;
+  transition:
+    transform 0.7s var(--ease-out-soft) var(--wait),
+    opacity 0.7s ease var(--wait);
+}
+.meet-name {
+  --wait: 0.55s;
+  font-size: clamp(1.35rem, 3vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.meet-role {
+  --wait: 0.70s;
+  color: var(--color-orange);
+}
+.meet-line {
+  --wait: 0.85s;
+  margin-top: 0.7rem;
+  line-height: 1.7;
+}
+.meet-facts {
+  --wait: 1.00s;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+}
+.meet-facts li {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--color-paper) 28%, transparent);
+  border-radius: 999px;
+}
+.meet-close {
+  position: absolute;
+  inset-block-start: clamp(0.75rem, 11%, 4rem);
+  inset-inline-start: clamp(0.75rem, 4vw, 3rem);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, var(--color-paper) 35%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-night) 70%, transparent);
+  color: var(--color-paper);
+  cursor: pointer;
+  visibility: hidden;
+  opacity: 0;
+}
+.meet[data-open] .meet-close {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.5s ease 0.6s;
+}
+.meet-close:hover {
+  border-color: var(--color-orange);
+  color: var(--color-orange);
+}
+
+@keyframes meet-breath {
+  to {
+    transform: scale(1.004, 1.008);
+  }
+}
+@keyframes meet-jump {
+  0% {
+    transform: translateY(4%) scale(1.12, 0.84);
+    animation-timing-function: cubic-bezier(0.1, 0.7, 0.2, 1);
+  }
+  16% {
+    transform: translateY(-13%) scale(0.94, 1.08);
+  }
+  24% {
+    transform: translateY(-12%) rotate(-2deg);
+  }
+  34% {
+    transform: translateY(-12.6%) rotate(2deg);
+  }
+  44% {
+    transform: translateY(-12%) rotate(-2deg);
+  }
+  54% {
+    transform: translateY(-12.6%) rotate(1.5deg);
+  }
+  66%,
+  88% {
+    transform: translateY(-12.4%);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  100% {
+    transform: translateY(3%) scale(0.97, 1.05);
+  }
+}
+@keyframes meet-shadow {
+  0%,
+  100% {
+    transform: none;
+  }
+  16%,
+  88% {
+    transform: scale(0.62);
+    opacity: 0.6;
+  }
+}
+@keyframes meet-drop {
+  0% {
+    transform: translate(-60%, -30%) rotate(-40deg);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
+  }
+  20% {
+    transform: translate(-10%, -75%) rotate(60deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  58% {
+    transform: translateY(242%) rotate(405deg);
+    animation-timing-function: cubic-bezier(0.1, 0.5, 0.4, 1);
+  }
+  72% {
+    transform: translateY(196%) rotate(428deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  86%,
+  100% {
+    transform: translateY(242%) rotate(419deg);
+  }
+}
+@keyframes meet-fix {
+  0% {
+    transform: scale(1.1, 0.88);
+  }
+  14% {
+    transform: scale(0.98, 1.03);
+  }
+  24%,
+  100% {
+    transform: none;
+  }
+  38% {
+    transform: rotate(-1.6deg);
+  }
+  52% {
+    transform: rotate(1.6deg);
+  }
+  66% {
+    transform: rotate(-1.2deg);
+  }
+  82% {
+    transform: scale(1.01, 0.985);
+  }
+}
+@keyframes meet-cough {
+  0% {
+    transform: scale(1.02, 0.98);
+  }
+  15%,
+  45%,
+  75%,
+  100% {
+    transform: none;
+  }
+  30%,
+  60% {
+    transform: scale(1.025, 0.965) rotate(1deg);
+  }
+}
+@keyframes meet-proud {
+  0% {
+    transform: scale(1.05, 0.94);
+  }
+  45% {
+    transform: scale(0.985, 1.02);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes meet-wave {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(13deg);
+  }
+}
+@keyframes meet-say {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.7);
+  }
+}
+@keyframes meet-breathe {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.85;
+  }
+}
+@keyframes meet-spark {
+  0%,
+  55%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+/* tablets: the street is low, so what he says is smaller */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .meet-text {
+    align-self: end;
+    padding-block-end: 0.5rem;
+    font-size: 0.85rem;
+  }
+  .meet-name {
+    font-size: 1.3rem;
+  }
+  .meet-line {
+    margin-top: 0.35rem;
+    line-height: 1.55;
+  }
+  .meet-facts {
+    gap: 0.3rem;
+    margin-top: 0.5rem;
+    font-size: 0.72rem;
+  }
+  .meet-facts li {
+    padding: 0.1rem 0.55rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .meet-words {
+    bottom: 68%;
+  }
+  .meet[data-stage="caught"] .meet-words {
+    bottom: 77%;
+  }
+  .meet {
+    --person-x: 32.63%;
+    --person-y: 70.96%;
+    --stand-x: 23%;
+    --near: 6.6;
+    --close-up: 6.6;
+  }
+  .meet:dir(rtl) {
+    --stand-x: 77%;
+  }
+  .meet-street {
+    inset: auto;
+    top: -4.11%;
+    left: -81.58%;
+    width: 263.16%;
+    height: 109.59%;
+  }
+  .meet-dim {
+    background: radial-gradient(18% 24% at 32.6% 64%, color-mix(in srgb, var(--color-night) 30%, transparent), color-mix(in srgb, var(--color-night) 86%, transparent));
+  }
+  .meet-panel {
+    grid-template-columns: 38vw 1fr;
+    gap: 0.75rem;
+    padding-inline: 4vw 0.75rem;
+  }
+  .meet-arch {
+    grid-column: 1;
+    width: 38vw;
+    height: 71%;
+  }
+  .meet-text {
+    grid-column: 2;
+    padding-block-start: 1.5rem;
+  }
+  .meet-line {
+    margin-top: 0.4rem;
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+  .meet-facts {
+    margin-top: 0.6rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meet *,
+  .meet::before,
+  .meet[data-open] * {
+    animation: none !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}

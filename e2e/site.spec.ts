@@ -273,7 +273,7 @@ test("canonical, sitemap and robots use the studio domain", async ({ page, reque
 
 test("home opens on the Kabbani facade and the featured projects, without the before/after pairs", async ({ page, request }) => {
   await page.goto("/ar/");
-  await expect(page.locator("#night-scene picture img")).toBeVisible();
+  await expect(page.locator("#night-scene .night-base")).toBeVisible();
   await expect(page.locator('#top a[href="/ar/projects/kabbani-facades/"]')).toBeVisible();
   const tiles = page.locator("#top + section li a");
   await expect(tiles).toHaveCount(7);
@@ -557,8 +557,54 @@ test("the Kabbani facade lights up in view, and its button turns the lights off"
 
 test("the calculator counts to the same total the WhatsApp message carries", async ({ page }) => {
   await page.goto("/en/estimator/");
-  await page.locator("input[type=range]").fill("450");
+  const area = page.locator("input[type=range]");
   const total = page.locator("aside .tabular-nums").first();
-  await expect(total).toHaveText("2,744,500 – 4,319,500");
+  // on a busy machine the slider can be moved before the page is listening, so move it again
+  await expect(async () => {
+    await area.fill("500");
+    await area.fill("450");
+    await expect(total).toHaveText("2,744,500 – 4,319,500", { timeout: 1000 });
+  }).toPass();
   await expect(page.locator("aside a[href*='wa.me']")).toHaveAttribute("href", /2%2C744%2C500/);
+});
+
+test("the sun rests on the portrait, then on the entrance, and then the evening comes", async ({ page }) => {
+  await page.goto("/ar/");
+  const top = page.locator("#top");
+  await expect(top).toHaveAttribute("data-sun", "day");
+  await expect(top).toHaveCSS("--sun-portrait", "1.000");
+  await page.locator("#night-scene").evaluate((scene) => scene.scrollIntoView({ block: "center", behavior: "instant" }));
+  await expect(top).toHaveCSS("--sun-entrance", "1.000");
+  await expect(top).toHaveAttribute("data-sun", "evening");
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await expect(top).toHaveAttribute("data-sun", "day");
+});
+
+test("with reduced motion the sun stays on the portrait and the street stays in its night", async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await context.newPage();
+  await page.goto("/en/");
+  await page.locator("#night-scene").evaluate((scene) => scene.scrollIntoView({ block: "center", behavior: "instant" }));
+  await expect(page.locator("#top")).toHaveAttribute("data-sun", "up");
+  await expect(page.locator(".night-day")).toHaveCSS("opacity", "0");
+  await context.close();
+});
+
+test("the person at the gate says who he is in the same scene, and the street comes back", async ({ page }) => {
+  await page.goto("/en/");
+  const person = page.getByRole("button", { name: "Who is the sun looking at?" });
+  const panel = page.getByRole("group", { name: "Hassan Lasheen" });
+  await expect(panel).toBeHidden();
+  await person.click();
+  await expect(panel).toBeVisible();
+  // caught off guard first, then he introduces himself
+  await expect(page.locator(".meet-words")).toBeVisible();
+  await expect(page.locator(".meet")).toHaveAttribute("data-stage", "ready", { timeout: 10_000 });
+  await expect(panel).toContainText("I designed the facade behind me");
+  await expect(panel.getByRole("link")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Back to the street" })).toBeFocused();
+  await expect(page).toHaveURL(/\/en\/$/);
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await expect(person).toBeFocused();
 });

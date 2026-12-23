@@ -36,5 +36,16 @@
     "days": "45 days",
     "detail": "Arches, wood and stone, electrical and HVAC coordination",
     "renders": "Design renders, built photos inside"
+  },
+  "meet": {
+    "ask": "Who is the sun looking at?",
+    "caught": "Whoa! You can see me from there?",
+    "tie": "One second, fixing my tie…",
+    "ahem": "Ahem. All set.",
+    "close": "Back to the street",
+    "line": "I designed the facade behind me. I stay with you from the first line until you get the key.",
+    "work": "Apartments, villas and shops",
+    "cities": "Cairo and Riyadh",
+    "service": "Design and build"
   }
 }

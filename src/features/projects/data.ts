@@ -14,8 +14,8 @@ export type BeforeAfterPair = { before: string; after: string; width: number; he
 /** A spot on a picture, in percent of its width and height. */
 export type PictureNote = { x: number; y: number; text: Localized };
 
-/** The same view at dusk and at night, both with the same proportions. */
-export type FacadeLighting = { dusk: string; night: string; width: number; height: number };
+/** The same view by day and at night, both with the same proportions. */
+export type FacadeLighting = { day: string; night: string; width: number; height: number };
 
 export type Project = {
   slug: string;
@@ -62,6 +62,12 @@ export const projects: Project[] = [
         { "x": 17, "y": 48, "text": { "ar": "طوب ظاهر على جوانب الأقواس", "en": "Exposed brick on the sides of the arches" } },
         { "x": 50, "y": 34, "text": { "ar": "جدارية مطبوعة خلف منطقة الجلوس", "en": "A printed mural behind the lounge" } },
         { "x": 63, "y": 11, "text": { "ar": "إضاءة مخفية بطول السقف", "en": "Concealed lighting along the ceiling" } }
+      ],
+      "/images/projects/mivida-built-01-arches.webp": [
+        { "x": 45, "y": 74, "text": { "ar": "أرضية بشكل التيرازو", "en": "Terrazzo-look flooring" } },
+        { "x": 31, "y": 19, "text": { "ar": "طوب ظاهر من تحت البياض", "en": "Brick left showing through the plaster" } },
+        { "x": 41, "y": 24, "text": { "ar": "جدارية مطبوعة جوه القوس", "en": "A printed mural set inside the arch" } },
+        { "x": 54, "y": 40, "text": { "ar": "برافان بيفصل القعدة عن السفرة", "en": "A screen between the lounge and the dining side" } }
       ]
     },
     "gallery": [
@@ -112,10 +118,15 @@ export const projects: Project[] = [
         { "x": 69, "y": 55, "text": { "ar": "مداخل بارزة متكررة بتجليد حجري دافئ", "en": "A rhythm of projecting entrances clad in warm stone" } },
         { "x": 45, "y": 72, "text": { "ar": "ممشى أمامي مزروع", "en": "A planted promenade in front" } },
         { "x": 33, "y": 76, "text": { "ar": "سور زجاجي بين الممشى والشارع", "en": "A glass boundary wall between the promenade and the street" } }
+      ],
+      "/images/projects/kabbani-entrance.webp": [
+        { "x": 25, "y": 33, "text": { "ar": "زجاج بارتفاع المبنى يكشف المعروضات", "en": "Full-height glazing that shows the displays" } },
+        { "x": 49, "y": 50, "text": { "ar": "أعمدة بإضاءة من فوق ومن تحت", "en": "Piers lit from above and below" } },
+        { "x": 68, "y": 68, "text": { "ar": "مدخل بارز بتجليد حجري", "en": "A projecting entrance clad in stone" } }
       ]
     },
     "lighting": {
-      "dusk": "/images/projects/kabbani-front-dusk.webp",
+      "day": "/images/projects/kabbani-front-day.webp",
       "night": "/images/projects/kabbani-front.webp",
       "width": 1600,
       "height": 900

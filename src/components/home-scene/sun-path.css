@@ -1,0 +1,126 @@
+/* The shaft of sun over the home opening. Its place is written by sun-path.tsx; without a script there is no shaft. */
+.sun {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* the page reads right to left in Arabic, the sun does not */
+  direction: ltr;
+}
+.sun-glow {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: min(78vw, 1100px);
+  height: 620px;
+  background: radial-gradient(70% 90% at 12% 0%, color-mix(in srgb, var(--color-sun) 15%, transparent), color-mix(in srgb, var(--color-orange) 4%, transparent) 52%, transparent 78%);
+  opacity: 0;
+}
+/* 100px wide and scaled to its target. Its foot stands a little below the spot it lights.
+   Three soft threads of light: they come down one after another, and melt away the way they were going. */
+.sun-beam {
+  position: absolute;
+  top: -1500px;
+  left: -50px;
+  width: 100px;
+  height: 1640px;
+  transform-origin: 50% 1500px;
+}
+[data-sun] .sun-beam {
+  opacity: var(--sun-beam, 1);
+}
+.sun-beam i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 46%;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--color-sun) 9%, transparent) 50%, color-mix(in srgb, var(--color-sun) 20%, transparent) 86%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 50%, transparent);
+  transform: translateY(-46%) scaleX(0.3);
+  opacity: 0;
+  transition:
+    transform 2.6s var(--ease-out-soft) var(--wait, 0s),
+    opacity 2.2s ease var(--wait, 0s);
+}
+.sun-beam i:nth-child(2) {
+  left: 25%;
+  width: 58%;
+  --wait: 0.35s;
+}
+.sun-beam i:nth-child(3) {
+  left: 62%;
+  width: 38%;
+  --wait: 0.7s;
+}
+[data-sun] .sun-beam i {
+  transform: none;
+  opacity: 1;
+}
+[data-sun="evening"] .sun-beam i {
+  transform: translateY(12%) scaleX(0.3);
+  opacity: 0;
+}
+[data-sun] .sun-glow {
+  opacity: var(--sun-portrait, 1);
+  animation: sun-rise 2.8s ease backwards;
+}
+@keyframes sun-rise {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The same light on him: warm on the side it comes from. The mask is his own outline. */
+.hero-portrait.hero-sunlit {
+  aspect-ratio: 502 / 436;
+  background: linear-gradient(112deg, var(--color-sun) 14%, color-mix(in srgb, var(--color-sun) 45%, transparent) 44%, transparent 66%);
+  mask: url("/images/hero/hassan-bust.webp") 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: soft-light;
+  filter: none;
+  opacity: 0;
+}
+[data-sun] .hero-sunlit {
+  opacity: var(--sun-portrait, 1);
+  transition: translate 500ms var(--ease-out-soft), opacity 300ms ease;
+  animation: sun-rise 2.4s 0.9s ease backwards;
+}
+
+/* The street before its evening */
+.night-day {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+.night-day > picture > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.night-sun {
+  position: absolute;
+  top: 16.25%;
+  left: 28%;
+  width: 27%;
+  max-width: none;
+  height: 61.25%;
+  mix-blend-mode: screen;
+  opacity: var(--sun-entrance, 0);
+}
+[data-sun="day"] .night-day {
+  opacity: 1;
+  transition: none;
+}
+/* the lamps catch when the evening comes, not before */
+[data-sun="day"] .night-dark {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sun-beam i,
+  .night-day {
+    transition: none;
+  }
+  .sun-glow,
+  .hero-portrait.hero-sunlit {
+    animation: none !important;
+  }
+}

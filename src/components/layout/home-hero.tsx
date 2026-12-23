@@ -1,14 +1,17 @@
 import { useTranslations } from "next-intl";
 import { ArrowUpRight, BadgeCheck, Box, Calculator, LayoutGrid } from "lucide-react";
-import { NightScene } from "@/components/home-scene/night-scene";
+import { NightScene, sceneId } from "@/components/home-scene/night-scene";
 import { SoundButton } from "@/components/home-scene/sound-button";
-import { HeroIdentity } from "@/components/layout/hero-identity";
+import { SunPath } from "@/components/home-scene/sun-path";
+import { HeroIdentity, stageId } from "@/components/layout/hero-identity";
 import { MividaProof } from "@/components/layout/mivida-proof";
 import { ButtonLink } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/cn";
 import { site } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
+
+const sectionId = "top";
 
 /** Call-to-action buttons share one size so the grid reads as a set. */
 const heroCta = "h-12 w-full whitespace-nowrap max-sm:!px-2 max-sm:!text-[0.88rem] lg:!px-2 lg:!text-[0.9rem]";
@@ -18,7 +21,7 @@ const heroCta = "h-12 w-full whitespace-nowrap max-sm:!px-2 max-sm:!text-[0.88re
 export function HomeHero({ locale }: { locale: Locale }) {
   const t = useTranslations();
   return (
-    <section id="top" className="night-stars relative overflow-hidden bg-night text-paper">
+    <section id={sectionId} className="night-stars relative overflow-hidden bg-night text-paper">
       <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-x-12 gap-y-6 px-5 pt-8 md:px-10 md:pt-8 lg:grid-cols-2 lg:items-center">
         {/* above the stage, which slides up under this row on wide screens */}
         <div className="relative z-10 flex items-center justify-between gap-3 lg:col-span-2">
@@ -59,6 +62,7 @@ export function HomeHero({ locale }: { locale: Locale }) {
       </div>
 
       <NightScene locale={locale} />
+      <SunPath sectionId={sectionId} stageId={stageId} sceneId={sceneId} />
     </section>
   );
 }

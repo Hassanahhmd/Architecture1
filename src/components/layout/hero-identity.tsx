@@ -5,7 +5,7 @@ import type { Locale } from "@/i18n/routing";
 import { HeroDepth } from "./hero-depth";
 import "./hero-identity.css";
 
-const stageId = "hero-stage";
+export const stageId = "hero-stage";
 
 /** Height of each drafted word in its 1000-unit wide drawing. */
 const wordHeight: Record<Locale, number> = { en: 252, ar: 287 };
@@ -32,6 +32,7 @@ export function HeroIdentity({ locale, children }: { locale: Locale; children: R
       />
       <div className="hero-frame hero-figure">
         <Image src="/images/hero/hassan-bust.webp" alt="" width={502} height={436} loading="eager" fetchPriority="high" sizes="440px" className="hero-portrait" />
+        <span className="hero-portrait hero-sunlit" />
       </div>
       <div className="hero-text">
         <h1 className="hero-name">{t("name")}</h1>
