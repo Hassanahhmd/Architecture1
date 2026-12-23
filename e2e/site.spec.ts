@@ -499,6 +499,16 @@ test("with less motion the drawing story is one screen, and its steps are presse
   await expect(story.locator(".story-step").nth(2)).toHaveAttribute("data-on", "true");
 });
 
+test("on a phone held sideways the whole drawing story can be reached", async ({ browser }) => {
+  const page = await (await browser.newContext({ viewport: { width: 844, height: 390 } })).newPage();
+  await page.goto("/ar/");
+  const link = page.locator(".story a");
+  await link.scrollIntoViewIfNeeded();
+  await expect(link).toBeInViewport({ ratio: 1 });
+  await page.locator(".story-step").nth(1).getByRole("button").click();
+  await expect(page.locator(".story-step").nth(1)).toHaveAttribute("data-on", "true");
+});
+
 test("a project's picture grows from its card into the window and back", async ({ page }) => {
   await page.goto("/en/projects/");
   await page.evaluate(() => {

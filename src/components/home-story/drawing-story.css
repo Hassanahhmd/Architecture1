@@ -92,8 +92,9 @@
   }
 }
 
-/* Less motion: one screen, and the three steps are pressed instead of scrolled. */
-@media (prefers-reduced-motion: reduce) {
+/* Less motion, or a screen too short to hold it all (a phone on its side): the content is not pinned, and the
+   three steps are pressed instead of scrolled. The same condition as PRESSED in drawing-story.tsx. */
+@media (prefers-reduced-motion: reduce), (max-height: 600px) {
   .story {
     height: auto;
   }

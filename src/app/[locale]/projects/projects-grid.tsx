@@ -65,7 +65,8 @@ export function ProjectsGrid({
       setOpenSlug(slug && projects.some((p) => p.slug === slug) ? slug : null);
     };
     // Back closes the window: its picture shrinks into the card it came from
-    const step = () => {
+    const step = (event: PopStateEvent) => {
+      if (event.hasUAVisualTransition) return sync(); // the browser already animated a swipe back
       const open = document.querySelector<HTMLElement>("[data-open-project]")?.dataset.openProject;
       morphPicture(open ? windowPicture() : null, () => flushSync(sync), () => (open ? cardPicture(open) : null));
     };
@@ -82,9 +83,8 @@ export function ProjectsGrid({
     let wanted = true;
     loadModal().then(
       (module) => wanted && setProjectModal(() => module.default),
-      // the code did not arrive, so a full load is the way out, not another client navigation
-      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-      () => wanted && window.location.assign(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/${locale}/projects/${openSlug}/`),
+      // the code did not arrive, so a full load is the way out; it replaces ?project= so Back still leaves
+      () => wanted && window.location.replace(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/${locale}/projects/${openSlug}/`),
     );
     return () => {
       wanted = false;

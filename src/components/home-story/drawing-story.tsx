@@ -10,6 +10,8 @@ import { cn } from "@/lib/cn";
 import type { Locale } from "@/i18n/routing";
 
 const PICTURES = "/images/projects/";
+/** When the steps are pressed instead of scrolled. The same condition as in drawing-story.css. */
+const PRESSED = "(prefers-reduced-motion: reduce), (max-height: 600px)";
 const steps = ["plan", "design", "built"] as const;
 /** Where each step stands complete, as a share of the whole scroll. */
 const STEP_AT = [0.27, 0.7, 1];
@@ -42,7 +44,8 @@ export function DrawingStory({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     const node = root.current;
-    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!node) return;
+    const pressed = window.matchMedia(PRESSED);
     let shown = -1;
     let frame = 0;
 
@@ -52,6 +55,8 @@ export function DrawingStory({ locale }: { locale: Locale }) {
       return share(early - box.top, 0, box.height - window.innerHeight + early);
     };
     const move = () => {
+      frame = 0;
+      if (pressed.matches) return;
       const to = target();
       shown = shown < 0 || Math.abs(to - shown) < 0.0008 ? to : shown + (to - shown) * FOLLOW;
       paint(node, shown);
@@ -84,7 +89,7 @@ export function DrawingStory({ locale }: { locale: Locale }) {
   const goTo = (index: number) => {
     const node = root.current;
     if (!node) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (window.matchMedia(PRESSED).matches) {
       paint(node, STEP_AT[index]);
       setStep(index);
       return;
