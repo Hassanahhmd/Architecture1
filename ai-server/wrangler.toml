@@ -1,0 +1,13 @@
+name = "plan-ai"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://studio.hassanlasheen.net"
+MODEL = "gemini-flash-latest"
+
+# Six readings a minute for each visitor.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 6, period = 60 }

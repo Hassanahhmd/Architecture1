@@ -1,0 +1,12 @@
+AI plan reading: a small Cloudflare Worker that sends the plan image to Gemini.
+
+1. Get a Gemini API key from https://aistudio.google.com/apikey
+   On the free tier Google may use uploaded images to improve its products.
+2. From this folder:
+     npx wrangler deploy
+     npx wrangler secret put GEMINI_API_KEY      (paste the key when asked; never put it in a file)
+3. Put the Worker address that deploy printed into public/villa-tour/plan.html:
+     window.PLAN_AI_ENDPOINT = 'https://plan-ai.<your-subdomain>.workers.dev';
+4. Release the site.
+
+Tests: node --test
