@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { SmartGuide } from "@/components/layout/smart-guide";
+import type { Locale } from "@/i18n/routing";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Section } from "@/components/ui/section";
 import { LibraryShowcase } from "@/components/library/library-showcase";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -14,5 +17,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LibraryPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <LibraryShowcase />;
+  return (
+    <>
+      <LibraryShowcase />
+      <Section className="!pt-0">
+        <SmartGuide locale={locale as Locale} />
+      </Section>
+    </>
+  );
 }

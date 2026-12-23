@@ -13,6 +13,7 @@ import { DesignProcess } from "@/components/layout/design-process";
 import { HomeHero } from "@/components/layout/home-hero";
 import { FeaturedWork } from "@/components/projects/featured-work";
 import { TourSpot } from "@/components/tour/tour-spot";
+import { SmartGuide } from "@/components/layout/smart-guide";
 import { site } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
 
@@ -98,6 +99,7 @@ function HomeContent({ locale }: { locale: Locale }) {
               <CalendarCheck size={18} aria-hidden />
               {t("contact.book_call")}
             </ButtonLink>
+            <SmartGuide locale={locale} className="mt-8" />
           </div>
           <ul className="space-y-3">
             <li>

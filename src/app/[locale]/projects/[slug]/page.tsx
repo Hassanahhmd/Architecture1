@@ -9,6 +9,7 @@ import { StatusBadge } from "@/components/projects/status-badge";
 import { ProjectGallery } from "@/components/projects/project-gallery";
 import { FacadeLights } from "@/components/projects/facade-lights";
 import { BeforeAfter } from "@/components/projects/before-after";
+import { SmartGuide } from "@/components/layout/smart-guide";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -73,6 +74,8 @@ export default async function ProjectPage({
           }}
         />
       </div>
+
+      <SmartGuide locale={l} project={{ title: project.title[l], status: project.status }} className="mt-8" />
 
       {project.lighting ? <FacadeLights lighting={project.lighting} title={project.title[l]} /> : null}
 

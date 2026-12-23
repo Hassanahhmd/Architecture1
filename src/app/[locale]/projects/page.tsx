@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SmartGuide } from "@/components/layout/smart-guide";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/ui/page-hero";
 import { Section } from "@/components/ui/section";
@@ -20,6 +21,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
   return (
     <Section>
       <PageHero tag={t("projects.tag")} title={t("projects.title")} subtitle={t("projects.subtitle")} />
+      <SmartGuide locale={locale as Locale} className="mb-8" />
       <ProjectsGrid locale={locale as Locale} initialFilter={initial} />
       <p className="mt-10">
         <a
