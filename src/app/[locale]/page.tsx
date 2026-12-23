@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { CalendarCheck } from "lucide-react";
+import { CalendarCheck, Mail, MapPin, Phone } from "lucide-react";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { SectionCard } from "@/components/layout/section-card";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { AudiencePaths } from "@/components/layout/audience-paths";
+import { ContactCard } from "@/components/layout/contact-card";
 import { DesignProcess } from "@/components/layout/design-process";
 import { HomeHero } from "@/components/layout/home-hero";
 import { FeaturedWork } from "@/components/projects/featured-work";
@@ -83,31 +84,24 @@ function HomeContent({ locale }: { locale: Locale }) {
         </div>
       </Section>
 
-      <Section tone="orange">
-        <div className="grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-center">
+      <Section tone="night">
+        <div className="grid gap-10 md:grid-cols-[1.2fr_1fr] md:items-center">
           <div>
-            <SectionHeading tag={t("contact.tag")} title={t("contact.title")} subtitle={t("contact.desc")} invert />
-            <ButtonLink href={`/${locale}/book`} variant="outline" className="mt-2 border-olive-dark bg-paper text-olive-dark">
+            <SectionHeading tag={t("contact.tag")} title={t("contact.title")} subtitle={t("contact.desc")} dark />
+            <ButtonLink href={`/${locale}/book`}>
               <CalendarCheck size={18} aria-hidden />
               {t("contact.book_call")}
             </ButtonLink>
           </div>
-          <ul className="space-y-3 text-[0.92rem]">
-            <li className="rounded-sm border border-hairline bg-paper px-4 py-3">
-              <span className="block text-[0.75rem] tracking-wide text-brass-ink uppercase">{t("contact.phone_label")}</span>
-              <a href={`tel:${site.phone}`} dir="ltr" className="font-medium hover:text-olive">
-                {site.phoneDisplay}
-              </a>
+          <ul className="space-y-3">
+            <li>
+              <ContactCard icon={Phone} label={t("contact.phone_label")} value={site.phoneDisplay} href={`tel:${site.phone}`} ltr />
             </li>
-            <li className="rounded-sm border border-hairline bg-paper px-4 py-3">
-              <span className="block text-[0.75rem] tracking-wide text-brass-ink uppercase">{t("contact.email_label")}</span>
-              <a href={`mailto:${site.email}`} className="font-medium hover:text-olive">
-                {site.email}
-              </a>
+            <li>
+              <ContactCard icon={Mail} label={t("contact.email_label")} value={site.email} href={`mailto:${site.email}`} ltr />
             </li>
-            <li className="rounded-sm border border-hairline bg-paper px-4 py-3">
-              <span className="block text-[0.75rem] tracking-wide text-brass-ink uppercase">{t("contact.loc_label")}</span>
-              <span className="font-medium">{t("contact.loc_val")}</span>
+            <li>
+              <ContactCard icon={MapPin} label={t("contact.loc_label")} value={t("contact.loc_val")} />
             </li>
           </ul>
         </div>
