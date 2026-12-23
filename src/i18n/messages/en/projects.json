@@ -39,6 +39,6 @@
   "notes": "Details on the picture",
   "notes_hint": "Press the dots to see the details.",
   "lights_title": "The facade as it lights up",
-  "lights_hint": "One render, at dusk and at night. The dusk view was made from the night render.",
+  "lights_hint": "Morning sun on the entrance, then the night lights. The daylight was worked from the night render.",
   "lights_button": "Facade lights"
 }

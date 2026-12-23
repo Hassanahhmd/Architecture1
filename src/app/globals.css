@@ -11,6 +11,8 @@
   --color-navy-dark: #0e1a33;
   --color-navy-soft: #8fa9dc;
   --color-brass: #ff8f3a;
+  /* late sunlight, for the shaft of light in the home opening */
+  --color-sun: #ffbd63;
   --color-orange: #ff8f3a;
   --color-orange-dark: #e87927;
   /* darker brass for small text on alabaster: 5.1:1 contrast */

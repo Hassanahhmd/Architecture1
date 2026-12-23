@@ -10,7 +10,7 @@ import type { FacadeLighting } from "@/features/projects/data";
 /** How much of the picture must be on screen before its lights come on by themselves. */
 const IN_VIEW = 0.6;
 
-/** One facade at dusk and at night. The lights spread along it, once by themselves and then by the button.
+/** One facade by day and at night. The lights spread along it, once by themselves and then by the button.
  *  Without JavaScript the night render shows. */
 export function FacadeLights({ lighting, title }: { lighting: FacadeLighting; title: string }) {
   const t = useTranslations("projects");
@@ -39,7 +39,7 @@ export function FacadeLights({ lighting, title }: { lighting: FacadeLighting; ti
       <h2 id="lights-title" className="text-[length:var(--text-step-2)] font-semibold">{t("lights_title")}</h2>
       <p className="mt-1 text-[0.9rem] text-ink-soft">{t("lights_hint")}</p>
       <div ref={frame} data-lit={lit} className="facade-lights skeleton relative mt-5 overflow-hidden rounded-md bg-navy-dark">
-        <Image {...size} src={lighting.dusk} alt="" className="block h-auto w-full" />
+        <Image {...size} src={lighting.day} alt="" className="block h-auto w-full" />
         <Image {...size} src={lighting.night} alt={title} className="facade-lights-night absolute inset-0 size-full" />
         <button
           type="button"
