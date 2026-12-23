@@ -239,3 +239,14 @@ html {
     animation: none !important;
   }
 }
+
+/* The home page is long. The phone lays out the opening first and each later section as it comes near, so the first
+   view appears sooner. The heights are only a first guess for the scrollbar; the browser keeps the real ones. */
+#top ~ section,
+body > footer {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 900px;
+}
+#top ~ section:has(.story) {
+  contain-intrinsic-block-size: auto 290svh;
+}
