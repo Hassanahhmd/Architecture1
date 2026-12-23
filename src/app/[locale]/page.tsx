@@ -12,6 +12,7 @@ import { ContactCard } from "@/components/layout/contact-card";
 import { DesignProcess } from "@/components/layout/design-process";
 import { HomeHero } from "@/components/layout/home-hero";
 import { FeaturedWork } from "@/components/projects/featured-work";
+import { TourSpot } from "@/components/tour/tour-spot";
 import { site } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
 
@@ -48,7 +49,7 @@ function HomeContent({ locale }: { locale: Locale }) {
 
   const cards = [
     { href: `/${locale}/about`, title: t("studio.who_title"), blurb: t("studio.subtitle"), image: "/images/projects/mivida-partition.webp" },
-    { href: `/${locale}/tour`, title: t("tour.title"), blurb: t("tour.desc"), image: "/images/tour-poster-card.webp" },
+    { href: `/${locale}/tour`, title: t("tour.page_title"), blurb: t("tour.page_desc"), image: "/images/tour-poster-card.webp" },
     { href: `/${locale}/estimator`, title: t("est.title"), blurb: t("est.subtitle"), image: "/images/projects/kitchen-design.webp" },
   ];
 
@@ -57,6 +58,8 @@ function HomeContent({ locale }: { locale: Locale }) {
       <HomeHero locale={locale} />
 
       <FeaturedWork locale={locale} />
+
+      <TourSpot locale={locale} />
 
       <DrawingStory locale={locale} />
 

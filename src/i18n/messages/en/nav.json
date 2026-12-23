@@ -11,13 +11,13 @@
   "lab": "Architectural Style Quiz",
   "home": "Home",
   "menu": "Menu",
-  "tour": "3D Villa Tour",
+  "tour": "3D Tours",
   "reels": "Reels",
-  "tourFab": "Open the 3D villa tour",
+  "tourFab": "Open the 3D tours",
   "loading": "Opening the page…",
   "skip": "Skip to content",
-  "quickActions": "Quick links: portfolio and 3D tour",
-  "tourShort": "3D villa tour",
+  "quickActions": "Quick links: portfolio and 3D tours",
+  "tourShort": "3D tours",
   "portfolioShort": "Portfolio",
   "portfolioFab": "Open the portfolio in a new tab"
 }
