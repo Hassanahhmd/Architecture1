@@ -1,0 +1,29 @@
+/* The night render is uncovered from one end of the facade to the other, so its lights seem to come on in turn. */
+@property --lit {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+.facade-lights {
+  --lit: 0%;
+  transition: --lit 2.6s cubic-bezier(0.4, 0, 0.3, 1);
+}
+.facade-lights[data-lit="true"] {
+  --lit: 130%;
+}
+.facade-lights-night {
+  mask-image: linear-gradient(to right, black calc(var(--lit) - 30%), transparent var(--lit));
+}
+@media (prefers-reduced-motion: reduce) {
+  .facade-lights {
+    transition: none;
+  }
+}
+@media (scripting: none) {
+  .facade-lights-night {
+    mask-image: none;
+  }
+  .facade-lights button {
+    display: none;
+  }
+}

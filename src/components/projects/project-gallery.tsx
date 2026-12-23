@@ -5,6 +5,9 @@ import { useCallback, useEffect, useRef, useState, ViewTransition } from "react"
 import dynamic from "next/dynamic";
 import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { cn } from "@/lib/cn";
+import type { PictureNote } from "@/features/projects/data";
+import type { Locale } from "@/i18n/routing";
+import { PictureNotes } from "./picture-notes";
 
 const GalleryFullscreen = dynamic(() => import("./gallery-fullscreen"), { ssr: false });
 
@@ -16,17 +19,25 @@ export function ProjectGallery({
   images,
   alt,
   labels,
+  notes,
+  locale,
 }: {
   slug: string;
   images: string[];
   alt: string;
-  labels: { close: string; previous: string; next: string; expand: string; thumbnails: string };
+  labels: { close: string; previous: string; next: string; expand: string; thumbnails: string; notes: string; notesHint: string };
+  /** by picture address */
+  notes?: Record<string, PictureNote[]>;
+  locale: Locale;
 }) {
   const [index, setIndex] = useState(0);
   const [expanded, setExpanded] = useState(false);
-  const [upright, setUpright] = useState(false); // the picture on show is taller than wide
+  const [ratio, setRatio] = useState(0); // width over height of the picture on show, 0 until one has loaded
+  const [openNote, setOpenNote] = useState<PictureNote | null>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const list = images.length ? images : [""];
+  const spots = notes?.[list[index]];
+  const note = openNote && spots?.includes(openNote) ? openNote : null; // moving to another picture closes it
 
   const step = useCallback(
     (direction: 1 | -1) => setIndex((current) => (current + direction + list.length) % list.length),
@@ -52,7 +63,7 @@ export function ProjectGallery({
         data-picture
         className={cn(
           "skeleton relative aspect-16/10 w-full overflow-hidden rounded-md bg-sand transition-[aspect-ratio] duration-300 motion-reduce:transition-none",
-          upright && "max-md:aspect-4/5",
+          ratio > 0 && ratio < 1 && "max-md:aspect-4/5",
         )}
       >
         {/* the key drops the old picture at once, so a slow connection shows the next one loading */}
@@ -63,10 +74,13 @@ export function ProjectGallery({
           fill
           sizes="(min-width: 1024px) 60vw, 92vw"
           className="object-contain"
-          onLoad={({ currentTarget: { naturalWidth, naturalHeight } }) => setUpright(naturalHeight > naturalWidth)}
+          onLoad={({ currentTarget: { naturalWidth, naturalHeight } }) => setRatio(naturalWidth / naturalHeight)}
           loading="eager"
           fetchPriority="high"
         />
+        {ratio > 0 && spots ? (
+          <PictureNotes notes={spots} open={note} onOpen={setOpenNote} ratio={ratio} locale={locale} label={labels.notes} />
+        ) : null}
         <button
           ref={opener}
           type="button"
@@ -78,6 +92,11 @@ export function ProjectGallery({
         </button>
       </div>
       </ViewTransition>
+      {spots ? (
+        <p aria-live="polite" className={cn("mt-2 text-[0.9rem] max-md:min-h-12", note ? "font-medium text-ink" : "text-ink-soft")}>
+          {note ? note.text[locale] : labels.notesHint}
+        </p>
+      ) : null}
 
       <div className="mt-3 flex items-center gap-2">
         <button type="button" onClick={() => step(-1)} aria-label={labels.previous} className="rounded-sm border border-hairline p-2">

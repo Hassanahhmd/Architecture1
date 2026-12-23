@@ -11,6 +11,12 @@ export type Localized = { ar: string; en: string };
 /** Two pictures of one spot from the same viewpoint, both with the same proportions. */
 export type BeforeAfterPair = { before: string; after: string; width: number; height: number; place: Localized };
 
+/** A spot on a picture, in percent of its width and height. */
+export type PictureNote = { x: number; y: number; text: Localized };
+
+/** The same view at dusk and at night, both with the same proportions. */
+export type FacadeLighting = { dusk: string; night: string; width: number; height: number };
+
 export type Project = {
   slug: string;
   category: ProjectCategory;
@@ -23,6 +29,10 @@ export type Project = {
   gallery: string[];
   /** Same spot before and after the fit-out, for projects that were photographed at both stages. */
   pairs?: BeforeAfterPair[];
+  /** Dots that name what is in a picture, by the picture's address. Only what the brief says or the picture shows. */
+  notes?: Record<string, PictureNote[]>;
+  /** One facade before and after its lights come on. */
+  lighting?: FacadeLighting;
 };
 
 export const projects: Project[] = [
@@ -46,6 +56,14 @@ export const projects: Project[] = [
       "Site Supervision"
     ],
     "cover": "/images/projects/mivida-lounge.webp",
+    "notes": {
+      "/images/projects/mivida-lounge.webp": [
+        { "x": 13, "y": 18, "text": { "ar": "أقواس داخلية بروح فينتاج", "en": "Interior arches in a vintage key" } },
+        { "x": 17, "y": 48, "text": { "ar": "طوب ظاهر على جوانب الأقواس", "en": "Exposed brick on the sides of the arches" } },
+        { "x": 50, "y": 34, "text": { "ar": "جدارية مطبوعة خلف منطقة الجلوس", "en": "A printed mural behind the lounge" } },
+        { "x": 63, "y": 11, "text": { "ar": "إضاءة مخفية بطول السقف", "en": "Concealed lighting along the ceiling" } }
+      ]
+    },
     "gallery": [
       "/images/projects/mivida-lounge.webp",
       "/images/projects/mivida-main-space.webp",
@@ -87,6 +105,21 @@ export const projects: Project[] = [
       "3D Visualization"
     ],
     "cover": "/images/projects/kabbani-street.webp",
+    "notes": {
+      "/images/projects/kabbani-street.webp": [
+        { "x": 48, "y": 33, "text": { "ar": "الاسم منوّر على واجهة المبنى", "en": "The name, lit on the face of the building" } },
+        { "x": 76, "y": 38, "text": { "ar": "زجاج بارتفاع المبنى يكشف المعروضات من الشارع", "en": "Full-height glazing that opens the displays to the street" } },
+        { "x": 69, "y": 55, "text": { "ar": "مداخل بارزة متكررة بتجليد حجري دافئ", "en": "A rhythm of projecting entrances clad in warm stone" } },
+        { "x": 45, "y": 72, "text": { "ar": "ممشى أمامي مزروع", "en": "A planted promenade in front" } },
+        { "x": 33, "y": 76, "text": { "ar": "سور زجاجي بين الممشى والشارع", "en": "A glass boundary wall between the promenade and the street" } }
+      ]
+    },
+    "lighting": {
+      "dusk": "/images/projects/kabbani-front-dusk.webp",
+      "night": "/images/projects/kabbani-front.webp",
+      "width": 1600,
+      "height": 900
+    },
     "gallery": [
       "/images/projects/kabbani-street.webp",
       "/images/projects/kabbani-front.webp",
@@ -412,6 +445,14 @@ export const projects: Project[] = [
       "Site Execution"
     ],
     "cover": "/images/projects/mountain-view-roof-pergola-night.webp",
+    "notes": {
+      "/images/projects/mountain-view-roof-pergola-night.webp": [
+        { "x": 63, "y": 37, "text": { "ar": "برجولا بإضاءة سبوت في السقف", "en": "A pergola with spotlights in its ceiling" } },
+        { "x": 26, "y": 52, "text": { "ar": "وحدات إضاءة بتغسل الحيطة لفوق ولتحت", "en": "Wall lights that wash the wall up and down" } },
+        { "x": 62, "y": 88, "text": { "ar": "شريط إضاءة مخفي تحت حافة الأرضية", "en": "A concealed light strip under the edge of the deck" } },
+        { "x": 22, "y": 74, "text": { "ar": "زراعة بإضاءة أرضية", "en": "Planting lit from the ground" } }
+      ]
+    },
     "gallery": [
       "/images/projects/mountain-view-roof-pergola-night.webp",
       "/images/projects/mountain-view-roof-bench.webp",

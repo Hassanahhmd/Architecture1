@@ -9,7 +9,13 @@ import Link from "next/link";
 import { buildWhatsAppUrl } from "@/config/site";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/cn";
+import { AreaPlan } from "./area-plan";
+import { CountingRange } from "./counting-range";
 import { Proposal } from "./proposal";
+
+/** The numbers count in round steps on their way, so the last digits do not flicker. */
+const TOTAL_STEP = 1000;
+const RATE_STEP = 10;
 
 type Action =
   | { type: "unit"; value: UnitKey }
@@ -111,6 +117,7 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
               {selection.area} {t("est.m2")}
             </output>
           </div>
+          <AreaPlan area={selection.area} label={`${selection.area} ${t("est.m2")}`} />
         </fieldset>
 
         <fieldset>
@@ -189,10 +196,10 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
           <span dir="ltr" className="text-paper/70 print:text-ink-soft">({tierRate} / {t("est.m2")})</span>
         </p>
         <p className="mt-4 text-[length:var(--text-step-2)] font-semibold text-orange print:text-navy">
-          <span dir="ltr">{total}</span> <span className="text-[0.9rem] font-normal text-paper/80 print:text-ink-soft">{t("est.currency")}</span>
+          <CountingRange range={estimate.total} step={TOTAL_STEP} locale={locale} /> <span className="text-[0.9rem] font-normal text-paper/80 print:text-ink-soft">{t("est.currency")}</span>
         </p>
         <p className="mt-1 text-[0.85rem] text-paper/80 print:text-ink-soft">
-          <span dir="ltr">{perM2}</span> {t("est.currency")} / {t("est.m2")}
+          <CountingRange range={estimate.ratePerM2} step={RATE_STEP} locale={locale} /> {t("est.currency")} / {t("est.m2")}
         </p>
 
         <dl className="mt-5 space-y-2 border-t border-paper/20 print:border-hairline pt-4 text-[0.85rem]">
