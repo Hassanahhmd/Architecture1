@@ -26,7 +26,11 @@ void main(){
   gl_FragColor = vec4(c*(1.+warm*glow),1.);
 }`;
 
-const FRAME_MS = 1000 / 40;
+/** The air is slow, so 30 pictures a second are enough, and 20 on a phone. */
+const FRAME_MS = 1000 / 30;
+const PHONE_FRAME_MS = 1000 / 20;
+/** The browser hands out the frame a little after it is asked for. */
+const FRAME_LEAD_MS = 8;
 const MAX_PIXEL_RATIO = 1.5;
 
 function compile(gl: WebGLRenderingContext, type: number, source: string) {
@@ -91,15 +95,19 @@ export function startWind(canvas: HTMLCanvasElement, picture: HTMLImageElement, 
   loadPicture();
   resize();
 
+  const pause = matchMedia("(max-width: 767px)").matches ? PHONE_FRAME_MS : FRAME_MS;
   let request = 0;
+  let timer = 0;
   let contextLost = false;
   let last = 0;
   let time = 0;
   const light = { x: 1000, y: 350, on: 0 };
   let target = { ...light };
   const draw = (now: number) => {
-    request = requestAnimationFrame(draw);
-    if (now - last < FRAME_MS - 2) return;
+    // a timer between the frames: asking for every frame would wake the whole page each time the screen refreshes
+    timer = window.setTimeout(() => {
+      request = requestAnimationFrame(draw);
+    }, pause - FRAME_LEAD_MS);
     time += Math.min(0.1, (now - last) / 1000);
     last = now;
     light.x += (target.x - light.x) * 0.09;
@@ -112,6 +120,7 @@ export function startWind(canvas: HTMLCanvasElement, picture: HTMLImageElement, 
   };
   const setRunning = (running: boolean) => {
     cancelAnimationFrame(request);
+    window.clearTimeout(timer);
     if (running && !contextLost) request = requestAnimationFrame(draw);
   };
 

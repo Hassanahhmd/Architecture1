@@ -58,7 +58,8 @@
   width: var(--wheel);
   height: auto;
   margin: calc(var(--wheel) / -2) 0 0 calc(var(--wheel) / -2);
-  animation: night-turn var(--turn) linear infinite;
+  /* 100 turns in one run: the browser wakes the whole page each time a run ends */
+  animation: night-turn calc(var(--turn) * 100) linear infinite;
 }
 .night-car[data-direction="left"] .night-wheel {
   animation-direction: reverse;
@@ -136,7 +137,8 @@
   width: auto;
   height: 100%;
   max-width: none;
-  animation: night-steps var(--step) steps(16) infinite;
+  /* ten walking cycles in one run, for the same reason as the wheels */
+  animation: night-steps calc(var(--step) * 10) steps(16) infinite;
 }
 .night-walker[data-inside] {
   opacity: 0.82;
@@ -192,7 +194,7 @@
   to { transform: translateX(-100%); }
 }
 @keyframes night-turn {
-  to { transform: rotate(1turn); }
+  to { transform: rotate(100turn); }
 }
 @keyframes night-bob {
   from { transform: translateY(0); }
@@ -225,7 +227,26 @@
   100% { transform: translateX(var(--from)) scaleX(-1); }
 }
 @keyframes night-steps {
-  to { transform: translateX(-100%); }
+  0% { transform: none; }
+  9.999% { transform: translateX(-100%); animation-timing-function: step-end; }
+  10% { transform: none; }
+  19.999% { transform: translateX(-100%); animation-timing-function: step-end; }
+  20% { transform: none; }
+  29.999% { transform: translateX(-100%); animation-timing-function: step-end; }
+  30% { transform: none; }
+  39.999% { transform: translateX(-100%); animation-timing-function: step-end; }
+  40% { transform: none; }
+  49.999% { transform: translateX(-100%); animation-timing-function: step-end; }
+  50% { transform: none; }
+  59.999% { transform: translateX(-100%); animation-timing-function: step-end; }
+  60% { transform: none; }
+  69.999% { transform: translateX(-100%); animation-timing-function: step-end; }
+  70% { transform: none; }
+  79.999% { transform: translateX(-100%); animation-timing-function: step-end; }
+  80% { transform: none; }
+  89.999% { transform: translateX(-100%); animation-timing-function: step-end; }
+  90% { transform: none; }
+  99.999% { transform: translateX(-100%); animation-timing-function: step-end; }
 }
 
 @media (max-width: 767px) {
@@ -238,6 +259,16 @@
     left: -81.58%;
     width: 263.16%;
     height: 109.59%;
+  }
+  /* too small to be seen on a phone, and each one is work for it on every frame */
+  .night-air,
+  .night-leaf,
+  .night-drift + .night-drift,
+  .night-walker[data-inside] {
+    display: none;
+  }
+  .night-body {
+    animation: none;
   }
 }
 

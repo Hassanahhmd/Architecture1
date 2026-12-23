@@ -30,6 +30,8 @@
   "sound_error": "Sound unavailable, try again",
   "motion_pause": "Pause the scene",
   "motion_play": "Play the scene",
+  "show_day": "See it by day",
+  "show_night": "Back to night",
   "proof": {
     "title": "Mivida store, from shell to handover",
     "area": "280 m²",
@@ -38,7 +40,7 @@
     "renders": "Design renders, built photos inside"
   },
   "meet": {
-    "ask": "Who is the sun looking at?",
+    "ask": "Who is the light on?",
     "caught": "Whoa! You can see me from there?",
     "tie": "One second, fixing my tie…",
     "ahem": "Ahem. All set.",

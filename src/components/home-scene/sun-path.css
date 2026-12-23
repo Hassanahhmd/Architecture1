@@ -25,9 +25,6 @@
   height: 1640px;
   transform-origin: 50% 1500px;
 }
-[data-sun] .sun-beam {
-  opacity: var(--sun-beam, 1);
-}
 .sun-beam i {
   position: absolute;
   inset: 0 auto 0 0;
@@ -54,12 +51,12 @@
   transform: none;
   opacity: 1;
 }
-[data-sun="evening"] .sun-beam i {
+[data-sun="set"] .sun-beam i {
   transform: translateY(12%) scaleX(0.3);
   opacity: 0;
 }
 [data-sun] .sun-glow {
-  opacity: var(--sun-portrait, 1);
+  opacity: 1;
   animation: sun-rise 2.8s ease backwards;
 }
 @keyframes sun-rise {
@@ -78,17 +75,27 @@
   opacity: 0;
 }
 [data-sun] .hero-sunlit {
-  opacity: var(--sun-portrait, 1);
+  opacity: 1;
   transition: translate 500ms var(--ease-out-soft), opacity 300ms ease;
   animation: sun-rise 2.4s 0.9s ease backwards;
 }
 
-/* The street before its evening */
+/* The street by day, over the night one. It is there only once someone has asked for it. */
 .night-day {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 1.6s ease;
+  transition: opacity 1.2s ease;
+}
+.night-scene:not([data-day]) .night-day {
+  display: none;
+}
+.night-scene[data-day="on"] .night-day {
+  opacity: 1;
+}
+/* nothing moves under a picture that covers it */
+.night-scene[data-day="on"] > .night-world * {
+  animation-play-state: paused;
 }
 .night-day > picture > img {
   position: absolute;
@@ -104,15 +111,6 @@
   max-width: none;
   height: 61.25%;
   mix-blend-mode: screen;
-  opacity: var(--sun-entrance, 0);
-}
-[data-sun="day"] .night-day {
-  opacity: 1;
-  transition: none;
-}
-/* the lamps catch when the evening comes, not before */
-[data-sun="day"] .night-dark {
-  animation: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .sun-beam i,

@@ -38,7 +38,8 @@
   "story_link": "See the whole project",
   "notes": "Details on the picture",
   "notes_hint": "Press the dots to see the details.",
-  "lights_title": "The facade as it lights up",
-  "lights_hint": "Morning sun on the entrance, then the night lights. The daylight was worked from the night render.",
-  "lights_button": "Facade lights"
+  "lights_title": "The facade, night and day",
+  "lights_hint": "The facade with its night lighting. Use the button to see it by day. The daylight was worked from the night render.",
+  "lights_day": "See it by day",
+  "lights_night": "Back to night"
 }

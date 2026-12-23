@@ -34,7 +34,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
           <figure>
             <div className="skeleton relative aspect-4/3 overflow-hidden rounded-md bg-sand">
-              <Image src="/images/projects/mivida-main-space.webp" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <Image src="/images/projects/mivida-main-space.webp" alt="" fill sizes="(min-width: 1024px) 50vw, 90vw" className="object-cover" />
             </div>
             <figcaption className="mt-2 text-[0.78rem] text-ink-soft">{t("hero.proof.renders")}</figcaption>
           </figure>

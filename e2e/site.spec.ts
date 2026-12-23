@@ -545,14 +545,18 @@ test("dots on a project's picture name what is under them, and leave with the pi
   await expect(page.getByText("A planted promenade in front")).toHaveCount(0);
 });
 
-test("the Kabbani facade lights up in view, and its button turns the lights off", async ({ page }) => {
+test("the Kabbani facade is at night until someone asks for the day", async ({ page }) => {
+  const asked: string[] = [];
+  page.on("request", (request) => asked.push(request.url()));
   await page.goto("/ar/projects/kabbani-facades/");
   const facade = page.locator(".facade-lights");
-  await expect(facade).toHaveAttribute("data-lit", "false");
   await facade.scrollIntoViewIfNeeded();
   await expect(facade).toHaveAttribute("data-lit", "true");
+  expect(asked.filter((url) => url.includes("front-day"))).toHaveLength(0);
   await facade.getByRole("button").click();
   await expect(facade).toHaveAttribute("data-lit", "false");
+  await facade.getByRole("button").click();
+  await expect(facade).toHaveAttribute("data-lit", "true");
 });
 
 test("the calculator counts to the same total the WhatsApp message carries", async ({ page }) => {
@@ -568,31 +572,46 @@ test("the calculator counts to the same total the WhatsApp message carries", asy
   await expect(page.locator("aside a[href*='wa.me']")).toHaveAttribute("href", /2%2C744%2C500/);
 });
 
-test("the sun rests on the portrait, then on the entrance, and then the evening comes", async ({ page }) => {
+test("the light rests on the portrait, follows the scroll to the entrance and melts away", async ({ page }) => {
   await page.goto("/ar/");
   const top = page.locator("#top");
-  await expect(top).toHaveAttribute("data-sun", "day");
-  await expect(top).toHaveCSS("--sun-portrait", "1.000");
+  await expect(top).toHaveAttribute("data-sun", "up");
+  await expect(page.locator(".hero-sunlit")).toHaveCSS("opacity", "1");
   await page.locator("#night-scene").evaluate((scene) => scene.scrollIntoView({ block: "center", behavior: "instant" }));
-  await expect(top).toHaveCSS("--sun-entrance", "1.000");
-  await expect(top).toHaveAttribute("data-sun", "evening");
+  await expect(page.locator(".hero-sunlit")).toHaveCSS("opacity", "0");
+  await expect(top).toHaveAttribute("data-sun", "set");
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-  await expect(top).toHaveAttribute("data-sun", "day");
+  await expect(top).toHaveAttribute("data-sun", "up");
 });
 
-test("with reduced motion the sun stays on the portrait and the street stays in its night", async ({ browser }) => {
+test("the street is at night, and by day only when asked", async ({ page }) => {
+  const asked: string[] = [];
+  page.on("request", (request) => asked.push(request.url()));
+  await page.goto("/en/");
+  const day = page.locator(".night-day");
+  await page.locator("#night-scene").evaluate((scene) => scene.scrollIntoView({ block: "center", behavior: "instant" }));
+  await expect(page.locator(".night-base")).toBeVisible();
+  await expect(day).toBeHidden();
+  expect(asked.filter((url) => url.includes("/scene/day-"))).toHaveLength(0);
+  await page.getByRole("button", { name: "See it by day" }).click();
+  await expect(day).toHaveCSS("opacity", "1");
+  await page.getByRole("button", { name: "Back to night" }).click();
+  await expect(day).toHaveCSS("opacity", "0");
+});
+
+test("with reduced motion the light stays on the portrait", async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: "reduce" });
   const page = await context.newPage();
   await page.goto("/en/");
   await page.locator("#night-scene").evaluate((scene) => scene.scrollIntoView({ block: "center", behavior: "instant" }));
   await expect(page.locator("#top")).toHaveAttribute("data-sun", "up");
-  await expect(page.locator(".night-day")).toHaveCSS("opacity", "0");
+  await expect(page.locator(".hero-sunlit")).toHaveCSS("opacity", "1");
   await context.close();
 });
 
 test("the person at the gate says who he is in the same scene, and the street comes back", async ({ page }) => {
   await page.goto("/en/");
-  const person = page.getByRole("button", { name: "Who is the sun looking at?" });
+  const person = page.getByRole("button", { name: "Who is the light on?" });
   const panel = page.getByRole("group", { name: "Hassan Lasheen" });
   await expect(panel).toBeHidden();
   await person.click();
