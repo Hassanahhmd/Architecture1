@@ -1,16 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { Moon, Pause, Play, Sun } from "lucide-react";
+import { cn } from "@/lib/cn";
 import type { Wind } from "./wind-canvas";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-type Labels = { pause: string; play: string };
+type Labels = { pause: string; play: string; day: string; night: string };
 
-/** Pause button. Also starts the moving air once the page has settled. */
+const round = "border border-paper/25 bg-night/80 text-paper transition-colors hover:border-orange hover:text-orange";
+
+/** The pause button and the day and night button. Also starts the moving air once the page has settled. */
 export function SceneControls({ sceneId, labels }: { sceneId: string; labels: Labels }) {
   const [paused, setPaused] = useState(false);
+  const [day, setDay] = useState(false);
   const pausedRef = useRef(false);
   const visible = useRef(false);
   const wind = useRef<Wind | null>(null);
@@ -66,14 +70,35 @@ export function SceneControls({ sceneId, labels }: { sceneId: string; labels: La
     document.getElementById(sceneId)?.setAttribute("data-paused", String(next));
   };
 
+  const toggleDay = async () => {
+    const scene = document.getElementById(sceneId);
+    if (!scene) return;
+    const next = !day;
+    setDay(next);
+    if (next && !scene.dataset.day) {
+      // the day pictures download now, and the street changes once they are ready
+      scene.dataset.day = "coming";
+      const pictures = [...scene.querySelectorAll<HTMLImageElement>(".night-day img")];
+      await Promise.allSettled(pictures.map((picture) => picture.decode()));
+      if (scene.dataset.day !== "coming") return;
+    }
+    scene.dataset.day = next ? "on" : "off";
+  };
+
   return (
-    <button
-      type="button"
-      onClick={togglePaused}
-      aria-label={paused ? labels.play : labels.pause}
-      className="night-motion-button inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-paper/25 bg-night/80 text-paper transition-colors hover:border-orange hover:text-orange"
-    >
-      {paused ? <Play size={14} aria-hidden /> : <Pause size={14} aria-hidden />}
-    </button>
+    <>
+      <button
+        type="button"
+        onClick={togglePaused}
+        aria-label={paused ? labels.play : labels.pause}
+        className={cn("night-motion-button inline-flex size-9 cursor-pointer items-center justify-center rounded-full", round)}
+      >
+        {paused ? <Play size={14} aria-hidden /> : <Pause size={14} aria-hidden />}
+      </button>
+      <button type="button" onClick={toggleDay} className={cn("inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[0.78rem]", round)}>
+        {day ? <Moon size={14} aria-hidden /> : <Sun size={14} aria-hidden />}
+        {day ? labels.night : labels.day}
+      </button>
+    </>
   );
 }

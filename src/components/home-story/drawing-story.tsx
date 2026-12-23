@@ -99,7 +99,7 @@ export function DrawingStory({ locale }: { locale: Locale }) {
     window.scrollTo({ top: top - early + STEP_AT[index] * (node.offsetHeight - window.innerHeight + early) });
   };
 
-  const picture = { fill: true, sizes: "(min-width: 1024px) 60vw, 100vw" } as const;
+  const picture = { fill: true, sizes: "(min-width: 1024px) 60vw, 90vw" } as const;
   return (
     <section ref={root} aria-labelledby="story-title" className="story blueprint bg-navy-dark text-paper">
       <div className="story-pin">

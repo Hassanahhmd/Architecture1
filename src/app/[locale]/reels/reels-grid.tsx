@@ -43,7 +43,7 @@ export function ReelsGrid() {
                     src={`/reels/${id}.webp`}
                     alt=""
                     fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 90vw"
                     className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-105"
                   />
                   <span aria-hidden className="absolute inset-0 bg-ink/25 transition-opacity group-hover:opacity-0" />

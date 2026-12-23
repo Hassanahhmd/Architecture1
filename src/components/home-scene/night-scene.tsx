@@ -59,7 +59,7 @@ export function NightScene({ locale }: { locale: Locale }) {
           </div>
           <div className="night-sky" />
           <div className="night-dark" />
-          {/* the same street in the morning sun. The sun path shows it until the light has rested on the entrance */}
+          {/* the same street by day, for whoever asks for it: hidden pictures are not downloaded */}
           <div className="night-day" aria-hidden>
             <picture>
               <source media="(max-width: 767px)" srcSet={`${folder}/day-phone.webp`} width={760} height={730} />
@@ -81,6 +81,8 @@ export function NightScene({ locale }: { locale: Locale }) {
           labels={{
             pause: t("hero.motion_pause"),
             play: t("hero.motion_play"),
+            day: t("hero.show_day"),
+            night: t("hero.show_night"),
           }}
         />
         <Link

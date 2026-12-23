@@ -42,7 +42,7 @@ export function FeaturedWork({ locale }: { locale: Locale }) {
                     src={image}
                     alt=""
                     fill
-                    sizes={index === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 40vw, 60vw"}
+                    sizes={index === 0 ? "(min-width: 1024px) 50vw, 90vw" : "(min-width: 1024px) 40vw, 60vw"}
                     style={{ objectPosition: focus }}
                     className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04] motion-reduce:transition-none"
                   />
