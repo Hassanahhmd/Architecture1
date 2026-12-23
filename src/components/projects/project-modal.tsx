@@ -59,7 +59,7 @@ export default function ProjectModal({
           {project.pairs ? <BeforeAfter pairs={project.pairs} locale={locale} /> : null}
           <Link
             href={`/${locale}/projects/${project.slug}`}
-            className="mt-5 text-[0.85rem] font-medium text-olive hover:underline"
+            className="mt-5 text-[0.85rem] font-medium text-navy hover:underline"
           >
             {t("projects.view_details")}
           </Link>

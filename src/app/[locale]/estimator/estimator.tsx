@@ -85,7 +85,7 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
                 aria-pressed={selection.unit === unit}
                 className={cn(
                   "rounded-sm border px-3 py-2.5 text-[0.85rem]",
-                  selection.unit === unit ? "border-olive bg-olive text-alabaster" : "border-hairline text-ink-soft",
+                  selection.unit === unit ? "border-navy bg-navy text-alabaster" : "border-hairline text-ink-soft",
                 )}
               >
                 {t(`est.unit_${unit === "apartment" ? "apt" : unit}`)}
@@ -104,7 +104,7 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
               step={areaRange.step}
               value={selection.area}
               onChange={(event) => dispatch({ type: "area", value: Number(event.target.value) })}
-              className="w-full accent-olive"
+              className="w-full accent-navy"
               aria-label={t("est.area_label")}
             />
             <output className="min-w-20 rounded-xs border border-hairline px-2 py-1 text-center text-[0.85rem]">
@@ -171,7 +171,7 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
                   type="checkbox"
                   checked={selection[key]}
                   onChange={() => dispatch({ type: "toggle", key })}
-                  className="size-4 accent-olive"
+                  className="size-4 accent-navy"
                 />
                 {t(label)}
               </label>
@@ -180,7 +180,7 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
         </fieldset>
       </div>
 
-      <aside className="print-hide h-fit rounded-md border-t-4 border-t-orange bg-olive-dark p-6 text-paper print:bg-transparent print:text-ink lg:sticky lg:top-24 print:border-0 print:p-0">
+      <aside className="print-hide h-fit rounded-md blueprint border-t-4 border-t-orange bg-navy-dark p-6 text-paper print:bg-transparent print:text-ink lg:sticky lg:top-24 print:border-0 print:p-0">
         <p className="text-[0.78rem] tracking-[0.16em] text-orange print:text-brass-ink uppercase">{t("est.summary_tag")}</p>
         <p className="mt-2 text-[0.85rem] text-paper/80 print:text-ink-soft">{t("est.summary_title")}</p>
         <p className="mt-3 inline-flex items-center gap-2 rounded-xs bg-paper/10 px-2.5 py-1 text-[0.82rem] text-paper print:bg-transparent print:px-0 print:text-ink">
@@ -188,7 +188,7 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
           <span className="font-medium">{t(`tier.${selection.tier}_name`)}</span>
           <span dir="ltr" className="text-paper/70 print:text-ink-soft">({tierRate} / {t("est.m2")})</span>
         </p>
-        <p className="mt-4 text-[length:var(--text-step-2)] font-semibold text-orange print:text-olive">
+        <p className="mt-4 text-[length:var(--text-step-2)] font-semibold text-orange print:text-navy">
           <span dir="ltr">{total}</span> <span className="text-[0.9rem] font-normal text-paper/80 print:text-ink-soft">{t("est.currency")}</span>
         </p>
         <p className="mt-1 text-[0.85rem] text-paper/80 print:text-ink-soft">
@@ -242,7 +242,7 @@ export function Estimator({ locale }: { locale: "ar" | "en" }) {
             target="_blank"
             rel="noreferrer noopener"
             onClick={() => track("estimator_whatsapp", { tier: selection.tier, total_min: estimate.total.min, total_max: estimate.total.max })}
-            className="rounded-sm bg-orange px-4 py-3 text-center text-[0.9rem] font-medium text-olive-dark"
+            className="rounded-sm bg-orange px-4 py-3 text-center text-[0.9rem] font-medium text-navy-dark"
           >
             {t("est.cta_whatsapp")}
           </a>

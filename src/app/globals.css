@@ -4,11 +4,12 @@
   --color-alabaster: #f8f5ed;
   --color-paper: #fffdf8;
   --color-sand: #efebe1;
-  --color-ink: #24271f;
-  --color-ink-soft: #575b50;
-  --color-olive: #505940;
-  --color-olive-dark: #343d2e;
-  --color-olive-soft: #707a58;
+  --color-ink: #1b202c;
+  --color-ink-soft: #525866;
+  /* the night sky in daylight: links and buttons, dark panels, and the lines drawn on them */
+  --color-navy: #22365f;
+  --color-navy-dark: #0e1a33;
+  --color-navy-soft: #8fa9dc;
   --color-brass: #ff8f3a;
   --color-orange: #ff8f3a;
   --color-orange-dark: #e87927;
@@ -66,7 +67,7 @@
     border-radius: 2px;
   }
   ::selection {
-    background: var(--color-olive);
+    background: var(--color-navy);
     color: var(--color-alabaster);
   }
 }
@@ -167,14 +168,20 @@ html {
 }
 
 /* Panel surfaces built from the palette tokens (no raw hex in components). */
-.panel-olive {
-  background:
-    radial-gradient(ellipse at 90% 0%, color-mix(in srgb, var(--color-orange) 18%, transparent), transparent 40%),
-    linear-gradient(160deg, var(--color-olive) 0%, var(--color-olive-dark) 70%);
-  box-shadow: 0 18px 40px color-mix(in srgb, var(--color-olive-dark) 14%, transparent);
+/* Dark navy as a sheet of blueprint paper: a fine drafting grid, brighter in the lit corner, with a warm lamp glow.
+   Screen only, so printed pages stay white. */
+@media screen {
+  .blueprint {
+    --line: color-mix(in srgb, var(--color-navy-soft) 10%, transparent);
+    background:
+      radial-gradient(ellipse 60% 80% at 100% 0%, color-mix(in srgb, var(--color-orange) 13%, transparent), transparent 70%),
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(160deg, var(--color-navy) 0%, var(--color-navy-dark) 55%);
+  }
 }
 .panel-light {
-  box-shadow: 0 24px 55px color-mix(in srgb, var(--color-olive-dark) 8%, transparent);
+  box-shadow: 0 24px 55px color-mix(in srgb, var(--color-navy-dark) 8%, transparent);
 }
 
 /* Floating 3D tour shortcut: transform and opacity only, off for reduced motion. */

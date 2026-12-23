@@ -9,7 +9,7 @@ export function StatusBadge({ status, className }: { status: ProjectStatus; clas
     <span
       className={cn(
         "inline-block rounded-xs px-2 py-1 text-[0.72rem] font-medium",
-        status === "built" ? "bg-olive-dark text-paper" : "bg-paper text-ink ring-1 ring-hairline",
+        status === "built" ? "bg-navy-dark text-paper" : "bg-paper text-ink ring-1 ring-hairline",
         className,
       )}
     >

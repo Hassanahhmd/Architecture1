@@ -52,7 +52,7 @@ export function Quiz({ locale }: { locale: "ar" | "en" }) {
             href={buildWhatsAppUrl(quizMessage(locale, title, mats))}
             target="_blank"
             rel="noreferrer noopener"
-            className="rounded-sm bg-olive px-5 py-3 text-[0.9rem] text-alabaster"
+            className="rounded-sm bg-navy px-5 py-3 text-[0.9rem] text-alabaster"
           >
             {t("quiz.cta_whatsapp")}
           </a>
@@ -81,7 +81,7 @@ export function Quiz({ locale }: { locale: "ar" | "en" }) {
           className="h-1 flex-1 rounded-full bg-sand"
         >
           <div
-            className="h-1 rounded-full bg-olive transition-[width] duration-300"
+            className="h-1 rounded-full bg-navy transition-[width] duration-300"
             style={{ width: `${((state.step + 1) / questions.length) * 100}%` }}
           />
         </div>
@@ -99,7 +99,7 @@ export function Quiz({ locale }: { locale: "ar" | "en" }) {
             onClick={() => dispatch({ type: "answer", value: option.style })}
             className={cn(
               "rounded-sm border border-hairline px-4 py-3 text-start",
-              "hover:border-olive hover:bg-sand/60",
+              "hover:border-navy hover:bg-sand/60",
             )}
           >
             <strong className="block text-[0.95rem] font-medium">{option.title[locale]}</strong>

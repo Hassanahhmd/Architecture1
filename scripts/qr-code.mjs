@@ -9,6 +9,6 @@ const config = await readFile(path.join(root, "src/config/site.ts"), "utf8");
 const match = config.match(/whatsappBase:\s*"([^"]+)"/);
 if (!match) throw new Error("whatsappBase not found in src/config/site.ts");
 
-const svg = await QRCode.toString(match[1], { type: "svg", margin: 4, errorCorrectionLevel: "M", color: { dark: "#1f2a1c", light: "#ffffff" } });
+const svg = await QRCode.toString(match[1], { type: "svg", margin: 4, errorCorrectionLevel: "M", color: { dark: "#050a17", light: "#ffffff" } });
 await writeFile(path.join(root, "public/qr-whatsapp.svg"), svg);
 console.log(`qr-whatsapp.svg -> ${match[1]}`);

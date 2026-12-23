@@ -91,7 +91,7 @@ export function ProjectGallery({
                 aria-label={`${alt} ${i + 1}`}
                 className={cn(
                   "skeleton relative block h-14 w-20 overflow-hidden rounded-xs border bg-sand",
-                  i === index ? "border-olive" : "border-hairline",
+                  i === index ? "border-navy" : "border-hairline",
                 )}
               >
                 <Image src={src} alt="" fill sizes="80px" className="object-cover" />

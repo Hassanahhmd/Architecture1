@@ -69,7 +69,7 @@ export function Panorama({ rooms }: { rooms: { src: string; label: string }[] })
             }}
             aria-pressed={room === index}
             className={`rounded-xs border px-3 py-1.5 text-[0.84rem] ${
-              room === index ? "border-olive bg-olive text-alabaster" : "border-hairline text-ink-soft"
+              room === index ? "border-navy bg-navy text-alabaster" : "border-hairline text-ink-soft"
             }`}
           >
             {item.label}

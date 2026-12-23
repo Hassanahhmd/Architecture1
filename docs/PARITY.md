@@ -79,7 +79,7 @@ This checklist is the acceptance record for the rebuild. Boxes remain unchecked 
 ## Motion (phase 4, in progress)
 
 - Scroll reveal: `src/components/ui/reveal.tsx` — IntersectionObserver, transform/opacity only, server HTML stays visible without JS, disabled under `prefers-reduced-motion` (globals.css).
-- Reading progress: `src/components/ui/scroll-progress.tsx` + `.scroll-progress` in globals.css — 2 px olive hairline, CSS scroll-driven animation (`animation-timeline: scroll(root block)`), no JavaScript, grows from the inline start in both directions, hidden under reduced motion and absent in browsers without support.
+- Reading progress: `src/components/ui/scroll-progress.tsx` + `.scroll-progress` in globals.css — 2 px orange hairline, CSS scroll-driven animation (`animation-timeline: scroll(root block)`), no JavaScript, grows from the inline start in both directions, hidden under reduced motion and absent in browsers without support.
 - Still to do: hover choreography on the home cards, page transitions (blocked: View Transitions need a client-side router transition, and the static export has no server; documented rather than faked).
 
 ## Verification log (28 Nov 2026, phase 1)

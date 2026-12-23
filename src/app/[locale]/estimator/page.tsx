@@ -27,7 +27,7 @@ export default async function EstimatorPage({ params }: { params: Promise<{ loca
         <h2 id="matrix-title" className="mt-2 font-display text-[1.6rem]">{t("matrix.title")}</h2>
         <p className="mt-2 max-w-2xl text-[0.9rem] text-ink-soft">{t("matrix.desc")}</p>
         <p className="mt-2 text-[0.9rem]">
-          <Link href={`/${locale}/guides/${guideSlug}`} className="text-olive underline-offset-4 hover:underline">{t("guide.read")}</Link>
+          <Link href={`/${locale}/guides/${guideSlug}`} className="text-navy underline-offset-4 hover:underline">{t("guide.read")}</Link>
         </p>
         <div className="mt-6 overflow-x-auto">
           <table className="w-full min-w-[40rem] border-collapse text-start text-[0.85rem]">

@@ -84,7 +84,7 @@ export function BookingForm({ locale }: { locale: "ar" | "en" }) {
   const chip = (active: boolean) =>
     cn(
       "rounded-sm border px-3 py-2.5 text-[0.85rem] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass",
-      active ? "border-olive bg-olive text-alabaster" : "border-hairline bg-paper text-ink hover:border-olive",
+      active ? "border-navy bg-navy text-alabaster" : "border-hairline bg-paper text-ink hover:border-navy",
     );
 
   return (
@@ -130,7 +130,7 @@ export function BookingForm({ locale }: { locale: "ar" | "en" }) {
               maxLength={60}
               autoComplete="name"
               required
-              className="mt-1.5 block w-full rounded-sm border border-hairline bg-paper px-3 py-2.5 text-[0.9rem] focus-visible:outline-2 focus-visible:outline-olive"
+              className="mt-1.5 block w-full rounded-sm border border-hairline bg-paper px-3 py-2.5 text-[0.9rem] focus-visible:outline-2 focus-visible:outline-navy"
             />
           </label>
           <label className="block text-[0.85rem] text-ink">
@@ -145,7 +145,7 @@ export function BookingForm({ locale }: { locale: "ar" | "en" }) {
               inputMode="tel"
               required
               placeholder="01xxxxxxxxx"
-              className="mt-1.5 block w-full rounded-sm border border-hairline bg-paper px-3 py-2.5 text-[0.9rem] focus-visible:outline-2 focus-visible:outline-olive"
+              className="mt-1.5 block w-full rounded-sm border border-hairline bg-paper px-3 py-2.5 text-[0.9rem] focus-visible:outline-2 focus-visible:outline-navy"
             />
           </label>
           <label className="block text-[0.85rem] text-ink sm:col-span-2">
@@ -156,13 +156,13 @@ export function BookingForm({ locale }: { locale: "ar" | "en" }) {
               onChange={(event) => setTopic(event.target.value)}
               maxLength={120}
               placeholder={t("topic_placeholder")}
-              className="mt-1.5 block w-full rounded-sm border border-hairline bg-paper px-3 py-2.5 text-[0.9rem] focus-visible:outline-2 focus-visible:outline-olive"
+              className="mt-1.5 block w-full rounded-sm border border-hairline bg-paper px-3 py-2.5 text-[0.9rem] focus-visible:outline-2 focus-visible:outline-navy"
             />
           </label>
         </div>
       </div>
 
-      <aside className="h-fit rounded-md border-t-4 border-t-orange bg-olive-dark p-6 text-paper lg:sticky lg:top-24">
+      <aside className="h-fit rounded-md blueprint border-t-4 border-t-orange bg-navy-dark p-6 text-paper lg:sticky lg:top-24">
         <CalendarCheck className="size-8 text-orange" aria-hidden />
         <p className="mt-3 font-display text-[1.4rem]">{t("summary")}</p>
         <dl className="mt-4 space-y-2 text-[0.88rem]">
@@ -186,7 +186,7 @@ export function BookingForm({ locale }: { locale: "ar" | "en" }) {
               target="_blank"
               rel="noreferrer noopener"
               onClick={() => track("book_call_whatsapp", { day: day ?? "", slot: slot ?? "" })}
-              className="flex items-center justify-center gap-2 rounded-sm bg-orange px-4 py-3 text-[0.92rem] font-medium text-olive-dark"
+              className="flex items-center justify-center gap-2 rounded-sm bg-orange px-4 py-3 text-[0.92rem] font-medium text-navy-dark"
             >
               <MessageCircle size={18} aria-hidden />
               {t("send_whatsapp")}
@@ -198,7 +198,7 @@ export function BookingForm({ locale }: { locale: "ar" | "en" }) {
             onClick={submit}
             disabled={status === "sending"}
             aria-busy={status === "sending"}
-            className="mt-6 flex w-full items-center justify-center gap-2 rounded-sm bg-orange px-4 py-3 text-[0.92rem] font-medium text-olive-dark transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper disabled:opacity-70"
+            className="mt-6 flex w-full items-center justify-center gap-2 rounded-sm bg-orange px-4 py-3 text-[0.92rem] font-medium text-navy-dark transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper disabled:opacity-70"
           >
             <CalendarCheck size={18} aria-hidden />
             {status === "sending" ? t("sending") : t("send")}

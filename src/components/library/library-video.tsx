@@ -31,10 +31,10 @@ export function LibraryVideo({ label, badge, playCta, duration, platforms }: Lib
     <div className="relative mx-auto w-full max-w-[18.5rem] py-4">
       {/* a warm glow and a tilted back card give the frame depth against the sand background */}
       <div aria-hidden className="absolute -inset-x-12 top-[12%] bottom-[8%] rounded-full bg-orange/25 blur-3xl" />
-      <div aria-hidden className="absolute inset-x-3 inset-y-6 -rotate-5 rounded-[2.25rem] bg-olive-dark/90 shadow-xl" />
+      <div aria-hidden className="absolute inset-x-3 inset-y-6 -rotate-5 rounded-[2.25rem] bg-navy-dark/90 shadow-xl" />
 
       <div className="relative rounded-[2.4rem] bg-ink p-2 shadow-2xl ring-1 ring-ink/40">
-        <div className="relative aspect-9/16 overflow-hidden rounded-[1.9rem] bg-olive-dark">
+        <div className="relative aspect-9/16 overflow-hidden rounded-[1.9rem] bg-navy-dark">
           <video
             ref={videoRef}
             className="absolute inset-0 h-full w-full object-cover"

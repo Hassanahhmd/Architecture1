@@ -111,7 +111,7 @@ export default async function FinishingCostGuidePage({ params }: { params: Promi
                   {rows[section.table].map(([label, value]) => (
                     <tr key={label} className="border-b border-hairline">
                       <th scope="row" className="py-2.5 pe-4 text-start font-normal text-ink">{label}</th>
-                      <td className="py-2.5 text-end font-medium whitespace-nowrap text-olive">{value}</td>
+                      <td className="py-2.5 text-end font-medium whitespace-nowrap text-navy">{value}</td>
                     </tr>
                   ))}
                 </tbody>

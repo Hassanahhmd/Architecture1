@@ -96,7 +96,7 @@ export default async function LocaleLayout({
           <LegacyAnchorRedirect locale={locale} />
           <a
             href="#main"
-            className="sr-only start-px focus:not-sr-only focus:absolute focus:top-3 focus:z-50 focus:rounded-sm focus:bg-olive focus:px-4 focus:py-2 focus:text-alabaster"
+            className="sr-only start-px focus:not-sr-only focus:absolute focus:top-3 focus:z-50 focus:rounded-sm focus:bg-navy focus:px-4 focus:py-2 focus:text-alabaster"
           >
             {t("skip")}
           </a>

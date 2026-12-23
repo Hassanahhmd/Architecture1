@@ -18,12 +18,12 @@ export function LibraryShowcase() {
     <Section id="library" tone="sand">
       <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-center">
         <div>
-          <h1 className="text-[length:var(--text-step-3)] font-semibold text-olive-dark">{t("title")}</h1>
+          <h1 className="text-[length:var(--text-step-3)] font-semibold text-navy-dark">{t("title")}</h1>
           <p className="mt-3 mb-6 max-w-2xl text-ink-soft">{t("subtitle")}</p>
           <ul className="space-y-2.5">
             {FEATURE_KEYS.map((key) => (
               <li key={key} className="flex items-start gap-2.5 text-[0.95rem] text-ink-soft">
-                <Check size={18} className="mt-0.5 shrink-0 text-olive" aria-hidden />
+                <Check size={18} className="mt-0.5 shrink-0 text-navy" aria-hidden />
                 {t(key)}
               </li>
             ))}
@@ -55,7 +55,7 @@ export function LibraryShowcase() {
       {/* 0.1.46: the 3ds Max version comes free with the SketchUp subscription */}
       <Reveal className="mt-12">
         <div className="grid items-center gap-6 overflow-hidden rounded-lg border border-hairline bg-alabaster p-5 md:grid-cols-[1.1fr_1fr] md:p-7">
-          <div className="relative aspect-[1200/728] overflow-hidden rounded-lg border border-hairline bg-olive-dark">
+          <div className="relative aspect-[1200/728] overflow-hidden rounded-lg border border-hairline bg-navy-dark">
             <Image src="/library/max-new.webp" alt={t("max_alt")} fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
           </div>
           <div>

@@ -1,10 +1,10 @@
 import { cn } from "@/lib/cn";
 
-export function Badge({ children, tone = "sand" }: { children: React.ReactNode; tone?: "sand" | "olive" | "brass" | "onDark" }) {
+export function Badge({ children, tone = "sand" }: { children: React.ReactNode; tone?: "sand" | "navy" | "brass" | "onDark" }) {
   const tones = {
     sand: "bg-sand text-ink-soft",
-    olive: "bg-olive text-alabaster",
-    brass: "bg-brass text-olive-dark",
+    navy: "bg-navy text-alabaster",
+    brass: "bg-brass text-navy-dark",
     onDark: "border border-paper/30 bg-paper/10 text-paper",
   } as const;
   return (

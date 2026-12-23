@@ -452,3 +452,26 @@ test("the page closes on the night colour of the header, with the booking button
   await page.goto("/ar/");
   expect(await colour('main section a[href="/ar/book/"]')).toBe("rgb(255, 143, 58)");
 });
+
+test("no page paints anything in the old olive green", async ({ page }) => {
+  for (const path of ["/ar/", "/en/about/", "/ar/estimator/", "/en/book/", "/ar/projects/", "/en/lab/quiz/"]) {
+    await page.goto(path);
+    const green = await page.evaluate(() => {
+      const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
+      const isGreen = (colour: string) => {
+        ctx.clearRect(0, 0, 1, 1);
+        ctx.fillStyle = colour;
+        ctx.fillRect(0, 0, 1, 1);
+        const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+        return a > 60 && g >= r && g > b + 5;
+      };
+      return [...document.querySelectorAll("body *")]
+        .filter((el) => {
+          const style = getComputedStyle(el);
+          return isGreen(style.color) || isGreen(style.backgroundColor);
+        })
+        .map((el) => el.outerHTML.slice(0, 120));
+    });
+    expect(green, path).toEqual([]);
+  }
+});

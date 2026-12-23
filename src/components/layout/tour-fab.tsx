@@ -28,7 +28,7 @@ export function TourFab({ locale }: { locale: Locale }) {
         popoverTarget={MENU_ID}
         aria-label={t("quickActions")}
         title={t("quickActions")}
-        className="library-fab print-hide fixed right-3 bottom-3 z-40 grid size-11 place-items-center rounded-full bg-olive text-alabaster shadow-lg ring-2 ring-alabaster transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:right-4 sm:bottom-4 sm:size-14"
+        className="library-fab print-hide fixed right-3 bottom-3 z-40 grid size-11 place-items-center rounded-full bg-navy text-alabaster shadow-lg ring-2 ring-alabaster transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:right-4 sm:bottom-4 sm:size-14"
       >
         <span aria-hidden="true" className="library-fab-ring absolute inset-0 rounded-full ring-2 ring-orange" />
         <Plus className="size-6 sm:size-7" strokeWidth={2} aria-hidden="true" />
@@ -46,14 +46,14 @@ export function TourFab({ locale }: { locale: Locale }) {
           aria-label={t("portfolioFab")}
           className={pill}
         >
-          <span className="grid size-9 place-items-center rounded-full bg-olive-dark text-paper">
+          <span className="grid size-9 place-items-center rounded-full bg-navy-dark text-paper">
             <ArrowUpRight className="size-5 rtl:-scale-x-100" strokeWidth={2} aria-hidden="true" />
           </span>
           {t("portfolioShort")}
         </a>
         {showTour && (
           <Link href={`/${locale}/tour`} aria-label={t("tourFab")} className={pill}>
-            <span className="grid size-9 place-items-center rounded-full bg-olive text-alabaster">
+            <span className="grid size-9 place-items-center rounded-full bg-navy text-alabaster">
               <Box className="size-5" strokeWidth={2} aria-hidden="true" />
             </span>
             {t("tourShort")}

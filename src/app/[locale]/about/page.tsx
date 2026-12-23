@@ -43,7 +43,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <ol className="space-y-4">
               {steps.map((step, index) => (
                 <li key={step} className="flex gap-4">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-olive-dark text-orange">{index + 1}</span>
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-navy-dark text-orange">{index + 1}</span>
                   <div>
                     <h3 className="font-semibold">{t(`studio.${step}_t`)}</h3>
                     <p className="mt-0.5 text-[0.92rem] text-ink-soft">{t(`studio.${step}_b`)}</p>
@@ -58,7 +58,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </div>
       </Section>
 
-      <Section tone="olive" id="supervision">
+      <Section tone="navy" id="supervision">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:gap-10">
           <Image src="/images/profile-face.webp" alt="" width={160} height={160} className="size-28 shrink-0 rounded-full border border-paper/30 object-cover md:size-40" />
           <div className="text-paper">
@@ -77,7 +77,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <ul className="grid gap-3 md:grid-cols-2">
           {checks.map((check) => (
             <li key={check} className="flex items-start gap-3 rounded-md border border-hairline bg-alabaster p-4">
-              <Check size={20} className="mt-0.5 shrink-0 text-olive" aria-hidden />
+              <Check size={20} className="mt-0.5 shrink-0 text-navy" aria-hidden />
               {t(`studio.${check}`)}
             </li>
           ))}

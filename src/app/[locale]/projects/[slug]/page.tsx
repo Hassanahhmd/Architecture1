@@ -76,11 +76,11 @@ export default async function ProjectPage({
         const next = projects[(position + 1) % projects.length];
         return (
           <nav aria-label={t("nav.projects")} className="mt-12 flex items-center justify-between gap-4 border-t border-hairline pt-6">
-            <Link href={`/${locale}/projects/${prev.slug}`} className="group max-w-[45%] text-[0.85rem] text-olive hover:underline">
+            <Link href={`/${locale}/projects/${prev.slug}`} className="group max-w-[45%] text-[0.85rem] text-navy hover:underline">
               <span className="block text-[0.72rem] uppercase tracking-[0.14em] text-ink-soft">{t("walk.prev")}</span>
               <span className="block truncate">{prev.title[l]}</span>
             </Link>
-            <Link href={`/${locale}/projects/${next.slug}`} className="group max-w-[45%] text-end text-[0.85rem] text-olive hover:underline">
+            <Link href={`/${locale}/projects/${next.slug}`} className="group max-w-[45%] text-end text-[0.85rem] text-navy hover:underline">
               <span className="block text-[0.72rem] uppercase tracking-[0.14em] text-ink-soft">{t("walk.next")}</span>
               <span className="block truncate">{next.title[l]}</span>
             </Link>
