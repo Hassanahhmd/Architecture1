@@ -6,8 +6,8 @@ import { useTranslations } from "next-intl";
 import { ButtonLink } from "@/components/ui/button";
 import { buildWhatsAppUrl } from "@/config/site";
 import { track } from "@/lib/track";
-import { filmFile, FilmPoster, phoneFrame } from "./film-poster";
-import { TourIntro } from "./tour-intro";
+import { filmFiles, FilmPoster, phoneFrame } from "./film-poster";
+import { TourIntro, WalkButton } from "./tour-intro";
 import { TourStage } from "./tour-host";
 
 /** The newest tour on /tour: the film plays in place, and from then on he holds up his phone and asks for a message. */
@@ -28,7 +28,8 @@ export function HomeTour() {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.15fr]">
       <TourIntro>
-        <ButtonLink href={message} external>
+        <WalkButton />
+        <ButtonLink href={message} variant="light" external>
           <MessageCircle size={18} aria-hidden />
           {t("home_cta")}
         </ButtonLink>
@@ -47,7 +48,11 @@ export function HomeTour() {
         }
         media={
           <div className={phoneFrame}>
-            <video ref={film} src={filmFile} preload="none" controls={playing} playsInline aria-label={t("home_film_label")} className="absolute inset-0 h-full w-full object-cover" />
+            <video ref={film} preload="none" controls={playing} playsInline aria-label={t("home_film_label")} className="absolute inset-0 h-full w-full object-cover">
+              {filmFiles.map((file) => (
+                <source key={file.src} {...file} />
+              ))}
+            </video>
             {!playing && (
               <button type="button" onClick={start} className="group absolute inset-0 text-start">
                 <FilmPoster />

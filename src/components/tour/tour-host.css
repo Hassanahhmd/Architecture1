@@ -4,7 +4,7 @@
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
   align-items: end;
   width: 100%;
-  max-width: 34rem;
+  max-width: 42rem;
   margin-inline: auto;
 }
 .tour-media {
@@ -46,6 +46,8 @@
 }
 .tour-figure {
   position: relative;
+  display: block;
+  border-radius: var(--radius-md);
   aspect-ratio: 500 / 806;
   transform-origin: 58% 98%;
   animation: tour-lean 2.4s ease-in-out infinite alternate;
@@ -80,6 +82,37 @@
 .tour-stage[data-pose="phone"] .tour-phone {
   opacity: 1;
 }
+/* what pressing him does */
+.tour-walk {
+  position: absolute;
+  z-index: 3;
+  bottom: 7%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: 99px;
+  background: var(--color-orange);
+  color: var(--color-navy-dark);
+  font-size: clamp(0.85rem, 0.75rem + 0.45vw, 1.05rem);
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--color-night) 85%, transparent);
+  transform: translateX(-50%);
+  transition: transform 0.25s var(--ease-out-soft);
+}
+.tour-figure:hover .tour-walk {
+  transform: translateX(-50%) scale(1.07);
+}
+.tour-figure:active .tour-walk {
+  transform: translateX(-50%) scale(0.96);
+}
+.tour-figure:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 4px;
+}
 /* the glint: a four-pointed star at the corner of his smile */
 .tour-glint {
   --smile-x: 66%;
@@ -107,7 +140,7 @@
     gap: 1.25rem;
   }
   .tour-stage[data-playing] .tour-media {
-    width: min(100%, 19rem);
+    width: min(100%, 26rem);
   }
   .tour-stage[data-playing] .tour-host {
     width: 11rem;

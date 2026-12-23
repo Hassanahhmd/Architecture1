@@ -14,6 +14,9 @@ const variants = {
 
 type Variant = keyof typeof variants;
 
+/** The look of a button, for the rare link that is neither a page of the app nor another site. */
+export const buttonClasses = (variant: Variant = "primary") => cn(base, variants[variant]);
+
 export function ButtonLink({
   href,
   children,
