@@ -214,16 +214,17 @@ test("tour: poster first, iframe only after start, gone after leaving the route"
   await expect(page.locator("iframe")).toHaveCount(0);
 });
 
-test("the newest tour: the host leads there from home, the film loads only on play, then he asks for a message", async ({ page }) => {
+test("the newest tour: pressing the host opens the walk, the film loads only on play, then he asks for a message", async ({ page }) => {
   const films: string[] = [];
   page.on("request", (r) => r.url().includes("/tours/") && films.push(r.url()));
   await page.goto("/en/");
-  await page.getByRole("link", { name: "See the tour" }).click();
+  await expect(page.locator("a.tour-figure")).toHaveAttribute("href", "/home-tour/?lang=en");
+  await page.getByRole("link", { name: /Watch the film/ }).click();
   await expect(page).toHaveURL(/\/en\/tour\/#home-tour$/);
   const stage = page.locator("#home-tour .tour-stage");
   await expect(stage).toHaveAttribute("data-pose", "point");
   expect(films).toEqual([]);
-  await stage.getByRole("button", { name: /Play the tour/ }).click();
+  await stage.getByRole("button", { name: /Watch the film/ }).click();
   await expect(stage).toHaveAttribute("data-pose", "phone");
   await expect.poll(() => films.length).toBeGreaterThan(0);
   await expect(stage.getByRole("link", { name: /Message me/ })).toHaveAttribute("href", /^https:\/\/wa\.me\/\d+\?text=/);

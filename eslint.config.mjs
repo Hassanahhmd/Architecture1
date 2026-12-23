@@ -11,6 +11,8 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    // The home walk is built elsewhere and arrives minified.
+    "public/home-tour/**",
     "next-env.d.ts",
   ]),
 ]);
