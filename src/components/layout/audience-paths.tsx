@@ -11,7 +11,7 @@ const card =
 export function AudiencePaths({ locale }: { locale: Locale }) {
   const t = useTranslations("hero.paths");
   return (
-    <section aria-label={t("tag")} className="px-3 pb-10 md:px-10 md:pb-16">
+    <section aria-label={t("tag")} className="px-3 py-10 md:px-10 md:py-16">
       <div className="mx-auto grid w-full max-w-6xl gap-4 md:grid-cols-[1.25fr_1fr]">
         <Link href={`/${locale}/estimator`} className={cn(card, "blueprint bg-navy-dark text-paper")}>
           <Calculator aria-hidden className="absolute -end-6 -bottom-6 size-36 text-paper/5" strokeWidth={1.2} />

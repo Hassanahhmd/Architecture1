@@ -7,6 +7,7 @@ import { SectionCard } from "@/components/layout/section-card";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { AudiencePaths } from "@/components/layout/audience-paths";
+import { DrawingStory } from "@/components/home-story/drawing-story";
 import { ContactCard } from "@/components/layout/contact-card";
 import { DesignProcess } from "@/components/layout/design-process";
 import { HomeHero } from "@/components/layout/home-hero";
@@ -56,6 +57,8 @@ function HomeContent({ locale }: { locale: Locale }) {
       <HomeHero locale={locale} />
 
       <FeaturedWork locale={locale} />
+
+      <DrawingStory locale={locale} />
 
       <AudiencePaths locale={locale} />
 

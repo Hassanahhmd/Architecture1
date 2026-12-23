@@ -475,3 +475,62 @@ test("no page paints anything in the old olive green", async ({ page }) => {
     expect(green, path).toEqual([]);
   }
 });
+
+test("the drawing story moves from the plan to the finished store with the scroll", async ({ page }) => {
+  await page.goto("/ar/");
+  const step = (index: number) => page.locator(".story-step").nth(index);
+  const photo = () => page.locator(".story").evaluate((el) => Number((el as HTMLElement).style.getPropertyValue("--photo")));
+  await page.locator(".story").scrollIntoViewIfNeeded();
+  await expect(step(0)).toHaveAttribute("data-on", "true");
+  await step(2).getByRole("button").click();
+  await expect(step(2)).toHaveAttribute("data-on", "true");
+  await expect.poll(photo).toBe(1);
+  await step(0).getByRole("button").click();
+  await expect(step(0)).toHaveAttribute("data-on", "true");
+  await expect.poll(photo).toBe(0);
+});
+
+test("with less motion the drawing story is one screen, and its steps are pressed", async ({ browser }) => {
+  const page = await (await browser.newContext({ reducedMotion: "reduce", viewport: { width: 390, height: 844 } })).newPage();
+  await page.goto("/en/");
+  const story = page.locator(".story");
+  expect((await story.boundingBox())!.height).toBeLessThan(844);
+  await story.getByRole("button", { name: /Built/ }).click();
+  await expect(story.locator(".story-step").nth(2)).toHaveAttribute("data-on", "true");
+});
+
+test("on a phone held sideways the whole drawing story can be reached", async ({ browser }) => {
+  const page = await (await browser.newContext({ viewport: { width: 844, height: 390 } })).newPage();
+  await page.goto("/ar/");
+  const link = page.locator(".story a");
+  await link.scrollIntoViewIfNeeded();
+  await expect(link).toBeInViewport({ ratio: 1 });
+  await page.locator(".story-step").nth(1).getByRole("button").click();
+  await expect(page.locator(".story-step").nth(1)).toHaveAttribute("data-on", "true");
+});
+
+test("a project's picture grows from its card into the window and back", async ({ page }) => {
+  await page.goto("/en/projects/");
+  await page.evaluate(() => {
+    const seen: string[] = ((window as unknown as { seen: string[] }).seen = []);
+    const start = document.startViewTransition.bind(document);
+    document.startViewTransition = ((change: ViewTransitionUpdateCallback) => {
+      const transition = start(change);
+      transition.ready.then(() => {
+        const parts = document.getAnimations().map((a) => (a.effect as KeyframeEffect).pseudoElement ?? "");
+        seen.push(parts.some((part) => part.includes("group(picture-morph)")) ? "grew" : "cut");
+      });
+      return transition;
+    }) as typeof document.startViewTransition;
+  });
+  const seen = () => page.evaluate(() => (window as unknown as { seen: string[] }).seen);
+  await page.locator("article a[data-in-place]").first().hover();
+  await page.waitForLoadState("networkidle");
+  await page.locator("article a[data-in-place]").first().click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect.poll(seen).toEqual(["grew"]);
+  await page.waitForTimeout(600);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect.poll(seen).toEqual(["grew", "grew"]);
+});

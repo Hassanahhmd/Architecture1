@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, ViewTransition } from "react";
 import dynamic from "next/dynamic";
 import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -12,10 +12,12 @@ const GalleryFullscreen = dynamic(() => import("./gallery-fullscreen"), { ssr: f
  *  (mirrored in RTL) and a full-screen view closed with Escape. Thumbnails are
  *  real links to the image, so the page still works with JavaScript disabled. */
 export function ProjectGallery({
+  slug,
   images,
   alt,
   labels,
 }: {
+  slug: string;
   images: string[];
   alt: string;
   labels: { close: string; previous: string; next: string; expand: string; thumbnails: string };
@@ -45,7 +47,9 @@ export function ProjectGallery({
   return (
     <div>
       {/* on a phone an upright picture gets an upright frame, or it would be a thin strip in the middle */}
+      <ViewTransition name={`project-${slug}`} share="picture" default="none">
       <div
+        data-picture
         className={cn(
           "skeleton relative aspect-16/10 w-full overflow-hidden rounded-md bg-sand transition-[aspect-ratio] duration-300 motion-reduce:transition-none",
           upright && "max-md:aspect-4/5",
@@ -73,6 +77,7 @@ export function ProjectGallery({
           <Expand size={16} aria-hidden />
         </button>
       </div>
+      </ViewTransition>
 
       <div className="mt-3 flex items-center gap-2">
         <button type="button" onClick={() => step(-1)} aria-label={labels.previous} className="rounded-sm border border-hairline p-2">

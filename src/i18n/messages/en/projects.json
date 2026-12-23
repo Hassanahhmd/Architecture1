@@ -23,5 +23,17 @@
   "show_all": "Show all {count} projects",
   "status_built": "Built",
   "status_proposed": "Proposed design",
-  "status_design_supervision": "Design & supervision"
+  "status_design_supervision": "Design & supervision",
+  "story_title": "From drawing to reality",
+  "story_subtitle": "The Mivida store, 280 m². Keep scrolling and watch it take shape.",
+  "story_plan": "Working drawing",
+  "story_plan_body": "The ceiling plan: lighting and air conditioning, with dimensions.",
+  "story_plan_alt": "Dimensioned ceiling plan of the Mivida store",
+  "story_design": "Design",
+  "story_design_body": "A render of the main space, with its arches and brick.",
+  "story_design_alt": "Render of the main space in the Mivida store",
+  "story_built": "Built",
+  "story_built_body": "A photo inside the same store once it was finished.",
+  "story_built_alt": "Photo inside the finished Mivida store",
+  "story_link": "See the whole project"
 }

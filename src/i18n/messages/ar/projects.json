@@ -23,5 +23,17 @@
   "show_all": "اعرض كل المشاريع ({count})",
   "status_built": "منفّذ",
   "status_proposed": "تصميم مقترح",
-  "status_design_supervision": "تصميم وإشراف"
+  "status_design_supervision": "تصميم وإشراف",
+  "story_title": "من الرسمة للحقيقة",
+  "story_subtitle": "محل ميفيدا، 280 م². كمّل نزول وشوف المكان وهو بيتكوّن.",
+  "story_plan": "المخطط التنفيذي",
+  "story_plan_body": "مخطط السقف: توزيع الإضاءة والتكييف بالأبعاد.",
+  "story_plan_alt": "مخطط السقف التنفيذي لمحل ميفيدا بالأبعاد",
+  "story_design": "التصميم",
+  "story_design_body": "رندر المساحة الرئيسية بالأقواس والطوب.",
+  "story_design_alt": "رندر المساحة الرئيسية في محل ميفيدا",
+  "story_built": "بعد التنفيذ",
+  "story_built_body": "صورة من جوه المحل نفسه بعد ما خلص.",
+  "story_built_alt": "صورة من داخل محل ميفيدا بعد التنفيذ",
+  "story_link": "شوف المشروع كامل"
 }
