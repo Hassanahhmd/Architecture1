@@ -4,9 +4,7 @@ import type { Locale } from "@/i18n/routing";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/ui/page-hero";
 import { Section, SectionHeading } from "@/components/ui/section";
-import { HomeTour } from "@/components/tour/home-tour";
 import { ResidenceTour, residenceTourId } from "@/components/tour/residence-tour";
-import { homeTourId } from "@/components/tour/tour-spot";
 import { TourViewer } from "./tour-viewer";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -27,9 +25,6 @@ export default async function TourPage({ params }: { params: Promise<{ locale: s
       </Section>
       <Section id={residenceTourId}>
         <ResidenceTour />
-      </Section>
-      <Section id={homeTourId} tone="navy">
-        <HomeTour />
       </Section>
       <Section>
         <SectionHeading title={t("tour.villa_title")} subtitle={t("walk.introText")} />

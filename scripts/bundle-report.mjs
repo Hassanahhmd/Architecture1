@@ -9,7 +9,7 @@ async function walk(dir) {
   const r = [];
   for (const e of await readdir(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) { if (e.name !== "villa-tour" && e.name !== "home-tour" && e.name !== "residence-tour" && e.name !== "_next") r.push(...(await walk(p))); }
+    if (e.isDirectory()) { if (e.name !== "villa-tour" && e.name !== "residence-tour" && e.name !== "_next") r.push(...(await walk(p))); }
     else if (e.name === "index.html") r.push(p);
   }
   return r;
