@@ -75,12 +75,6 @@
   width: 100%;
   max-width: none;
   height: 100%;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-.tour-stage[data-pose="point"] .tour-point,
-.tour-stage[data-pose="phone"] .tour-phone {
-  opacity: 1;
 }
 /* what pressing him does */
 .tour-walk {
@@ -127,25 +121,6 @@
   clip-path: polygon(50% 0, 55% 45%, 100% 50%, 55% 55%, 50% 100%, 45% 55%, 0 50%, 45% 45%);
   opacity: 0;
   animation: tour-shine 3.4s ease-in-out 0.6s infinite;
-}
-.tour-stage[data-pose="phone"] .tour-glint {
-  --smile-x: 58%;
-}
-
-/* on a phone the playing film takes the width, and he waits under it */
-@media (max-width: 639px) {
-  .tour-stage[data-playing] {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    gap: 1.25rem;
-  }
-  .tour-stage[data-playing] .tour-media {
-    width: min(100%, 26rem);
-  }
-  .tour-stage[data-playing] .tour-host {
-    width: 11rem;
-    margin-inline-start: 0;
-  }
 }
 
 @keyframes tour-lean {

@@ -60,7 +60,7 @@ function HomeContent({ locale }: { locale: Locale }) {
 
       <FeaturedWork locale={locale} />
 
-      <TourSpot locale={locale} />
+      <TourSpot />
 
       <DrawingStory locale={locale} />
 
