@@ -235,6 +235,13 @@ test("the newest tour: pressing the host opens the walk, the film loads only on 
   await expect(stage.getByRole("link", { name: /Message me/ })).toHaveAttribute("href", /^https:\/\/wa\.me\/\d+\?text=/);
 });
 
+test("the residence tour stands first on the tours page and its own page answers", async ({ page, request }) => {
+  await page.goto("/en/tour/");
+  await expect(page.locator("#residence-tour").getByRole("link", { name: "Enter the tour" })).toHaveAttribute("href", "/residence-tour/?lang=en");
+  expect((await request.get("/residence-tour/")).status()).toBe(200);
+  expect((await request.get("/residence-tour/data/tour.json")).ok()).toBe(true);
+});
+
 test("mobile drawer opens, lists routes and closes", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto("/en/");
