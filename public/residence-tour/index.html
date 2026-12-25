@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><title>Design Scape</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1"><meta name="theme-color" content="#0b1220"><meta name="robots" content="noindex"><link rel="icon" href="data:,">
+<link rel="preload" href="./data/tour.json" as="fetch" crossorigin><link rel="stylesheet" href="./tour.css">
+</head>
+<body>
+<canvas id="c" tabindex="0" role="application" aria-label="3D tour"></canvas>
+<div id="fade"></div>
+<div id="ui" hidden>
+  <button type="button" id="map" data-label="rooms"><canvas id="mapc" width="296" height="296"></canvas><i></i></button>
+  <div id="place" aria-live="polite"></div>
+  <div id="tools"></div>
+  <div id="pins"></div>
+  <div id="aim"><i></i><span hidden></span></div>
+  <div id="lights"></div>
+  <div id="day"><svg id="arc" viewBox="0 0 320 84" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="24"><path id="a0" d="M14 74 Q160 -36 306 74"/><path id="a1" d="M14 74 Q160 -36 306 74"/><g id="ticks"></g><g id="knobg"><circle r="13" id="halo"/><circle r="8" id="orb"/></g></svg><div id="clock"></div></div>
+  <div id="pad"><div id="knob"></div></div>
+  <aside id="panel" hidden></aside>
+  <div id="card" hidden></div>
+</div>
+<div id="cover"><div>
+  <p id="brand"></p><h1 id="title"></h1><p id="intro"></p>
+  <div id="load"><div id="track"><div id="bar"></div></div><span id="pct">0%</span></div>
+  <p id="status" role="status"></p>
+  <button type="button" id="start" hidden></button><button type="button" id="lang0"></button>
+</div></div>
+<noscript>JavaScript is needed for the 3D tour.</noscript>
+<script type="module" src="./tour.js"></script>
+</body>
+</html>

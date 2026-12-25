@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/ui/page-hero";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { HomeTour } from "@/components/tour/home-tour";
+import { ResidenceTour, residenceTourId } from "@/components/tour/residence-tour";
 import { homeTourId } from "@/components/tour/tour-spot";
 import { TourViewer } from "./tour-viewer";
 
@@ -23,6 +24,9 @@ export default async function TourPage({ params }: { params: Promise<{ locale: s
       <Section className="!pb-0">
         <PageHero tag={t("walk.type")} title={t("tour.page_title")} subtitle={t("tour.page_desc")} />
         <SmartGuide locale={locale as Locale} className="mb-10" />
+      </Section>
+      <Section id={residenceTourId}>
+        <ResidenceTour />
       </Section>
       <Section id={homeTourId} tone="navy">
         <HomeTour />
